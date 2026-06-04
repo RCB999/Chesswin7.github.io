@@ -1261,15 +1261,17 @@ async function _realSubmitAuth(){
       </div>`;
     }else{
       const cr=await signInWithEmailAndPassword(auth,em,pw);
-      if(!cr.user.emailVerified){
+      // Reload user to get fresh emailVerified status from server
+      await cr.user.reload();
+      const freshUser=auth.currentUser;
+      if(!freshUser.emailVerified){
         window.showToast('Please verify your email first! Check your inbox.','err');
-        // Offer resend
         document.getElementById('authModal').innerHTML=`<div class="abox" style="text-align:center">
           <div style="font-size:48px;margin-bottom:12px">📧</div>
           <h2 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:10px">Email Not Verified</h2>
           <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Check your inbox for <span style="color:var(--gold)">${em}</span> and click the verification link.</p>
           <button class="btn" style="width:100%;margin-bottom:10px" onclick="resendVerification()">Resend Verification Email</button>
-          <button class="btn btn-o" style="width:100%" onclick="resetAuthModal()">Back to Login</button>
+          <button class="btn btn-o" style="width:100%" onclick="location.reload()">Back to Login</button>
         </div>`;
         await signOut(auth);
         return;
@@ -1284,20 +1286,20 @@ async function _realSubmitAuth(){
 async function _realGoogleLogin(){
   try{
     const provider=new GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
     const cr=await signInWithPopup(auth,provider);
     const user=cr.user;
-    // Check if user profile exists
-    const snap=await getDoc(doc(db,'users',user.uid));
-    if(!snap.exists()){
-      // New Google user — create profile
-      await setDoc(doc(db,'users',user.uid),{username:user.displayName||user.email.split('@')[0],email:user.email,coins:1000,rating:1200,wins:0,losses:0,phone:'',createdAt:serverTimestamp(),lastDaily:null,emailVerified:true,photoURL:user.photoURL||''});
-      window.showToast('✓ Welcome '+( user.displayName||'Player')+'! 1000 coins added 🎁');
-    }else{
-      window.showToast('✓ Welcome back, '+(snap.data().username||user.displayName)+'!');
-    }
+    window.showToast('✓ Signed in with Google!');
     _realCloseAuth();
+    // Small delay then redirect to home showing logged-in state
+    setTimeout(()=>{
+      window.showPage('home');
+      window.scrollTo({top:0,behavior:'smooth'});
+    },300);
   }catch(e){
-    if(e.code!=='auth/popup-closed-by-user')window.showToast('✗ '+e.message,'err');
+    if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){
+      window.showToast('✗ '+e.message,'err');
+    }
   }
 }
 
@@ -1343,13 +1345,15 @@ window.resendVerification=async()=>{if(auth.currentUser){await sendEmailVerifica
 window.googleLogin=()=>_authDelegate('googleLogin',[]);
 
 onAuthStateChanged(auth,async(user)=>{
-  CU=user;window._CU=user;
   const hb=document.getElementById('hbtns');
   const guestNav=document.getElementById('guestNav');
   const sbUser=document.getElementById('sbUser');
   const sbLogout=document.getElementById('sbLogout');
   const sidebar=document.getElementById('sidebar');
-  if(user){
+
+  // Only allow verified users OR Google sign-in users
+  if(user&&(user.emailVerified||user.providerData.some(p=>p.providerId==='google.com'))){
+    CU=user;window._CU=user;
     const snap=await getDoc(doc(db,'users',user.uid));
     if(snap.exists()){
       UD=snap.data();window._UD=UD;
@@ -1360,16 +1364,30 @@ onAuthStateChanged(auth,async(user)=>{
       document.getElementById('sbTier').textContent=getTier(UD.rating||1200).icon+' '+getTier(UD.rating||1200).name+' · '+(UD.rating||1200);
       if(guestNav)guestNav.style.display='none';
       hb.innerHTML=`<div class="profile-btn" onclick="toggleProfileDropdown()" title="Profile">👤<div class="profile-dropdown" id="profDrop"><div class="pd-item" onclick="showPage('profile')">👤 My Profile</div><div class="pd-item" onclick="showPage('stats')">📊 Stats</div><div class="pd-item" onclick="doLogout()">🚪 Logout</div></div></div>`;
+    }else if(user.providerData.some(p=>p.providerId==='google.com')){
+      // Google user with no Firestore doc yet — create it
+      UD={username:user.displayName||user.email.split('@')[0],email:user.email,coins:1000,rating:1200,wins:0,losses:0,phone:'',emailVerified:true};
+      await setDoc(doc(db,'users',user.uid),{...UD,createdAt:serverTimestamp(),lastDaily:null});
+      window._UD=UD;
+      sidebar.classList.add('logged-in');
+      sbUser.style.display='flex';sbLogout.style.display='flex';
+      document.getElementById('sbUN').textContent=UD.username;
+      document.getElementById('sbTier').textContent=getTier(1200).icon+' '+getTier(1200).name+' · 1200';
+      if(guestNav)guestNav.style.display='none';
+      hb.innerHTML=`<div class="profile-btn" onclick="toggleProfileDropdown()" title="Profile">👤<div class="profile-dropdown" id="profDrop"><div class="pd-item" onclick="showPage('profile')">👤 My Profile</div><div class="pd-item" onclick="showPage('stats')">📊 Stats</div><div class="pd-item" onclick="doLogout()">🚪 Logout</div></div></div>`;
     }
     loadLB();checkDailyBtn();loadProfilePage();refreshStatsPage();buildAwards();
     listenGlobalChat();listenOnlineUsers();
   }else{
-    UD=null;window._UD=null;
+    // Not logged in OR email not verified — treat as guest
+    CU=null;UD=null;window._CU=null;window._UD=null;
     sidebar.classList.remove('logged-in');
     sbUser.style.display='none';sbLogout.style.display='none';
     if(guestNav)guestNav.style.display='flex';
     hb.innerHTML=`<button class="btn btn-o btn-sm" onclick="openAuth('login')">Login</button><button class="btn btn-sm" onclick="openAuth('signup')">Sign Up Free</button>`;
     loadLB();
+    // Sign out unverified users silently
+    if(user&&!user.emailVerified)await signOut(auth);
   }
 });
 
