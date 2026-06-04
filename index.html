@@ -1176,8 +1176,32 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 
 </div><!-- end app-shell -->
 
-<!-- EARLY UTILS -->
+<!-- FIREBASE COMPAT CDN — works without modules -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
+// ── FIREBASE INIT ──
+const FC={apiKey:"AIzaSyCmh2qfo40DS0OuMxTY8YdrQRUztGg9gWQ",authDomain:"chesswin7.firebaseapp.com",projectId:"chesswin7",storageBucket:"chesswin7.firebasestorage.app",messagingSenderId:"932516349717",appId:"1:932516349717:web:28f1cd3b0bead27dcf8b1c",databaseURL:"https://chesswin7-default-rtdb.firebaseio.com"};
+firebase.initializeApp(FC);
+const auth=firebase.auth();
+const db=firebase.firestore();
+const rtdb=firebase.database();
+
+// Expose rtdb helpers for chess game
+window._rtdb=rtdb;
+window._ref=(path)=>rtdb.ref(path);
+window._set=(ref,val)=>ref.set(val);
+window._get=(ref)=>ref.get();
+window._update=(ref,val)=>ref.update(val);
+window._remove=(ref)=>ref.remove();
+window._push=(ref,val)=>ref.push(val);
+window._onValue=(ref,cb)=>ref.on('value',cb);
+window._off=(ref,cb)=>ref.off('value',cb);
+window._onDisconnect=(ref)=>ref.onDisconnect();
+
+// ── TOAST ──
 window.showToast=function(msg,type){
   const t=document.createElement('div');
   t.className='toast'+(type==='err'?' err':'');
@@ -1186,59 +1210,21 @@ window.showToast=function(msg,type){
   setTimeout(()=>t.classList.add('show'),10);
   setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),300);},3500);
 };
-// Stub functions - filled after Firebase loads
-window.openAuth=function(m){
-  // Show modal immediately, Firebase fills it when ready
-  const modal=document.getElementById('authModal');
-  modal.innerHTML='<div class="abox" style="text-align:center"><div style="font-size:32px;margin-bottom:12px">⏳</div><p style="color:var(--muted)">Loading...</p></div>';
-  modal.classList.add('show');
-  // Retry after 1 second
-  setTimeout(()=>{if(window._firebaseReady)window.openAuth(m);},1000);
-};
-window.closeAuth=function(){document.getElementById('authModal').classList.remove('show');};
-window.submitAuth=function(){window.showToast('Loading, please wait...','err');};
-window.googleLogin=function(){window.showToast('Loading, please wait...','err');};
-window.doLogout=function(){};
-window.resendVerification=function(){};
-window._firebaseReady=false;
-</script>
-
-<!-- FIREBASE -->
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,onAuthStateChanged,sendEmailVerification,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,query,orderBy,limit,getDocs,serverTimestamp,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import{getDatabase,ref,set,get,push,onValue,off,update,remove,onDisconnect}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-const FC={apiKey:"AIzaSyCmh2qfo40DS0OuMxTY8YdrQRUztGg9gWQ",authDomain:"chesswin7.firebaseapp.com",projectId:"chesswin7",storageBucket:"chesswin7.firebasestorage.app",messagingSenderId:"932516349717",appId:"1:932516349717:web:28f1cd3b0bead27dcf8b1c",databaseURL:"https://chesswin7-default-rtdb.firebaseio.com"};
-const app=initializeApp(FC);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const rtdb=getDatabase(app);
-
-// Expose for other scripts
-window._rtdb=rtdb;window._ref=ref;window._update=update;window._remove=remove;
-window._push=push;window._set=set;window._get=get;window._onValue=onValue;
-window._off=off;window._onDisconnect=onDisconnect;
-window._updatePassword=updatePassword;
-window._reauthenticate=reauthenticateWithCredential;
-window._EmailAuthProvider=EmailAuthProvider;
 
 let CU=null,UD=null,authMode='signup';
+window._CU=null;window._UD=null;
 window._getCU=()=>CU;
 window._getUD=()=>UD;
 
-function buildAuthModal(m){
-  authMode=m;
+// ── BUILD AUTH MODAL ──
+function buildAuthHTML(m){
   return`<div class="abox">
     <h2 style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:20px">${m==='signup'?'Create Account':'Welcome Back'}</h2>
     ${m==='signup'?'<input id="aUN" placeholder="Username" autocomplete="off" style="margin-bottom:10px">':''}
     <input id="aEM" placeholder="Email address" type="email" style="margin-bottom:10px">
-    <input id="aPW" placeholder="Password" type="password" style="margin-bottom:4px">
+    <input id="aPW" placeholder="Password" type="password" style="margin-bottom:4px" onkeydown="if(event.key==='Enter')window.submitAuth()">
     <div style="display:flex;gap:8px;margin-top:14px">
-      <button class="btn" style="flex:1;padding:11px" onclick="window.submitAuth()">
-        ${m==='signup'?'Create Account':'Sign In'}
-      </button>
+      <button class="btn" style="flex:1;padding:11px" onclick="window.submitAuth()">${m==='signup'?'Create Account':'Sign In'}</button>
       <button class="btn btn-o" style="flex:1;padding:11px" onclick="window.closeAuth()">Cancel</button>
     </div>
     <div style="margin:16px 0;display:flex;align-items:center;gap:10px">
@@ -1246,7 +1232,7 @@ function buildAuthModal(m){
       <span style="font-size:12px;color:var(--muted);font-weight:600">OR</span>
       <div style="flex:1;height:1px;background:var(--border2)"></div>
     </div>
-    <button onclick="window.googleLogin()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;transition:background .15s" onmouseover="this.style.background='var(--surface3)'" onmouseout="this.style.background='var(--surface2)'">
+    <button onclick="window.googleLogin()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--surface3)'" onmouseout="this.style.background='var(--surface2)'">
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       Continue with Google
     </button>
@@ -1258,10 +1244,11 @@ function buildAuthModal(m){
   </div>`;
 }
 
-// ── OVERRIDE WINDOW FUNCTIONS (called from onclick) ──
+// ── AUTH FUNCTIONS ──
 window.openAuth=function(m){
+  authMode=m||'login';
   const modal=document.getElementById('authModal');
-  modal.innerHTML=buildAuthModal(m);
+  modal.innerHTML=buildAuthHTML(authMode);
   modal.classList.add('show');
 };
 
@@ -1269,95 +1256,98 @@ window.closeAuth=function(){
   document.getElementById('authModal').classList.remove('show');
 };
 
-window.submitAuth=async function(){
-  const un=document.getElementById('aUN')?.value.trim()||'';
-  const em=document.getElementById('aEM')?.value.trim()||'';
-  const pw=document.getElementById('aPW')?.value||'';
+window.submitAuth=function(){
+  const un=(document.getElementById('aUN')||{value:''}).value.trim();
+  const em=(document.getElementById('aEM')||{value:''}).value.trim();
+  const pw=(document.getElementById('aPW')||{value:''}).value;
   if(!em||!pw){window.showToast('Please fill all fields','err');return;}
   const btn=document.querySelector('#authModal .btn');
   if(btn){btn.disabled=true;btn.textContent='Please wait...';}
-  try{
-    if(authMode==='signup'){
-      if(!un){window.showToast('Enter a username','err');if(btn){btn.disabled=false;btn.textContent='Create Account';}return;}
-      if(pw.length<6){window.showToast('Password must be at least 6 characters','err');if(btn){btn.disabled=false;btn.textContent='Create Account';}return;}
-      const cr=await createUserWithEmailAndPassword(auth,em,pw);
-      await setDoc(doc(db,'users',cr.user.uid),{
-        username:un,email:em,coins:1000,rating:1200,
-        wins:0,losses:0,phone:'',
-        createdAt:serverTimestamp(),lastDaily:null
+
+  if(authMode==='signup'){
+    if(!un){window.showToast('Enter a username','err');if(btn){btn.disabled=false;btn.textContent='Create Account';}return;}
+    if(pw.length<6){window.showToast('Password min 6 characters','err');if(btn){btn.disabled=false;btn.textContent='Create Account';}return;}
+    auth.createUserWithEmailAndPassword(em,pw)
+      .then(function(cr){
+        return db.collection('users').doc(cr.user.uid).set({
+          username:un,email:em,coins:1000,rating:1200,
+          wins:0,losses:0,phone:'',
+          createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+          lastDaily:null
+        });
+      })
+      .then(function(){
+        window.showToast('✓ Welcome '+un+'! 🎁 1000 coins added');
+        window.closeAuth();
+      })
+      .catch(function(e){
+        window.showToast('✗ '+friendlyError(e.code,e.message),'err');
+        if(btn){btn.disabled=false;btn.textContent='Create Account';}
       });
-      window.showToast('✓ Welcome '+un+'! 🎁 1000 coins added');
-      window.closeAuth();
-    }else{
-      await signInWithEmailAndPassword(auth,em,pw);
-      window.showToast('✓ Welcome back!');
-      window.closeAuth();
-    }
-  }catch(e){
-    const msg=e.code==='auth/user-not-found'?'No account with this email':
-              e.code==='auth/wrong-password'?'Incorrect password':
-              e.code==='auth/invalid-credential'?'Incorrect email or password':
-              e.code==='auth/email-already-in-use'?'Email already registered':
-              e.code==='auth/invalid-email'?'Invalid email address':
-              e.message;
-    window.showToast('✗ '+msg,'err');
-    const b=document.querySelector('#authModal .btn');
-    if(b){b.disabled=false;b.textContent=authMode==='signup'?'Create Account':'Sign In';}
+  }else{
+    auth.signInWithEmailAndPassword(em,pw)
+      .then(function(){
+        window.showToast('✓ Welcome back!');
+        window.closeAuth();
+      })
+      .catch(function(e){
+        window.showToast('✗ '+friendlyError(e.code,e.message),'err');
+        if(btn){btn.disabled=false;btn.textContent='Sign In';}
+      });
   }
 };
 
-window.googleLogin=async function(){
-  try{
-    const provider=new GoogleAuthProvider();
-    provider.setCustomParameters({prompt:'select_account'});
-    const cr=await signInWithPopup(auth,provider);
-    const user=cr.user;
-    const snap=await getDoc(doc(db,'users',user.uid));
-    if(!snap.exists()){
-      await setDoc(doc(db,'users',user.uid),{
-        username:user.displayName||user.email.split('@')[0],
-        email:user.email,coins:1000,rating:1200,
-        wins:0,losses:0,phone:'',
-        createdAt:serverTimestamp(),lastDaily:null
-      });
-      window.showToast('✓ Welcome '+( user.displayName||'Player')+'! 🎁 1000 coins added');
-    }else{
-      window.showToast('✓ Welcome back, '+(snap.data().username||user.displayName)+'!');
-    }
-    window.closeAuth();
-  }catch(e){
-    if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){
-      window.showToast('✗ Google login failed: '+e.message,'err');
-    }
-  }
+window.googleLogin=function(){
+  const provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  auth.signInWithPopup(provider)
+    .then(function(cr){
+      const user=cr.user;
+      return db.collection('users').doc(user.uid).get()
+        .then(function(snap){
+          if(!snap.exists){
+            return db.collection('users').doc(user.uid).set({
+              username:user.displayName||user.email.split('@')[0],
+              email:user.email,coins:1000,rating:1200,
+              wins:0,losses:0,phone:'',
+              createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+              lastDaily:null
+            }).then(function(){
+              window.showToast('✓ Welcome '+( user.displayName||'Player')+'! 🎁 1000 coins');
+            });
+          }else{
+            window.showToast('✓ Welcome back, '+(snap.data().username||user.displayName)+'!');
+          }
+        });
+    })
+    .then(function(){window.closeAuth();})
+    .catch(function(e){
+      if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){
+        window.showToast('✗ '+e.message,'err');
+      }
+    });
 };
 
-window.doLogout=async function(){
+window.doLogout=function(){
   if(window._leaveGame)window._leaveGame();
-  await signOut(auth);
-  window.showToast('Logged out');
-  window.showPage('home');
+  auth.signOut().then(function(){
+    window.showToast('Logged out');
+    window.showPage('home');
+  });
 };
 
-window.resendVerification=async function(em,pw){
-  try{
-    if(em&&pw){
-      const cr=await signInWithEmailAndPassword(auth,em,pw);
-      await sendEmailVerification(cr.user);
-      await signOut(auth);
-    }else if(auth.currentUser){
-      await sendEmailVerification(auth.currentUser);
-    }
-    window.showToast('✓ Verification email sent!');
-  }catch(e){window.showToast('Error: '+e.message,'err');}
-};
+function friendlyError(code,msg){
+  if(code==='auth/user-not-found')return'No account with this email';
+  if(code==='auth/wrong-password')return'Incorrect password';
+  if(code==='auth/invalid-credential')return'Incorrect email or password';
+  if(code==='auth/email-already-in-use')return'Email already registered';
+  if(code==='auth/invalid-email')return'Invalid email address';
+  if(code==='auth/weak-password')return'Password too weak (min 6 chars)';
+  return msg;
+}
 
-window._firebaseReady=true;
-
-// ── AUTH STATE ──
-onAuthStateChanged(auth,async(user)=>{
-  const isGoogle=user?.providerData?.some(p=>p.providerId==='google.com');
-  const isVerified=user?.emailVerified;
+// ── AUTH STATE CHANGE ──
+auth.onAuthStateChanged(async function(user){
   const hb=document.getElementById('hbtns');
   const guestNav=document.getElementById('guestNav');
   const sbUser=document.getElementById('sbUser');
@@ -1366,17 +1356,17 @@ onAuthStateChanged(auth,async(user)=>{
 
   if(user){
     CU=user;window._CU=user;
-    let snap=await getDoc(doc(db,'users',user.uid));
-    if(!snap.exists()&&isGoogle){
-      await setDoc(doc(db,'users',user.uid),{
-        username:user.displayName||user.email.split('@')[0],
-        email:user.email,coins:1000,rating:1200,
-        wins:0,losses:0,phone:'',
-        createdAt:serverTimestamp(),lastDaily:null
-      });
-      snap=await getDoc(doc(db,'users',user.uid));
-    }
-    if(snap.exists()){
+    try{
+      let snap=await db.collection('users').doc(user.uid).get();
+      if(!snap.exists){
+        await db.collection('users').doc(user.uid).set({
+          username:user.displayName||user.email.split('@')[0],
+          email:user.email,coins:1000,rating:1200,
+          wins:0,losses:0,phone:'',
+          createdAt:firebase.firestore.FieldValue.serverTimestamp(),lastDaily:null
+        });
+        snap=await db.collection('users').doc(user.uid).get();
+      }
       UD=snap.data();window._UD=UD;
       if(sidebar)sidebar.classList.add('logged-in');
       if(sbUser)sbUser.style.display='flex';
@@ -1384,7 +1374,7 @@ onAuthStateChanged(auth,async(user)=>{
       const unEl=document.getElementById('sbUN');
       const tierEl=document.getElementById('sbTier');
       if(unEl)unEl.textContent=UD.username||'—';
-      if(tierEl)tierEl.textContent=getTier(UD.rating||1200).icon+' '+getTier(UD.rating||1200).name+' · '+(UD.rating||1200);
+      if(tierEl&&typeof getTier==='function')tierEl.textContent=getTier(UD.rating||1200).icon+' '+getTier(UD.rating||1200).name;
       if(guestNav)guestNav.style.display='none';
       if(hb)hb.innerHTML=`<div class="profile-btn" onclick="toggleProfileDropdown()">👤<div class="profile-dropdown" id="profDrop"><div class="pd-item" onclick="showPage('profile')">👤 My Profile</div><div class="pd-item" onclick="showPage('stats')">📊 Stats</div><div class="pd-item" onclick="doLogout()">🚪 Logout</div></div></div>`;
       if(typeof loadLB==='function')loadLB();
@@ -1394,7 +1384,7 @@ onAuthStateChanged(auth,async(user)=>{
       if(typeof buildAwards==='function')buildAwards();
       if(typeof listenGlobalChat==='function')listenGlobalChat();
       if(typeof listenOnlineUsers==='function')listenOnlineUsers();
-    }
+    }catch(e){console.error('Auth state error:',e);}
   }else{
     CU=null;UD=null;window._CU=null;window._UD=null;
     if(sidebar)sidebar.classList.remove('logged-in');
@@ -1406,8 +1396,8 @@ onAuthStateChanged(auth,async(user)=>{
   }
 });
 
-window.toggleProfileDropdown=()=>{document.getElementById('profDrop')?.classList.toggle('open');};
-document.addEventListener('click',(e)=>{if(!e.target.closest('.profile-btn'))document.getElementById('profDrop')?.classList.remove('open');});
+window.toggleProfileDropdown=function(){document.getElementById('profDrop')?.classList.toggle('open');};
+document.addEventListener('click',function(e){if(!e.target.closest('.profile-btn'))document.getElementById('profDrop')?.classList.remove('open');});
 
 // ── TIER SYSTEM ──
 const TIERS=[
