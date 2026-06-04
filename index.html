@@ -1453,8 +1453,7 @@ const FAKE_PLAYERS=[
 ];
 async function loadLB(){
   try{
-    const q=query(collection(db,'users'),orderBy('rating','desc'),limit(30));
-    const snap=await getDocs(q);
+    const snap=await db.collection('users').orderBy('rating','desc').limit(30).get();
     let players=[...FAKE_PLAYERS];
     snap.docs.forEach(d=>{const u={...d.data(),uid:d.id};if(!players.find(p=>p.username===u.username))players.push(u);});
     players.sort((a,b)=>(b.rating||0)-(a.rating||0));
@@ -1545,7 +1544,7 @@ window.claimDaily=async()=>{
   const last=UD.lastDaily?.toDate?.()?.toDateString(),today=new Date().toDateString();
   if(last===today){window.showToast('Already claimed today!','err');return;}
   const bonus=50+Math.floor(Math.random()*150);
-  await updateDoc(doc(db,'users',CU.uid),{coins:increment(bonus),lastDaily:serverTimestamp()});
+  await db.collection('users').doc(CU.uid).update({coins:firebase.firestore.FieldValue.increment(bonus),lastDaily:firebase.firestore.FieldValue.serverTimestamp()});
   UD.coins+=bonus;UD.lastDaily={toDate:()=>new Date()};
   checkDailyBtn();loadProfilePage();refreshStatsPage();
   window.showToast(`🎁 +${bonus} coins! Daily bonus claimed`);
@@ -1556,8 +1555,8 @@ window.enterTournament=async(name,fee,tid)=>{
   if(!CU||!UD){openAuth('login');return;}
   if(UD.coins<fee){window.showToast('Not enough coins!','err');return;}
   if(!confirm(`Join ${name} for ${fee} coins?`))return;
-  await updateDoc(doc(db,'users',CU.uid),{coins:increment(-fee)});
-  await update(ref(rtdb,`tournaments/${tid}/${CU.uid}`),{username:UD.username,rating:UD.rating||1200,joinedAt:Date.now()});
+  await db.collection('users').doc(CU.uid).update({coins:firebase.firestore.FieldValue.increment(-fee)});
+  await rtdb.ref(`tournaments/${tid}/${CU.uid}`).update({username:UD.username,rating:UD.rating||1200,joinedAt:Date.now()});
   UD.coins-=fee;loadProfilePage();
   window.showToast(`✓ Joined ${name}! −${fee} coins`);
 };
@@ -1565,11 +1564,11 @@ window.joinTournament=async(name,fee)=>{
   if(!CU||!UD){openAuth('login');return;}
   if(fee>0&&UD.coins<fee){window.showToast('Not enough coins!','err');return;}
   if(fee>0&&!confirm(`Join ${name} for ${fee} coins?`))return;
-  if(fee>0){await updateDoc(doc(db,'users',CU.uid),{coins:increment(-fee)});UD.coins-=fee;}
+  if(fee>0){await db.collection('users').doc(CU.uid).update({coins:firebase.firestore.FieldValue.increment(-fee)});UD.coins-=fee;}
   window.showToast(`✓ Registered for ${name}!${fee>0?' −'+fee+' coins':''}`);
   loadProfilePage();
 };
-['t1','t2','t3'].forEach((tid,i)=>{onValue(ref(rtdb,`tournaments/${tid}`),(s)=>{const c=s.exists()?Object.keys(s.val()).length:0;const el=document.getElementById(`t${i+1}p`);if(el)el.textContent=c+' registered';});});
+['t1','t2','t3'].forEach((tid,i)=>{rtdb.ref(`tournaments/${tid}`).on('value',(s)=>{const c=s.exists()?Object.keys(s.val()).length:0;const el=document.getElementById(`t${i+1}p`);if(el)el.textContent=c+' registered';});});
 // Fake counts for new tournament sections
 const fakeTournCounts={sw1p:14,sw2p:8,sw3p:22};
 Object.entries(fakeTournCounts).forEach(([id,c])=>{const el=document.getElementById(id);if(el)el.textContent=c+' registered';});
@@ -1579,21 +1578,21 @@ let mmRef=null;
 window.startMatchmaking=async()=>{
   if(!CU||!UD){openAuth('login');return;}
   const btn=document.getElementById('matchBtn'),st=document.getElementById('matchSt');
-  if(mmRef){remove(ref(rtdb,`matchmaking/${CU.uid}`));mmRef=null;btn.textContent='Find Opponent';st.style.display='none';return;}
+  if(mmRef){rtdb.ref(`matchmaking/${CU.uid}`).remove();mmRef=null;btn.textContent='Find Opponent';st.style.display='none';return;}
   const tc=parseInt(document.getElementById('mtc').value);
   btn.textContent='Cancel';st.style.display='block';
-  const snap=await get(ref(rtdb,'matchmaking'));
+  const snap=await rtdb.ref('matchmaking').get();
   let matched=false;
-  if(snap.exists()){for(const[uid,data]of Object.entries(snap.val())){if(uid!==CU.uid&&data.timeControl===tc){const code=Math.random().toString(36).substr(2,6).toUpperCase();await set(ref(rtdb,`games/${code}`),{white:uid,black:CU.uid,whiteUser:data.username,blackUser:UD.username,whiteRating:data.rating||1200,blackRating:UD.rating||1200,timeControl:tc,moves:[],status:'active',createdAt:Date.now()});remove(ref(rtdb,`matchmaking/${uid}`));matched=true;btn.textContent='Find Opponent';st.style.display='none';mmRef=null;window.showToast('✓ Opponent found!');window.joinGameRoom(code,'b');break;}}}
-  if(!matched){mmRef=ref(rtdb,`matchmaking/${CU.uid}`);await set(mmRef,{username:UD.username,rating:UD.rating||1200,timeControl:tc,joinedAt:Date.now()});onDisconnect(mmRef).remove();
-    onValue(ref(rtdb,'games'),(s)=>{if(!s.exists())return;for(const[code,g]of Object.entries(s.val())){if(g.white===CU.uid&&g.status==='active'&&!window._gameCode){remove(ref(rtdb,`matchmaking/${CU.uid}`));mmRef=null;btn.textContent='Find Opponent';st.style.display='none';window.showToast('✓ Opponent found!');window.joinGameRoom(code,'w');break;}}});
+  if(snap.exists()){for(const[uid,data]of Object.entries(snap.val())){if(uid!==CU.uid&&data.timeControl===tc){const code=Math.random().toString(36).substr(2,6).toUpperCase();await rtdb.ref(`games/${code}`).set({white:uid,black:CU.uid,whiteUser:data.username,blackUser:UD.username,whiteRating:data.rating||1200,blackRating:UD.rating||1200,timeControl:tc,moves:[],status:'active',createdAt:Date.now()});rtdb.ref(`matchmaking/${uid}`).remove();matched=true;btn.textContent='Find Opponent';st.style.display='none';mmRef=null;window.showToast('✓ Opponent found!');window.joinGameRoom(code,'b');break;}}}
+  if(!matched){mmRef=rtdb.ref(`matchmaking/${CU.uid}`);await mmRef.set({username:UD.username,rating:UD.rating||1200,timeControl:tc,joinedAt:Date.now()});mmRef.onDisconnect().remove();
+    rtdb.ref('games').on('value',(s)=>{if(!s.exists())return;for(const[code,g]of Object.entries(s.val())){if(g.white===CU.uid&&g.status==='active'&&!window._gameCode){rtdb.ref(`matchmaking/${CU.uid}`).remove();mmRef=null;btn.textContent='Find Opponent';st.style.display='none';window.showToast('✓ Opponent found!');window.joinGameRoom(code,'w');break;}}});
   }
 };
 window.createRoom=async()=>{
   if(!CU||!UD){openAuth('login');return;}
   const tc=parseInt(document.getElementById('ftc').value);
   const code=Math.random().toString(36).substr(2,6).toUpperCase();
-  await set(ref(rtdb,`games/${code}`),{white:CU.uid,black:null,whiteUser:UD.username,blackUser:null,whiteRating:UD.rating||1200,blackRating:null,timeControl:tc,moves:[],status:'waiting',createdAt:Date.now()});
+  await rtdb.ref(`games/${code}`).set({white:CU.uid,black:null,whiteUser:UD.username,blackUser:null,whiteRating:UD.rating||1200,blackRating:null,timeControl:tc,moves:[],status:'waiting',createdAt:Date.now()});
   document.getElementById('roomDisplay').style.display='block';document.getElementById('roomCode').textContent=code;
   window.showToast('Room created! Share code: '+code);window.joinGameRoom(code,'w');
 };
@@ -1601,12 +1600,12 @@ window.joinRoom=async()=>{
   if(!CU||!UD){openAuth('login');return;}
   const code=document.getElementById('joinCode').value.trim().toUpperCase();
   if(!code){window.showToast('Enter room code','err');return;}
-  const snap=await get(ref(rtdb,`games/${code}`));
+  const snap=await rtdb.ref(`games/${code}`).get();
   if(!snap.exists()){window.showToast('Room not found!','err');return;}
   const g=snap.val();
   if(g.white===CU.uid){window.showToast('That is your own room!','err');return;}
   if(g.black&&g.black!==CU.uid){window.showToast('Room is full!','err');return;}
-  await update(ref(rtdb,`games/${code}`),{black:CU.uid,blackUser:UD.username,blackRating:UD.rating||1200,status:'active'});
+  await rtdb.ref(`games/${code}`).update({black:CU.uid,blackUser:UD.username,blackRating:UD.rating||1200,status:'active'});
   window.showToast('Joined room!');window.joinGameRoom(code,'b');
 };
 window.quickJoin=async(code)=>{document.getElementById('joinCode').value=code;window.joinRoom();};
@@ -1616,10 +1615,10 @@ let gameRef=null,chatRef=null,timerIv=null;
 window._gameCode=null;window._myColor='w';window._gameTimers={w:0,b:0};window._gameData=null;
 window.joinGameRoom=(code,color)=>{
   window._gameCode=code;window._myColor=color;
-  gameRef=ref(rtdb,`games/${code}`);chatRef=ref(rtdb,`chats/${code}`);
+  gameRef=rtdb.ref(`games/${code}`);chatRef=rtdb.ref(`chats/${code}`);
   document.getElementById('chatPanel').style.display='block';document.getElementById('oppDot').style.display='inline-block';
   showPage('play');
-  onValue(gameRef,(s)=>{
+  gameRef.on('value',(s)=>{
     if(!s.exists())return;const g=s.val();window._gameData=g;
     document.getElementById('meName').textContent=(color==='w'?g.whiteUser:g.blackUser||'You')+' ('+color.toUpperCase()+')';
     document.getElementById('oppName').textContent=(color==='w'?g.blackUser||'Waiting…':g.whiteUser)||'Waiting…';
@@ -1627,29 +1626,29 @@ window.joinGameRoom=(code,color)=>{
     if(['checkmate','draw','resigned'].includes(g.status)){clearInterval(timerIv);showGoModal(g);awardCoins2(g.winner===CU?.uid);}
     if(g.timeControl>0){window._gameTimers.w=g.timerW??g.timeControl;window._gameTimers.b=g.timerB??g.timeControl;updateTimers();}
   });
-  onValue(chatRef,(s)=>{if(!s.exists())return;const box=document.getElementById('chatMsgs');box.innerHTML='';Object.values(s.val()).sort((a,b)=>a.t-b.t).forEach(m=>{box.innerHTML+=`<div class="cm"><span class="cmu">${m.u}: </span><span class="cmt">${escHtml(m.msg)}</span></div>`;});box.scrollTop=box.scrollHeight;});
+  chatRef.on('value',(s)=>{if(!s.exists())return;const box=document.getElementById('chatMsgs');box.innerHTML='';Object.values(s.val()).sort((a,b)=>a.t-b.t).forEach(m=>{box.innerHTML+=`<div class="cm"><span class="cmu">${m.u}: </span><span class="cmt">${escHtml(m.msg)}</span></div>`;});box.scrollTop=box.scrollHeight;});
 };
 function updateTimers(){const f=s=>{const m=Math.floor(s/60),sc=s%60;return m+':'+(sc<10?'0':'')+sc};const mc=window._myColor;document.getElementById('meTimer').textContent=window._gameTimers[mc]>0?f(window._gameTimers[mc]):'∞';document.getElementById('oppTimer').textContent=window._gameTimers[mc==='w'?'b':'w']>0?f(window._gameTimers[mc==='w'?'b':'w']):'∞';}
-window.sendChat=async()=>{if(!CU||!chatRef)return;const inp=document.getElementById('chatIn');const msg=inp.value.trim();if(!msg)return;inp.value='';await push(chatRef,{u:UD?.username||'?',msg,t:Date.now()});};
-window.offerDraw=async()=>{if(!gameRef){window.showToast('No active online game','err');return;}if(confirm('Offer draw?'))await update(gameRef,{status:'draw',winner:null,winnerUser:'Draw'});};
+window.sendChat=async()=>{if(!CU||!chatRef)return;const inp=document.getElementById('chatIn');const msg=inp.value.trim();if(!msg)return;inp.value='';await chatRef.push({u:UD?.username||'?',msg,t:Date.now()});};
+window.offerDraw=async()=>{if(!gameRef){window.showToast('No active online game','err');return;}if(confirm('Offer draw?'))await gameRef.update({status:'draw',winner:null,winnerUser:'Draw'});};
 window.resignGame=async()=>{
   if(!gameRef){if(window._playMode==='ai'){window._pGameOver=true;window.showToast('Game resigned');resetPlayGame();}return;}
   if(!confirm('Resign?'))return;const g=window._gameData;const opp=window._myColor==='w'?g?.black:g?.white;const oppU=window._myColor==='w'?g?.blackUser:g?.whiteUser;
-  await update(gameRef,{status:'resigned',winner:opp,winnerUser:oppU});
+  await gameRef.update({status:'resigned',winner:opp,winnerUser:oppU});
 };
 function showGoModal(g){const won=g.winner===CU?.uid||(!g.winner&&g.status==='draw');document.getElementById('goIcon').textContent=g.status==='draw'?'½':won?'♛':'♚';document.getElementById('goTitle').textContent=g.status==='draw'?'Draw!':won?'You Win!':'You Lose!';document.getElementById('goMsg').textContent=g.status==='draw'?'The game ended in a draw.':(won?'Congratulations! Well played.':'Better luck next time. Winner: '+(g.winnerUser||'Opponent'));document.getElementById('goModal').classList.add('show');}
 async function awardCoins2(won){
   if(!CU||!UD)return;
   const coins=won?150:20,rc=won?10:-8;
-  await updateDoc(doc(db,'users',CU.uid),{coins:increment(coins),rating:increment(rc),[won?'wins':'losses']:increment(1)});
+  const _upd={coins:firebase.firestore.FieldValue.increment(coins),rating:firebase.firestore.FieldValue.increment(rc)};_upd[won?'wins':'losses']=firebase.firestore.FieldValue.increment(1);await db.collection('users').doc(CU.uid).update(_upd);
   UD.coins+=coins;UD.rating=(UD.rating||1200)+rc;if(won)UD.wins++;else UD.losses++;
   loadLB();loadProfilePage();refreshStatsPage();buildAwards();
   window.showToast((won?'+'+coins+' coins, +10 rating':'+'+coins+' coins, −8 rating'));
 }
-window._leaveGame=()=>{if(gameRef){off(gameRef);gameRef=null;}if(chatRef){off(chatRef);chatRef=null;}clearInterval(timerIv);window._gameCode=null;};
+window._leaveGame=()=>{if(gameRef){gameRef.off();gameRef=null;}if(chatRef){chatRef.off();chatRef=null;}clearInterval(timerIv);window._gameCode=null;};
 
 // Live rooms list
-onValue(ref(rtdb,'games'),(s)=>{const box=document.getElementById('activeRooms');if(!box)return;if(!s.exists()){box.innerHTML='';return;}const rooms=s.val();box.innerHTML='';Object.entries(rooms).filter(([,g])=>g.status==='waiting').forEach(([code,g])=>{box.innerHTML+=`<div class="room-item"><div><div class="room-name"><span class="waiting-dot"></span>${g.whiteUser}</div><div class="room-info">Rating ${g.whiteRating||1200} · ${g.timeControl?Math.floor(g.timeControl/60)+'min':'∞'}</div></div><button class="btn btn-sm" onclick="quickJoin('${code}')">Join</button></div>`;});});
+rtdb.ref('games').on('value',(s)=>{const box=document.getElementById('activeRooms');if(!box)return;if(!s.exists()){box.innerHTML='';return;}const rooms=s.val();box.innerHTML='';Object.entries(rooms).filter(([,g])=>g.status==='waiting').forEach(([code,g])=>{box.innerHTML+=`<div class="room-item"><div><div class="room-name"><span class="waiting-dot"></span>${g.whiteUser}</div><div class="room-info">Rating ${g.whiteRating||1200} · ${g.timeControl?Math.floor(g.timeControl/60)+'min':'∞'}</div></div><button class="btn btn-sm" onclick="quickJoin('${code}')">Join</button></div>`;});});
 
 // ── PROFILE PAGE ──
 function loadProfilePage(){
@@ -1669,7 +1668,7 @@ function loadProfilePage(){
 window.saveProfile=async()=>{
   if(!CU||!UD){window.showToast('Please login','err');return;}
   const phone=document.getElementById('profEditPhone').value.trim();
-  await updateDoc(doc(db,'users',CU.uid),{phone});
+  await db.collection('users').doc(CU.uid).update({phone});
   UD.phone=phone;
   window.showToast('✓ Profile saved!');
 };
@@ -1720,27 +1719,28 @@ function refreshStatsPage(){
 }
 
 // ── AWARDS ──
-const AWARD_DEFS=[
-  {icon:'🏆',name:'First Win',desc:'Win your first game',check:u=>u.wins>=1},
-  {icon:'🔥',name:'Hot Streak',desc:'Win 5 games',check:u=>u.wins>=5},
-  {icon:'💎',name:'Diamond',desc:'Reach 1400 rating',check:u=>(u.rating||1200)>=1400},
-  {icon:'👑',name:'Legend',desc:'Reach 2400 rating',check:u=>(u.rating||1200)>=2400},
-  {icon:'☀️',name:'Daily Player',desc:'Claim daily bonus',check:u=>!!u.lastDaily},
-  {icon:'🪙',name:'Coin Hoarder',desc:'Earn 5000 coins',check:u=>(u.coins||0)>=5000},
-  {icon:'⚔️',name:'Warrior',desc:'Play 20 games',check:u=>(u.wins||0)+(u.losses||0)>=20},
-  {icon:'♛',name:'Grandmaster',desc:'Reach 2200 rating',check:u=>(u.rating||1200)>=2200},
+var AWARD_DEFS=[
+  {icon:'🏆',name:'First Win',desc:'Win your first game',check:function(u){return u.wins>=1;}},
+  {icon:'🔥',name:'Hot Streak',desc:'Win 5 games',check:function(u){return u.wins>=5;}},
+  {icon:'💎',name:'Diamond',desc:'Reach 1400 rating',check:function(u){return(u.rating||1200)>=1400;}},
+  {icon:'👑',name:'Legend',desc:'Reach 2400 rating',check:function(u){return(u.rating||1200)>=2400;}},
+  {icon:'☀️',name:'Daily Player',desc:'Claim daily bonus',check:function(u){return!!u.lastDaily;}},
+  {icon:'🪙',name:'Coin Hoarder',desc:'Earn 5000 coins',check:function(u){return(u.coins||0)>=5000;}},
+  {icon:'⚔️',name:'Warrior',desc:'Play 20 games',check:function(u){return(u.wins||0)+(u.losses||0)>=20;}},
+  {icon:'♛',name:'Grandmaster',desc:'Reach 2200 rating',check:function(u){return(u.rating||1200)>=2200;}},
 ];
 function buildAwards(){
   const box=document.getElementById('awardsGrid');if(!box)return;
   if(!UD){box.innerHTML='<div style="color:var(--muted);font-size:13px">Login to see awards</div>';return;}
-  box.innerHTML=AWARD_DEFS.map(a=>`<div class="award-item ${a.check(UD)?'earned':''}"><div class="aw-icon">${a.icon}</div><div class="aw-name">${a.name}</div><div class="aw-desc">${a.desc}</div></div>`).join('');
+  if(!AWARD_DEFS||!AWARD_DEFS.length)return;
+  box.innerHTML=AWARD_DEFS.map(function(a){return'<div class="award-item '+(a.check(UD)?'earned':'')+'"><div class="aw-icon">'+a.icon+'</div><div class="aw-name">'+a.name+'</div><div class="aw-desc">'+a.desc+'</div></div>';}).join('');
 }
 
 // ── GLOBAL CHAT ──
 let globalChatRef=null,onlineRef=null;
 function listenGlobalChat(){
-  globalChatRef=ref(rtdb,'globalChat');
-  onValue(globalChatRef,(s)=>{
+  globalChatRef=rtdb.ref('globalChat');
+  globalChatRef.on('value',(s)=>{
     if(!s.exists())return;
     const box=document.getElementById('globalChatMsgs');if(!box)return;
     const msgs=Object.values(s.val()).sort((a,b)=>a.t-b.t).slice(-100);
@@ -1757,16 +1757,16 @@ window.sendGlobalChat=async()=>{
   const inp=document.getElementById('globalChatIn');const msg=inp.value.trim();
   if(!msg)return;inp.value='';
   const lang=document.getElementById('chatLang').value;
-  await push(ref(rtdb,'globalChat'),{u:UD.username,uid:CU.uid,msg,lang,t:Date.now()});
+  await rtdb.ref('globalChat').push({u:UD.username,uid:CU.uid,msg,lang,t:Date.now()});
 };
 window.switchLang=()=>{/* language filter can be added */};
 
 function listenOnlineUsers(){
   if(!CU||!UD)return;
-  onlineRef=ref(rtdb,`online/${CU.uid}`);
-  set(onlineRef,{username:UD.username,rating:UD.rating||1200,t:Date.now()});
+  onlineRef=rtdb.ref(`online/${CU.uid}`);
+  onlineRef.set({username:UD.username,rating:UD.rating||1200,t:Date.now()});
   onDisconnect(onlineRef).remove();
-  onValue(ref(rtdb,'online'),(s)=>{
+  rtdb.ref('online').on('value',(s)=>{
     const box=document.getElementById('onlineUsersList');const cnt=document.getElementById('onlineCount');if(!box||!cnt)return;
     if(!s.exists()){box.innerHTML='';cnt.textContent='0';return;}
     const users=Object.values(s.val());cnt.textContent=users.length;
@@ -1793,7 +1793,7 @@ window.submitDeposit=async()=>{
   if(!amount||amount<10){window.showToast('Minimum deposit is 10 USDT','err');return;}
   if(!txid){window.showToast('Please enter your Transaction ID','err');return;}
   try{
-    await addDoc(collection(db,'deposits'),{userId:CU.uid,username:UD.username,email:UD.email,amount,txid,note,status:'pending',createdAt:serverTimestamp()});
+    await db.collection('deposits').add({userId:CU.uid,username:UD.username,email:UD.email,amount,txid,note,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     document.getElementById('dpAmount').value='';
     document.getElementById('dpTxid').value='';
     document.getElementById('dpNote').value='';
@@ -1812,7 +1812,7 @@ window.submitWithdrawal=async()=>{
   if(!wallet){window.showToast('Please enter your wallet address','err');return;}
   if((UD.coins||0)<amount){window.showToast('Insufficient balance!','err');return;}
   try{
-    await addDoc(collection(db,'withdrawals'),{userId:CU.uid,username:UD.username,email:UD.email,amount,wallet,note,status:'pending',createdAt:serverTimestamp()});
+    await db.collection('withdrawals').add({userId:CU.uid,username:UD.username,email:UD.email,amount,wallet,note,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     document.getElementById('wdAmount').value='';
     document.getElementById('wdWallet').value='';
     document.getElementById('wdNote').value='';
@@ -1824,7 +1824,7 @@ window.submitWithdrawal=async()=>{
 async function loadMyDeposits(){
   if(!CU)return;
   try{
-    const snap=await getDocs(query(collection(db,'deposits'),where('userId','==',CU.uid),orderBy('createdAt','desc')));
+    const snap=await db.collection('deposits').where('userId','==',CU.uid).orderBy('createdAt','desc').get();
     const rows=snap.docs.map(d=>{const r=d.data();return`<tr>
       <td style="color:var(--muted)">${r.createdAt?.toDate?.()?.toLocaleDateString()||'—'}</td>
       <td style="color:var(--green);font-weight:700">${r.amount} USDT</td>
@@ -1837,7 +1837,7 @@ async function loadMyDeposits(){
 async function loadMyWithdrawals(){
   if(!CU)return;
   try{
-    const snap=await getDocs(query(collection(db,'withdrawals'),where('userId','==',CU.uid),orderBy('createdAt','desc')));
+    const snap=await db.collection('withdrawals').where('userId','==',CU.uid).orderBy('createdAt','desc').get();
     const rows=snap.docs.map(d=>{const r=d.data();return`<tr>
       <td style="color:var(--muted)">${r.createdAt?.toDate?.()?.toLocaleDateString()||'—'}</td>
       <td style="color:var(--red);font-weight:700">${r.amount} USDT</td>
@@ -1915,7 +1915,7 @@ function renderPlay(){document.getElementById('pBoard').dataset.clickHandler='pl
 function pCheckEnd(){const mvs=allL(pTurn,pBrd,pEp,pCr),k=kng(pTurn,pBrd),inC=atk(k,OPP(pTurn),pBrd,pEp,pCr);if(mvs.length===0){window._pGameOver=true;if(inC){setSt('pSt',(pTurn==='w'?'Black':'White')+' wins by checkmate!');if(window._playMode==='ai'){setTimeout(()=>{document.getElementById('goIcon').textContent=pTurn!==window._playColor?'♛':'♚';document.getElementById('goTitle').textContent=pTurn!==window._playColor?'You Win!':'You Lose!';document.getElementById('goMsg').textContent=pTurn!==window._playColor?'Congratulations!':'Better luck next time.';document.getElementById('goModal').classList.add('show');},400);}return{status:'checkmate',winner:OPP(pTurn)};}else{setSt('pSt','Stalemate — Draw!');return{status:'draw',winner:null};}}if(inC)setSt('pSt',(pTurn==='w'?'White':'Black')+' in check!');else setSt('pSt',pTurn==='w'?'White to move':'Black to move');return null;}
 function playClick(i){if(window._pGameOver)return;if((window._playMode==='friend'||window._playMode==='online')&&pTurn!==window._playColor)return;const p=pBrd[i];if(pSel===null){if(!p||p.c!==pTurn)return;pSel=i;pLm=legal(i,pBrd,pEp,pCr).map(m=>m.t);renderPlay();}else{if(i===pSel){pSel=null;pLm=[];renderPlay();return;}if(p&&p.c===pTurn){pSel=i;pLm=legal(i,pBrd,pEp,pCr).map(m=>m.t);renderPlay();return;}const mvs=legal(pSel,pBrd,pEp,pCr),mv=mvs.find(m=>m.t===i);if(mv)pDoMove(mv);else{pSel=null;pLm=[];renderPlay();}}}
 async function pDoMove(mv){pHist.push({b:pBrd.slice(),t:pTurn,s:pSel,l:pLm.slice(),lv:pLmv,cr:{...pCr},ep:pEp});const{b,ep:ne,cr:nc}=applyM(mv,pBrd,pEp,pCr);pBrd=b;pEp=ne;pCr=nc;pLmv=mv;pSel=null;pLm=[];pTurn=OPP(pTurn);window._pMoveHist.push(mv);updMvList();renderPlay();const ended=pCheckEnd();
-  if((window._playMode==='friend'||window._playMode==='match')&&window._gameCode){try{const gref=window._ref(window._rtdb,`games/${window._gameCode}`);const mArr=window._pMoveHist.map(m=>JSON.stringify(m));const upd={moves:mArr};if(ended)Object.assign(upd,{status:ended.status,winner:ended.winner});await window._update(gref,upd);}catch(e){console.warn('sync',e);}}
+  if((window._playMode==='friend'||window._playMode==='match')&&window._gameCode){try{const gref=rtdb.ref(`games/${window._gameCode}`);const mArr=window._pMoveHist.map(m=>JSON.stringify(m));const upd={moves:mArr};if(ended)Object.assign(upd,{status:ended.status,winner:ended.winner});await gref.update(upd);}catch(e){console.warn('sync',e);}}
   if(!ended&&window._playMode==='ai'&&pTurn==='b'){setSt('pSt','AI thinking…');const depth=parseInt(document.getElementById('aiDiff').value)||2;setTimeout(()=>{const bm=bestAI(pBrd,depth,pEp,pCr);if(bm)pDoMove(bm);},500);}
 }
 function syncFromMoves(movesArr){resetPlayBrdState();movesArr.forEach(ms=>{let m;try{m=typeof ms==='string'?JSON.parse(ms):ms;}catch{return;}const{b,ep:ne,cr:nc}=applyM(m,pBrd,pEp,pCr);pBrd=b;pEp=ne;pCr=nc;pLmv=m;pTurn=OPP(pTurn);window._pMoveHist.push(m);});pSel=null;pLm=[];renderPlay();pCheckEnd();updMvList();}
