@@ -3,42 +3,47 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>ChessWin7 — Black Gold Chess Arena</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:wght@300;400&display=swap" rel="stylesheet">
+<title>ChessWin7 — Chess Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#c9a86a;--gold-dark:#b8860b;--gold-dim:rgba(255,215,0,0.13);
-  --bg:#080808;--surface:#0f0f0f;--surface2:#161616;--surface3:#1e1e1e;
-  --border:rgba(184,134,11,0.35);--text:#e8e0d0;--muted:#888;
-  --sidebar-w:260px;
+  --accent:#00e701;--accent-dark:#00c200;--accent-dim:rgba(0,231,1,.12);
+  --blue:#1a9aef;--blue-dim:rgba(26,154,239,.12);
+  --bg:#0f212e;--surface:#1a2c38;--surface2:#213743;--surface3:#2d4a5a;
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+  --text:#ffffff;--muted:#b1bad3;
+  --red:#f93848;--green:#00e701;--orange:#f0a500;
+  --gold:#00e701;--gold-dark:#00c200;--gold-dim:rgba(0,231,1,.12);
+  --sidebar-w:240px;
+  --radius:8px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Crimson Pro',Georgia,serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.45}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body::before{display:none}
 
 /* ── HEADER ── */
-header{position:sticky;top:0;z-index:400;display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:64px;background:rgba(8,8,8,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-.logo{font-family:'Cinzel',serif;font-size:20px;font-weight:900;color:var(--gold);letter-spacing:0.08em;text-decoration:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+header{position:sticky;top:0;z-index:400;display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:64px;background:var(--surface);border-bottom:1px solid var(--border)}
+.logo{font-family:'Inter',sans-serif;font-size:20px;font-weight:900;color:var(--accent);letter-spacing:-0.02em;text-decoration:none;display:flex;align-items:center;gap:10px;cursor:pointer}
 .logo-icon{font-size:24px;filter:drop-shadow(0 0 8px var(--gold))}
 .hbtns{display:flex;gap:8px;align-items:center}
-.btn{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:0.1em;background:var(--gold);color:#000;padding:9px 20px;border-radius:8px;border:none;cursor:pointer;transition:all .2s;box-shadow:0 0 18px rgba(255,215,0,.22);white-space:nowrap}
-.btn:hover{background:#fff;box-shadow:0 0 30px rgba(255,215,0,.5);transform:translateY(-1px)}
+.btn{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;background:var(--accent);color:#000;padding:8px 18px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .15s;white-space:nowrap;font-weight:700}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .btn-sm{padding:7px 15px;font-size:10px}
-.btn-o{background:transparent;color:var(--gold);border:1px solid var(--gold-dark);box-shadow:none}
-.btn-o:hover{background:var(--gold);color:#000}
+.btn-o{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.btn-o:hover{background:var(--surface3)}
 .btn-red{background:#c0392b;color:#fff;box-shadow:none}.btn-red:hover{background:#e74c3c}
 .btn-green{background:#27ae60;color:#fff;box-shadow:none}.btn-green:hover{background:#2ecc71}
 .btn-icon{background:transparent;border:1px solid var(--border);color:var(--text);padding:7px 12px;font-size:16px}
-.btn-icon:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.btn-icon:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
 
 /* ── PRE-LOGIN HEADER NAV ── */
 .guest-nav{display:flex;align-items:center;gap:2px}
-.guest-nav a{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:6px;transition:color .2s,background .2s;cursor:pointer}
-.guest-nav a:hover{color:var(--gold);background:var(--gold-dim)}
-.guest-nav a.promo{color:var(--gold)}
+.guest-nav a{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:6px;transition:color .2s,background .2s;cursor:pointer}
+.guest-nav a:hover{color:var(--accent);background:var(--accent-dim)}
+.guest-nav a.promo{color:var(--accent)}
 
 /* ── 12 UNIQUE BOARD THEMES — truly distinct vivid colors ── */
 /* 1: Classic walnut brown */
@@ -69,9 +74,9 @@ header{position:sticky;top:0;z-index:400;display:flex;justify-content:space-betw
 .mini-piece.bp{color:#0a0a0a;text-shadow:0 1px 5px rgba(255,255,255,.3)}
 
 /* ── GLOBAL BOLD WHITE TEXT ── */
-body{font-weight:600;color:#ffffff}
+body{font-weight:500;color:var(--text)}
 h1,h2,h3,h4,h5,h6{color:#ffffff;font-weight:900}
-p,li,span,a,label,td,th{font-weight:600;color:#ffffff}
+p,li,span,a,label,td,th{font-weight:500;color:var(--text)}
 .sb-rating-badge,.tick-rating,.room-info,.mini-sub,.atog,.card-row .lbl{color:rgba(255,255,255,.6)!important;font-weight:500}
 .btn{font-weight:800}
 .btn-o{font-weight:800}
@@ -80,7 +85,7 @@ input,select{color:#ffffff;font-weight:600}
 /* ── LEADERBOARD full width spaced ── */
 .lb-animated-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;width:100%}
 .lb-anim-header{display:flex;background:var(--surface2);border-bottom:1px solid var(--border);padding:0;width:100%}
-.lb-anim-header span{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);padding:16px 20px;font-weight:800;white-space:nowrap}
+.lb-anim-header span{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-dark);padding:16px 20px;font-weight:800;white-space:nowrap}
 .lb-anim-header .lbh-rank{width:100px;padding-left:24px;flex-shrink:0}
 .lb-anim-header .lbh-player{flex:1;min-width:0}
 .lb-anim-header .lbh-tier{width:170px;flex-shrink:0}
@@ -93,31 +98,31 @@ input,select{color:#ffffff;font-weight:600}
 .lb-trow{display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:var(--surface);flex-shrink:0;height:50px;width:100%}
 .lb-trow:hover{background:var(--surface2)!important}
 .lb-trow.highlight{background:rgba(255,215,0,.07)!important}
-.lb-trow .lbc-rank{width:100px;padding-left:24px;flex-shrink:0;font-family:'Cinzel',serif;font-size:13px;font-weight:800;white-space:nowrap}
-.lb-trow .lbc-player{flex:1;min-width:0;font-family:'Cinzel',serif;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px;color:#ffffff}
+.lb-trow .lbc-rank{width:100px;padding-left:24px;flex-shrink:0;font-family:'Inter',sans-serif;font-size:13px;font-weight:800;white-space:nowrap}
+.lb-trow .lbc-player{flex:1;min-width:0;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px;color:#ffffff}
 .lb-trow .lbc-tier{width:170px;flex-shrink:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
-.lb-trow .lbc-rating{width:120px;flex-shrink:0;font-family:'Cinzel',serif;font-size:14px;font-weight:800;white-space:nowrap;color:var(--gold)}
+.lb-trow .lbc-rating{width:120px;flex-shrink:0;font-family:'Inter',sans-serif;font-size:14px;font-weight:800;white-space:nowrap;color:var(--accent)}
 .lb-trow .lbc-wins{width:100px;flex-shrink:0;font-size:14px;font-weight:700;white-space:nowrap;color:#ffffff}
-.lb-trow .lbc-coins{width:160px;padding-right:24px;flex-shrink:0;font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap;text-align:right}
+.lb-trow .lbc-coins{width:160px;padding-right:24px;flex-shrink:0;font-size:13px;font-weight:800;color:var(--accent);white-space:nowrap;text-align:right}
 
 /* ── FAQ ACCORDION ── */
 .faq-item{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:border-color .2s;background:var(--surface)}
-.faq-item:hover,.faq-item.open{border-color:var(--gold-dark)}
-.faq-q{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;cursor:pointer;font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#ffffff;background:var(--surface);user-select:none;letter-spacing:.04em;gap:12px}
+.faq-item:hover,.faq-item.open{border-color:var(--accent-dark)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:#ffffff;background:var(--surface);user-select:none;letter-spacing:.04em;gap:12px}
 .faq-q:hover{background:var(--surface2)}
-.faq-icon{font-size:18px;color:var(--gold);flex-shrink:0;transition:transform .3s;font-style:normal}
+.faq-icon{font-size:18px;color:var(--accent);flex-shrink:0;transition:transform .3s;font-style:normal}
 .faq-item.open .faq-icon{transform:rotate(45deg)}
 .faq-a{display:none;padding:14px 22px 18px;font-size:15px;color:rgba(255,255,255,.8);line-height:1.8;border-top:1px solid var(--border);background:var(--surface2)}
 .faq-item.open .faq-a{display:block}
 
 /* Profile icon top right */
-.profile-btn{width:38px;height:38px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;position:relative}
-.profile-btn:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(255,215,0,.3)}
-.profile-dropdown{position:absolute;top:48px;right:0;background:#111;border:1px solid var(--gold-dark);border-radius:12px;min-width:160px;z-index:500;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.profile-btn{width:38px;height:38px;border-radius:50%;background:var(--accent-dim);border:2px solid var(--gold-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;position:relative}
+.profile-btn:hover{border-color:var(--accent);box-shadow:0 0 16px rgba(255,215,0,.3)}
+.profile-dropdown{position:absolute;top:48px;right:0;background:var(--surface);border:1px solid var(--border2);border-radius:12px;min-width:160px;z-index:500;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
 .profile-dropdown.open{display:block}
-.pd-item{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.08em;padding:12px 18px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .2s;color:var(--text)}
+.pd-item{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.08em;padding:12px 18px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .2s;color:var(--text)}
 .pd-item:last-child{border-bottom:none}
-.pd-item:hover{background:var(--gold-dim);color:var(--gold)}
+.pd-item:hover{background:var(--accent-dim);color:var(--accent)}
 
 /* ── LAYOUT ── */
 .app-shell{display:flex;min-height:calc(100vh - 64px)}
@@ -128,27 +133,27 @@ input,select{color:#ffffff;font-weight:600}
 .sidebar.collapsed{width:64px}
 .sidebar-toggle{display:flex;align-items:center;justify-content:flex-end;padding:14px 16px;border-bottom:1px solid var(--border)}
 .sb-toggle-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:14px;transition:all .2s}
-.sb-toggle-btn:hover{color:var(--gold);border-color:var(--gold)}
+.sb-toggle-btn:hover{color:var(--accent);border-color:var(--accent)}
 .sb-user{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
-.sb-avatar{width:40px;height:40px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sb-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent-dim);border:2px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .sb-user-info{overflow:hidden}
-.sb-username{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-username{font-family:'Inter',sans-serif;font-size:12px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-rating-badge{font-size:11px;color:var(--muted);margin-top:2px}
 .sidebar.collapsed .sb-user-info,.sidebar.collapsed .sb-text,.sidebar.collapsed .sb-arrow{display:none}
 .sidebar.collapsed .sb-username{display:none}
 .sb-nav{padding:8px 0;flex:1}
-.sb-section-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--muted);padding:14px 18px 6px;text-transform:uppercase}
+.sb-section-label{font-size:10px;letter-spacing:.08em;color:var(--muted);padding:14px 18px 6px;text-transform:uppercase}
 .sidebar.collapsed .sb-section-label{display:none}
-.sb-item{display:flex;align-items:center;gap:12px;padding:11px 18px;cursor:pointer;transition:all .2s;border-radius:0;position:relative;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.07em;color:var(--muted)}
-.sb-item:hover,.sb-item.active{color:var(--gold);background:var(--gold-dim)}
-.sb-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);border-radius:0 3px 3px 0}
+.sb-item{display:flex;align-items:center;gap:12px;padding:11px 18px;cursor:pointer;transition:all .2s;border-radius:0;position:relative;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.07em;color:var(--muted)}
+.sb-item:hover,.sb-item.active{color:var(--accent);background:var(--accent-dim)}
+.sb-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
 .sb-icon{font-size:17px;min-width:24px;text-align:center}
 .sb-arrow{margin-left:auto;font-size:10px;transition:transform .2s}
 .sb-item.open .sb-arrow{transform:rotate(180deg)}
 .sb-sub{display:none;background:var(--surface2)}
 .sb-sub.open{display:block}
-.sb-sub-item{font-family:'Cinzel',serif;font-size:10.5px;padding:9px 18px 9px 54px;cursor:pointer;color:var(--muted);transition:color .2s;letter-spacing:.05em}
-.sb-sub-item:hover,.sb-sub-item.active{color:var(--gold)}
+.sb-sub-item{font-family:'Inter',sans-serif;font-size:10.5px;padding:9px 18px 9px 54px;cursor:pointer;color:var(--muted);transition:color .2s;letter-spacing:.05em}
+.sb-sub-item:hover,.sb-sub-item.active{color:var(--accent)}
 
 /* ── MAIN CONTENT ── */
 .main-content{flex:1;overflow-x:hidden;min-width:0}
@@ -158,11 +163,11 @@ input,select{color:#ffffff;font-weight:600}
 
 /* ── HERO ── */
 .hero{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:80px 56px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 30% 50%,rgba(184,134,11,.08) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 75% 30%,rgba(255,215,0,.05) 0%,transparent 70%);pointer-events:none}
-.hero-eye{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.25em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 30% 50%,rgba(0,231,1,.04) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 75% 30%,rgba(26,154,239,.04) 0%,transparent 70%);pointer-events:none}
+.hero-eye{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.25em;color:var(--accent-dark);text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
 .hero-eye::before{content:'';display:block;width:30px;height:1px;background:var(--gold-dark)}
-h1{font-family:'Cinzel',serif;font-size:54px;font-weight:900;line-height:1.07;margin-bottom:26px}
-.gold{color:var(--gold)}
+h1{font-family:'Inter',sans-serif;font-size:52px;font-weight:800;line-height:1.07;margin-bottom:26px}
+.accent{color:var(--accent)}
 .hdesc{font-size:18px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:38px;max-width:460px}
 .hbtns2{display:flex;gap:14px;flex-wrap:wrap}
 .hbtns2 .btn{font-size:13px;padding:13px 28px}
@@ -172,12 +177,12 @@ h1{font-family:'Cinzel',serif;font-size:54px;font-weight:900;line-height:1.07;ma
 .board-wrap::before{content:'';position:absolute;inset:-28px;border-radius:12px;background:radial-gradient(ellipse at center,rgba(255,215,0,.1) 0%,transparent 70%);pointer-events:none}
 .board-outer{display:flex;gap:0;align-items:flex-start}
 .rank-col{display:flex;flex-direction:column;width:22px}
-.rank-col span{height:55px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark)}
+.rank-col span{height:55px;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:10px;color:var(--accent-dark)}
 .file-row{display:flex;padding-left:0}
-.file-row span{width:55px;text-align:center;font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark);padding-top:4px}
-.chessboard{display:grid;grid-template-columns:repeat(8,55px);grid-template-rows:repeat(8,55px);border:2px solid var(--gold-dark);border-radius:3px;overflow:hidden;box-shadow:0 0 60px rgba(184,134,11,.3),0 0 120px rgba(184,134,11,.1)}
+.file-row span{width:55px;text-align:center;font-family:'Inter',sans-serif;font-size:10px;color:var(--accent-dark);padding-top:4px}
+.chessboard{display:grid;grid-template-columns:repeat(8,55px);grid-template-rows:repeat(8,55px);border:2px solid var(--gold-dark);border-radius:3px;overflow:hidden;box-shadow:0 0 40px rgba(0,231,1,.15)}
 .sq{width:55px;height:55px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:filter .1s}
-.sq.dark{background:#1a1208}.sq.light{background:#3d2c0a}
+.sq.dark{background:#0f212e}.sq.light{background:#1a2c38}
 .sq.sel{background:rgba(255,215,0,.45)!important}
 .sq.lm::after{content:'';position:absolute;width:32%;height:32%;border-radius:50%;background:rgba(100,220,100,.65);pointer-events:none}
 .sq.lc::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 4px rgba(100,220,100,.65);pointer-events:none}
@@ -185,20 +190,20 @@ h1{font-family:'Cinzel',serif;font-size:54px;font-weight:900;line-height:1.07;ma
 .sq.chk{background:rgba(220,50,50,.55)!important}
 .sq:hover{filter:brightness(1.25)}
 .piece{pointer-events:none;font-size:34px;line-height:1;user-select:none}
-.gst{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.1em;color:var(--gold);text-align:center;min-height:18px}
+.gst{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.1em;color:var(--accent);text-align:center;min-height:18px}
 .gctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 
 /* ── STATS BAR ── */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stat{padding:40px 32px;background:var(--surface);text-align:center;position:relative;overflow:hidden}
-.stat::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:2px;background:var(--gold)}
-.stat-n{font-family:'Cinzel',serif;font-size:44px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:8px;text-shadow:0 0 40px rgba(255,215,0,.3)}
-.stat-l{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-family:'Cinzel',serif}
+.stat{padding:36px 28px;background:var(--surface2);text-align:center;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:2px;background:var(--accent)}
+  .stat-n{font-size:44px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:8px;}
+.stat-l{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-family:'Inter',sans-serif}
 
 /* ── SECTION ── */
 .sec{padding:72px 56px;position:relative}
-.sec-tag{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.25em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:10px}
-h2{font-family:'Cinzel',serif;font-size:34px;font-weight:900;margin-bottom:40px;line-height:1.2}
+.sec-tag{font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+h2{font-family:'Inter',sans-serif;font-size:34px;font-weight:900;margin-bottom:40px;line-height:1.2}
 
 /* ── TICKER ── */
 .ticker-section{padding:0;background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
@@ -209,44 +214,44 @@ h2{font-family:'Cinzel',serif;font-size:34px;font-weight:900;margin-bottom:40px;
 .ticker-track:hover{animation-play-state:paused}
 @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .tick-item{display:inline-flex;align-items:center;gap:12px;padding:12px 28px;border-right:1px solid var(--border);flex-shrink:0}
-.tick-rank{font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark);font-weight:700}
-.tick-name{font-family:'Cinzel',serif;font-size:12px;color:var(--text)}
+.tick-rank{font-family:'Inter',sans-serif;font-size:10px;color:var(--accent-dark);font-weight:700}
+.tick-name{font-family:'Inter',sans-serif;font-size:12px;color:var(--text)}
 .tick-rating{font-size:11px;color:var(--muted)}
-.tick-coins{font-size:11px;color:var(--gold)}
+.tick-coins{font-size:11px;color:var(--accent)}
 .tick-medal{font-size:15px}
 
 /* ── ARENA CARDS ── */
 .arena-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
 .card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,var(--gold-dim) 0%,transparent 60%);opacity:0;transition:opacity .25s}
-.card:hover{border-color:var(--gold-dark);transform:translateY(-4px);box-shadow:0 16px 48px rgba(184,134,11,.2)}
+.card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.4)}
 .card:hover::before{opacity:1}
-.card-badge{display:inline-block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.15em;color:#000;background:var(--gold);padding:4px 10px;border-radius:4px;margin-bottom:16px;text-transform:uppercase}
-.card h3{font-family:'Cinzel',serif;font-size:19px;font-weight:700;color:var(--text);margin-bottom:16px}
+.card-badge{display:inline-block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.15em;color:#000;background:var(--accent);padding:4px 10px;border-radius:4px;margin-bottom:16px;text-transform:uppercase}
+.card h3{font-family:'Inter',sans-serif;font-size:19px;font-weight:700;color:var(--text);margin-bottom:16px}
 .card-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px}
 .card-row:last-of-type{border-bottom:none;margin-bottom:20px}
-.card-row .lbl{color:var(--muted)}.card-row .val{color:var(--gold)}
+.card-row .lbl{color:var(--muted)}.card-row .val{color:var(--accent)}
 
 /* ── LEADERBOARD ── */
 .lb-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden}
 .lb-table{width:100%;border-collapse:collapse}
-.lb-table th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);background:var(--surface2);padding:14px 20px;text-align:left;border-bottom:1px solid var(--border)}
+.lb-table th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface2);padding:14px 20px;text-align:left;border-bottom:1px solid var(--border)}
 .lb-table td{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.04);font-size:15px;background:var(--surface)}
 .lb-table tr:last-child td{border-bottom:none}
 .lb-table tr:hover td{background:var(--surface2)}
-.rnk{font-family:'Cinzel',serif;font-weight:700;font-size:13px}
+.rnk{font-family:'Inter',sans-serif;font-weight:700;font-size:13px}
 .r1{color:#c9a86a}.r2{color:#c0c0c0}.r3{color:#cd7f32}
-.pname{font-family:'Cinzel',serif}
+.pname{font-family:'Inter',sans-serif}
 .rbadge{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px}
-.cv{color:var(--gold)}
-.tier-badge{font-size:11px;padding:2px 8px;border-radius:4px;font-family:'Cinzel',serif;background:var(--surface2);border:1px solid var(--border)}
+.cv{color:var(--accent)}
+.tier-badge{font-size:11px;padding:3px 8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border2);color:var(--muted)}
 
 /* ── COINS ── */
 .coins-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .cc{display:flex;align-items:flex-start;gap:16px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;transition:border-color .2s}
-.cc:hover{border-color:var(--gold-dark)}
-.ci{font-size:26px;min-width:44px;height:44px;background:var(--gold-dim);border-radius:12px;display:flex;align-items:center;justify-content:center}
-.cc h3{font-family:'Cinzel',serif;font-size:15px;margin-bottom:5px}
+.cc:hover{border-color:var(--accent-dark)}
+.ci{font-size:26px;min-width:44px;height:44px;background:var(--accent-dim);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.cc h3{font-family:'Inter',sans-serif;font-size:15px;margin-bottom:5px}
 .cc p{font-size:14px;color:var(--muted);line-height:1.6}
 
 /* ── PLAY PAGE ── */
@@ -255,70 +260,70 @@ h2{font-family:'Cinzel',serif;font-size:34px;font-weight:900;margin-bottom:40px;
 .play-header h2{margin-bottom:6px}
 .play-header p{color:var(--muted);font-size:16px}
 .play-layout{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
-.panel h3{font-family:'Cinzel',serif;font-size:14px;margin-bottom:14px;color:var(--gold)}
+.panel{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:20px}
+.panel h3{font-family:'Inter',sans-serif;font-size:14px;margin-bottom:14px;color:var(--accent)}
 .mode-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
-.mt{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.1em;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
-.mt.active,.mt:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+.mt{font-family:'Inter',sans-serif;font-size:9.5px;letter-spacing:.1em;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.mt.active,.mt:hover{background:var(--accent);color:#000;border-color:var(--accent)}
 .mc{display:none}.mc.active{display:block}
-.inp label{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
-.inp input,.inp select{width:100%;padding:9px 11px;margin-bottom:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Crimson Pro',serif;font-size:14px}
-.inp input:focus,.inp select:focus{outline:none;border-color:var(--gold-dark)}
-.pbar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-family:'Cinzel',serif;font-size:12px;width:100%;max-width:480px}
-.pbar .pn{color:var(--text)}.pbar .pt{color:var(--gold);font-size:15px;font-weight:700}
-.pbar.active-p{border-color:var(--gold-dark);background:rgba(255,215,0,.05)}
-.mvlist{max-height:180px;overflow-y:auto;font-family:'Cinzel',serif;font-size:11px;display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.mv-w{color:var(--text)}.mv-b{color:var(--muted)}.mv-n{color:var(--gold-dark);margin-right:3px}
+.inp label{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+.inp input,.inp select{width:100%;padding:9px 11px;margin-bottom:10px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:'Inter',sans-serif;font-size:14px}
+.inp input:focus,.inp select:focus{outline:none;border-color:var(--accent-dark)}
+.pbar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:12px;width:100%;max-width:480px}
+.pbar .pn{color:var(--text)}.pbar .pt{color:var(--accent);font-size:15px;font-weight:700}
+.pbar.active-p{border-color:var(--accent-dark);background:rgba(26,154,239,.04)}
+.mvlist{max-height:180px;overflow-y:auto;font-family:'Inter',sans-serif;font-size:11px;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.mv-w{color:var(--text)}.mv-b{color:var(--muted)}.mv-n{color:var(--accent-dark);margin-right:3px}
 .chat-msgs{height:130px;overflow-y:auto;background:var(--surface2);border-radius:8px;padding:10px;font-size:13px;display:flex;flex-direction:column;gap:4px}
-.cm .cmu{font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark)}
+.cm .cmu{font-family:'Inter',sans-serif;font-size:10px;color:var(--accent-dark)}
 .cm .cmt{color:var(--text)}
 .chat-row{display:flex;gap:8px;margin-top:8px}
-.chat-row input{flex:1;padding:8px 11px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Crimson Pro',serif;font-size:13px}
-.chat-row input:focus{outline:none;border-color:var(--gold-dark)}
+.chat-row input{flex:1;padding:8px 11px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:'Inter',sans-serif;font-size:13px}
+.chat-row input:focus{outline:none;border-color:var(--accent-dark)}
 .waiting-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#27ae60;margin-right:5px;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .room-item{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-size:13px;margin-bottom:7px}
-.room-name{font-family:'Cinzel',serif;font-size:11px;color:var(--text)}
+.room-name{font-family:'Inter',sans-serif;font-size:11px;color:var(--text)}
 .room-info{font-size:10px;color:var(--muted)}
 
 /* ── SPEED SELECTOR ── */
 .speed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
 .speed-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s}
-.speed-card:hover,.speed-card.active{border-color:var(--gold-dark);background:var(--gold-dim)}
+.speed-card:hover,.speed-card.active{border-color:var(--accent-dark);background:var(--accent-dim)}
 .speed-card .s-icon{font-size:24px;margin-bottom:6px}
-.speed-card .s-name{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.08em;color:var(--gold)}
+.speed-card .s-name{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.08em;color:var(--accent)}
 .speed-card .s-time{font-size:11px;color:var(--muted);margin-top:2px}
 
 /* ── TOURNAMENT PAGE ── */
 #tournamentPage{padding:36px 40px}
 .tourn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
 .tourn-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .25s;cursor:pointer}
-.tourn-card:hover{border-color:var(--gold-dark);transform:translateY(-3px);box-shadow:0 12px 36px rgba(184,134,11,.18)}
-.tourn-type{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:8px}
-.tourn-name{font-family:'Cinzel',serif;font-size:18px;color:var(--text);margin-bottom:14px}
+.tourn-card:hover{border-color:var(--accent-dark);transform:translateY(-3px);box-shadow:0 12px 36px rgba(184,134,11,.18)}
+.tourn-type{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.2em;color:var(--accent-dark);text-transform:uppercase;margin-bottom:8px}
+.tourn-name{font-family:'Inter',sans-serif;font-size:18px;color:var(--text);margin-bottom:14px}
 .tourn-info{font-size:13px;color:var(--muted);line-height:1.7}
-.tourn-info span{color:var(--gold)}
+.tourn-info span{color:var(--accent)}
 .tourn-actions{display:flex;gap:10px;margin-top:16px}
 .tourn-tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
-.tourn-tab{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
-.tourn-tab.active{background:var(--gold);color:#000;border-color:var(--gold)}
+.tourn-tab{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.1em;padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.tourn-tab.active{background:var(--accent);color:#000;border-color:var(--accent)}
 .tourn-section{display:none}.tourn-section.active{display:block}
 
 /* ── STATS PAGE ── */
 #statsPage{padding:36px 40px}
 .stats-header{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;margin-bottom:40px;padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:20px}
-.stats-avatar{width:90px;height:90px;border-radius:50%;background:var(--gold-dim);border:3px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:42px}
-.stats-name{font-family:'Cinzel',serif;font-size:26px;color:var(--gold);margin-bottom:4px}
-.stats-tier{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);font-family:'Cinzel',serif;font-size:12px;margin-bottom:12px}
+.stats-avatar{width:90px;height:90px;border-radius:50%;background:var(--accent-dim);border:3px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:42px}
+.stats-name{font-family:'Inter',sans-serif;font-size:26px;color:var(--accent);margin-bottom:4px}
+.stats-tier{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);font-family:'Inter',sans-serif;font-size:12px;margin-bottom:12px}
 .stats-meta{display:flex;gap:24px;flex-wrap:wrap}
 .stats-meta-item{font-size:14px;color:var(--muted)}
-.stats-meta-item span{color:var(--gold);font-family:'Cinzel',serif}
+.stats-meta-item span{color:var(--accent);font-family:'Inter',sans-serif}
 .stats-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
 .stats-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center}
-.stats-card .sc-val{font-family:'Cinzel',serif;font-size:36px;font-weight:900;color:var(--gold);line-height:1}
-.stats-card .sc-lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-family:'Cinzel',serif;margin-top:6px}
+.stats-card .sc-val{font-family:'Inter',sans-serif;font-size:36px;font-weight:900;color:var(--accent);line-height:1}
+.stats-card .sc-lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-family:'Inter',sans-serif;margin-top:6px}
 .tier-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.tier-table th{background:var(--surface2);font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;color:var(--gold-dark);padding:12px 20px;text-align:left;border-bottom:1px solid var(--border)}
+.tier-table th{background:var(--surface2);font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.15em;color:var(--accent-dark);padding:12px 20px;text-align:left;border-bottom:1px solid var(--border)}
 .tier-table td{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.04);background:var(--surface);font-size:14px}
 .tier-table tr:last-child td{border-bottom:none}
 .tier-table tr:hover td{background:var(--surface2)}
@@ -331,56 +336,56 @@ h2{font-family:'Cinzel',serif;font-size:34px;font-weight:900;margin-bottom:40px;
 .chat-layout{display:grid;grid-template-columns:1fr 280px;gap:24px;height:calc(100vh - 200px)}
 .chat-main{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
 .chat-header-bar{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.chat-header-bar h3{font-family:'Cinzel',serif;font-size:14px;color:var(--gold)}
-.chat-lang-sel{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;font-family:'Cinzel',serif;font-size:10px}
+.chat-header-bar h3{font-family:'Inter',sans-serif;font-size:14px;color:var(--accent)}
+.chat-lang-sel{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;font-family:'Inter',sans-serif;font-size:10px}
 .chat-messages-full{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .chat-messages-full::-webkit-scrollbar{width:4px}.chat-messages-full::-webkit-scrollbar-thumb{background:var(--border)}
 .chat-msg{display:flex;flex-direction:column;gap:3px;max-width:70%}
 .chat-msg.me{align-self:flex-end;align-items:flex-end}
 .chat-msg.other{align-self:flex-start}
-.chat-msg .msg-user{font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark)}
+.chat-msg .msg-user{font-family:'Inter',sans-serif;font-size:10px;color:var(--accent-dark)}
 .chat-msg .msg-text{padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.5}
-.chat-msg.me .msg-text{background:rgba(184,134,11,.25);border:1px solid var(--gold-dark);color:var(--text)}
+.chat-msg.me .msg-text{background:rgba(184,134,11,.25);border:1px solid var(--accent-dark);color:var(--text)}
 .chat-msg.other .msg-text{background:var(--surface2);border:1px solid var(--border);color:var(--text)}
 .chat-msg .msg-time{font-size:10px;color:var(--muted)}
 .chat-input-bar{padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:10px}
-.chat-input-bar input{flex:1;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Crimson Pro',serif;font-size:14px}
-.chat-input-bar input:focus{outline:none;border-color:var(--gold-dark)}
+.chat-input-bar input{flex:1;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px}
+.chat-input-bar input:focus{outline:none;border-color:var(--accent-dark)}
 .chat-sidebar-panel{display:flex;flex-direction:column;gap:16px}
 .online-users{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;flex:1}
-.online-users h4{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);margin-bottom:12px}
+.online-users h4{font-family:'Inter',sans-serif;font-size:12px;color:var(--accent);margin-bottom:12px}
 .ou-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 .ou-item:last-child{border-bottom:none}
 .ou-dot{width:8px;height:8px;border-radius:50%;background:#27ae60;flex-shrink:0}
-.ou-name{font-family:'Cinzel',serif;font-size:11px;color:var(--text)}
+.ou-name{font-family:'Inter',sans-serif;font-size:11px;color:var(--text)}
 .ou-flag{font-size:14px}
 
 /* ── PROFILE PAGE ── */
 #profilePage{padding:36px 40px}
 .profile-layout{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
 .profile-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;text-align:center}
-.profile-avatar-big{width:100px;height:100px;border-radius:50%;background:var(--gold-dim);border:3px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 16px}
-.profile-uname{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);margin-bottom:4px}
+.profile-avatar-big{width:100px;height:100px;border-radius:50%;background:var(--accent-dim);border:3px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 16px}
+.profile-uname{font-family:'Inter',sans-serif;font-size:22px;color:var(--accent);margin-bottom:4px}
 .profile-email{font-size:14px;color:var(--muted);margin-bottom:16px}
-.profile-tier-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-family:'Cinzel',serif;font-size:12px;margin-bottom:20px}
+.profile-tier-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-family:'Inter',sans-serif;font-size:12px;margin-bottom:20px}
 .profile-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
 .psr{background:var(--surface2);border-radius:10px;padding:12px 8px;text-align:center}
-.psr .psr-val{font-family:'Cinzel',serif;font-size:20px;color:var(--gold)}
+.psr .psr-val{font-family:'Inter',sans-serif;font-size:20px;color:var(--accent)}
 .psr .psr-lbl{font-size:10px;color:var(--muted);letter-spacing:.08em}
 .profile-right{display:flex;flex-direction:column;gap:20px}
-.settings-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
-.settings-panel h3{font-family:'Cinzel',serif;font-size:15px;color:var(--gold);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.settings-panel{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:24px}
+.settings-panel h3{font-family:'Inter',sans-serif;font-size:15px;color:var(--accent);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .form-row{margin-bottom:14px}
-.form-row label{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px;text-transform:uppercase}
-.form-row input{width:100%;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Crimson Pro',serif;font-size:14px}
-.form-row input:focus{outline:none;border-color:var(--gold-dark)}
+.form-row label{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px;text-transform:uppercase}
+.form-row input{width:100%;padding:10px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:'Inter',sans-serif;font-size:14px}
+.form-row input:focus{outline:none;border-color:var(--accent-dark)}
 .awards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .award-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;transition:border-color .2s}
-.award-item.earned{border-color:var(--gold-dark)}
+.award-item.earned{border-color:var(--accent-dark)}
 .award-item .aw-icon{font-size:28px;margin-bottom:6px}
-.award-item .aw-name{font-family:'Cinzel',serif;font-size:10px;color:var(--text)}
+.award-item .aw-name{font-family:'Inter',sans-serif;font-size:10px;color:var(--text)}
 .award-item .aw-desc{font-size:11px;color:var(--muted);margin-top:3px}
-.award-item.earned .aw-name{color:var(--gold)}
+.award-item.earned .aw-name{color:var(--accent)}
 
 /* ── MINI BOARDS SECTION ── */
 .boards-section{padding:64px 40px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
@@ -388,10 +393,10 @@ h2{font-family:'Cinzel',serif;font-size:34px;font-weight:900;margin-bottom:40px;
 .boards-section .sub{text-align:center;color:var(--muted);font-size:16px;margin-bottom:44px}
 .boards-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
 .mini-board-wrap{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;transition:border-color .25s,transform .25s,box-shadow .25s}
-.mini-board-wrap:hover{border-color:var(--gold-dark);transform:translateY(-4px);box-shadow:0 16px 48px rgba(184,134,11,.2)}
-.mini-board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:1px solid var(--gold-dark);border-radius:2px;overflow:hidden}
+.mini-board-wrap:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.mini-board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:1px solid var(--accent-dark);border-radius:2px;overflow:hidden}
 .mini-sq{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.mini-label{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);text-align:center;font-weight:700}
+.mini-label{font-family:'Inter',sans-serif;font-size:10px;color:var(--accent);text-align:center;font-weight:700}
 .mini-sub{font-size:11px;color:var(--muted);text-align:center}
 .mini-piece{font-size:clamp(7px,1.6vw,20px);pointer-events:none;line-height:1}
 .row-gold .mini-board-wrap{border-color:rgba(184,134,11,.4)}
@@ -401,23 +406,23 @@ h2{font-family:'Cinzel',serif;font-size:34px;font-weight:900;margin-bottom:40px;
 /* ── OVERLAYS ── */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:500;align-items:center;justify-content:center}
 .modal-bg.show{display:flex}
-.modal-box{background:var(--surface);border:1px solid var(--gold-dark);border-radius:24px;padding:44px;max-width:440px;width:92%;text-align:center;box-shadow:0 0 80px rgba(255,215,0,.18)}
-.modal-box h2{margin-bottom:12px;font-size:28px;font-family:'Cinzel',serif}
+.modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:44px;max-width:440px;width:92%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.modal-box h2{margin-bottom:12px;font-size:28px;font-family:'Inter',sans-serif}
 .modal-box p{color:var(--muted);font-size:15px;margin-bottom:24px}
 .modal-box .btn{font-size:12px;padding:12px 26px;margin:5px}
 
 /* AUTH MODAL */
 #authModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;align-items:center;justify-content:center}
 #authModal.show{display:flex}
-.abox{background:#111;border:1px solid var(--gold-dark);border-radius:22px;padding:36px;width:320px;box-shadow:0 0 60px rgba(255,215,0,.2)}
-.abox h2{font-family:'Cinzel',serif;color:var(--gold);margin-bottom:18px;font-size:20px}
-.abox input{width:100%;padding:9px 13px;margin:4px 0;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Crimson Pro',serif;font-size:14px}
-.abox input:focus{outline:none;border-color:var(--gold-dark)}
+.abox{background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:32px;width:340px;box-shadow:0 0 40px rgba(0,0,0,.4)}
+.abox h2{font-family:'Inter',sans-serif;color:var(--accent);margin-bottom:18px;font-size:20px}
+.abox input{width:100%;padding:9px 13px;margin:4px 0;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:'Inter',sans-serif;font-size:14px}
+.abox input:focus{outline:none;border-color:var(--accent-dark)}
 .atog{margin-top:10px;text-align:center;font-size:13px;color:var(--muted)}
-.atog a{color:var(--gold);cursor:pointer;text-decoration:underline}
+.atog a{color:var(--accent);cursor:pointer;text-decoration:underline}
 
 /* TOAST */
-.toast{position:fixed;bottom:28px;right:28px;background:#c9a86a;color:#000;font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.08em;padding:13px 22px;border-radius:10px;box-shadow:0 8px 32px rgba(255,215,0,.4);z-index:9998;transform:translateY(80px);opacity:0;transition:transform .3s,opacity .3s;max-width:320px}
+.toast{position:fixed;bottom:28px;right:28px;background:var(--accent);color:#000;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;padding:13px 22px;border-radius:10px;box-shadow:0 8px 32px rgba(255,215,0,.4);z-index:9998;transform:translateY(80px);opacity:0;transition:transform .3s,opacity .3s;max-width:320px}
 .toast.show{transform:translateY(0);opacity:1}
 .toast.err{background:#c0392b;color:#fff}
 
@@ -427,26 +432,26 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes glow{0%,100%{box-shadow:0 0 60px rgba(184,134,11,.3),0 0 120px rgba(184,134,11,.1)}50%{box-shadow:0 0 80px rgba(184,134,11,.5),0 0 160px rgba(184,134,11,.2)}}
+@keyframes glow{0%,100%{box-shadow:0 0 40px rgba(0,231,1,.15)}50%{box-shadow:0 0 80px rgba(184,134,11,.5),0 0 160px rgba(184,134,11,.2)}}
 .hero-text>*{animation:fadeUp .6s ease both}
 .hero-eye{animation-delay:.1s}h1{animation-delay:.2s}.hdesc{animation-delay:.3s}.hbtns2{animation-delay:.4s}
-.chessboard{animation:glow 4s ease-in-out infinite}
+.chessboard{}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
 .reveal.in{opacity:1;transform:translateY(0)}
 
 /* ── LANGUAGE & THEME PAGES ── */
 .lang-card{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:20px 16px;text-align:center;cursor:pointer;transition:all .2s}
-.lang-card:hover{border-color:var(--gold-dark);background:var(--gold-dim)}
-.lang-card.active{border-color:var(--gold);background:var(--gold-dim);box-shadow:0 0 20px rgba(255,215,0,.2)}
-.lang-name{font-family:'Cinzel',serif;font-size:12px;color:var(--text);margin-top:8px;letter-spacing:.06em}
-.lang-card.active .lang-name{color:var(--gold)}
+.lang-card:hover{border-color:var(--accent-dark);background:var(--accent-dim)}
+.lang-card.active{border-color:var(--accent);background:var(--accent-dim);box-shadow:0 0 20px rgba(255,215,0,.2)}
+.lang-name{font-family:'Inter',sans-serif;font-size:12px;color:var(--text);margin-top:8px;letter-spacing:.06em}
+.lang-card.active .lang-name{color:var(--accent)}
 .theme-pick-card{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:all .2s;text-align:center}
-.theme-pick-card:hover{border-color:var(--gold-dark);transform:translateY(-2px)}
-.theme-pick-card.active{border-color:var(--gold);box-shadow:0 0 20px rgba(255,215,0,.25)}
+.theme-pick-card:hover{border-color:var(--accent-dark);transform:translateY(-2px)}
+.theme-pick-card.active{border-color:var(--accent);box-shadow:0 0 20px rgba(255,215,0,.25)}
 .theme-pick-board{display:grid;grid-template-columns:repeat(4,1fr);width:80px;height:80px;margin:0 auto 10px;border-radius:6px;overflow:hidden;border:2px solid rgba(255,255,255,.1)}
 .theme-pick-sq{aspect-ratio:1}
-.theme-pick-name{font-family:'Cinzel',serif;font-size:10px;color:var(--muted);letter-spacing:.06em}
-.theme-pick-card.active .theme-pick-name{color:var(--gold)}
+.theme-pick-name{font-family:'Inter',sans-serif;font-size:10px;color:var(--muted);letter-spacing:.06em}
+.theme-pick-card.active .theme-pick-name{color:var(--accent)}
 @media(max-width:1100px){.arena-grid{grid-template-columns:repeat(2,1fr)}.boards-row{grid-template-columns:repeat(2,1fr)}.stats-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
   .sidebar{display:none}
@@ -469,35 +474,14 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 </head>
 <body>
 
-<!-- AUTH MODAL -->
-<div id="authModal">
-<div class="abox">
-  <h2 id="aTitle">Create Account</h2>
-  <input id="aUN" placeholder="Username" autocomplete="off">
-  <input id="aEM" placeholder="Email" type="email">
-  <input id="aPW" placeholder="Password (min 6 chars)" type="password">
-  <div style="display:flex;gap:8px;margin-top:12px">
-    <button class="btn" style="flex:1" onclick="submitAuth()">Submit</button>
-    <button class="btn btn-o" style="flex:1" onclick="closeAuth()">Cancel</button>
-  </div>
-  <div style="margin:14px 0;display:flex;align-items:center;gap:10px">
-    <div style="flex:1;height:1px;background:var(--border)"></div>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--muted);letter-spacing:.1em">OR</span>
-    <div style="flex:1;height:1px;background:var(--border)"></div>
-  </div>
-  <button class="btn btn-o" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px" onclick="googleLogin()">
-    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-    Continue with Google
-  </button>
-  <div class="atog" id="atog">Have an account? <a onclick="switchAuth()">Login</a></div>
-</div>
-</div>
+<!-- AUTH MODAL — content built dynamically by openAuth() -->
+<div id="authModal"></div>
 
 <!-- GAME OVER MODAL -->
 <div class="modal-bg" id="goModal">
 <div class="modal-box">
   <div style="font-size:52px;margin-bottom:14px" id="goIcon">♛</div>
-  <h2 class="gold" id="goTitle">Game Over</h2>
+  <h2 class="accent" id="goTitle">Game Over</h2>
   <p id="goMsg">The game has ended.</p>
   <button class="btn" onclick="resetPlayGame();closeModal('goModal')">New Game</button>
   <button class="btn btn-o" onclick="closeModal('goModal')">Close</button>
@@ -598,7 +582,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
   <section class="hero" id="homeHero">
     <div class="hero-text">
       <div class="hero-eye">Black Gold Chess Arena</div>
-      <h1>Play Chess.<br><span class="gold">Earn Coins.</span><br>Become King.</h1>
+      <h1>Play Chess.<br><span class="accent">Earn Coins.</span><br>Become King.</h1>
       <p class="hdesc">The premium arena for competitive chess. Challenge real players worldwide, climb the leaderboard, and win coins with every victory.</p>
       <div class="hbtns2">
         <button class="btn" onclick="showPage('play')">▶ Play Now</button>
@@ -636,20 +620,20 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
   <!-- Mini boards -->
   <div class="boards-section">
     <div class="sec-tag" style="text-align:center">Live Games</div>
-    <h2 class="gold" style="text-align:center">Active Arenas</h2>
+    <h2 class="accent" style="text-align:center">Active Arenas</h2>
     <p class="sub">Watch live board positions from ongoing matches across all skill levels</p>
-    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px">♛ Gold Tier — Elite Matches</div>
+    <div style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:12px">♛ Gold Tier — Elite Matches</div>
     <div class="boards-row row-gold" id="rowGold"></div>
-    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:#6495ed;text-transform:uppercase;margin:28px 0 12px">♜ Silver Tier — Rapid Matches</div>
+    <div style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.2em;color:#6495ed;text-transform:uppercase;margin:28px 0 12px">♜ Silver Tier — Rapid Matches</div>
     <div class="boards-row row-silver" id="rowSilver"></div>
-    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:#cd7f32;text-transform:uppercase;margin:28px 0 12px">♟ Bronze Tier — Beginner Matches</div>
+    <div style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.2em;color:#cd7f32;text-transform:uppercase;margin:28px 0 12px">♟ Bronze Tier — Beginner Matches</div>
     <div class="boards-row row-copper" id="rowCopper"></div>
   </div>
 
   <!-- Arena -->
   <section class="sec" id="arena">
     <div class="sec-tag">Live Now</div>
-    <h2 class="gold">The Arena</h2>
+    <h2 class="accent">The Arena</h2>
     <div class="arena-grid">
       <div class="card reveal">
         <div class="card-badge">Beginner</div><h3>Royal Blitz</h3>
@@ -668,7 +652,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
         <button class="btn" style="width:100%" onclick="enterTournament('Golden Rapid',250,'t2')">Enter Tournament</button>
       </div>
       <div class="card reveal">
-        <div class="card-badge" style="border:1px solid #b8860b;background:transparent;color:var(--gold)">Elite</div><h3>King War</h3>
+        <div class="card-badge" style="border:1px solid #b8860b;background:transparent;color:var(--accent)">Elite</div><h3>King War</h3>
         <div class="card-row"><span class="lbl">Entry Fee</span><span class="val">500 Coins</span></div>
         <div class="card-row"><span class="lbl">Prize Pool</span><span class="val">15,000 Coins</span></div>
         <div class="card-row"><span class="lbl">Time Control</span><span class="val">15+10 Classical</span></div>
@@ -679,9 +663,9 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
   </section>
 
   <!-- Leaderboard -->
-  <section class="sec" id="leaderboard" style="background:var(--surface)">
+  <section class="sec" id="leaderboard" style="background:var(--surface2)">
     <div class="sec-tag">Global Rankings</div>
-    <h2 class="gold">Leaderboard</h2>
+    <h2 class="accent">Leaderboard</h2>
     <div class="lb-animated-wrap">
       <div class="lb-anim-header">
         <span class="lbh-rank">Rank</span>
@@ -699,28 +683,28 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
   </section>
 
   <!-- How it works -->
-  <section class="sec" style="background:var(--surface)">
+  <section class="sec" style="background:var(--surface2)">
     <div class="sec-tag">Getting Started</div>
-    <h2 class="gold">How It Works</h2>
+    <h2 class="accent">How It Works</h2>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
       <div class="reveal" style="text-align:center;padding:24px;background:var(--surface2);border:1px solid var(--border);border-radius:16px">
         <div style="font-size:36px;margin-bottom:14px">📝</div>
-        <h3 style="font-family:'Cinzel',serif;font-size:14px;margin-bottom:8px;color:var(--gold)">1. Sign Up</h3>
+        <h3 style="font-family:'Inter',sans-serif;font-size:14px;margin-bottom:8px;color:var(--accent)">1. Sign Up</h3>
         <p style="color:var(--muted);font-size:13px">Create your free account and receive 1,000 welcome coins instantly.</p>
       </div>
       <div class="reveal" style="text-align:center;padding:24px;background:var(--surface2);border:1px solid var(--border);border-radius:16px">
         <div style="font-size:36px;margin-bottom:14px">♟</div>
-        <h3 style="font-family:'Cinzel',serif;font-size:14px;margin-bottom:8px;color:var(--gold)">2. Play</h3>
+        <h3 style="font-family:'Inter',sans-serif;font-size:14px;margin-bottom:8px;color:var(--accent)">2. Play</h3>
         <p style="color:var(--muted);font-size:13px">Challenge real opponents or practice vs AI across multiple time controls.</p>
       </div>
       <div class="reveal" style="text-align:center;padding:24px;background:var(--surface2);border:1px solid var(--border);border-radius:16px">
         <div style="font-size:36px;margin-bottom:14px">🏆</div>
-        <h3 style="font-family:'Cinzel',serif;font-size:14px;margin-bottom:8px;color:var(--gold)">3. Win Coins</h3>
+        <h3 style="font-family:'Inter',sans-serif;font-size:14px;margin-bottom:8px;color:var(--accent)">3. Win Coins</h3>
         <p style="color:var(--muted);font-size:13px">Earn coins for every win, daily login, and tournament placement.</p>
       </div>
       <div class="reveal" style="text-align:center;padding:24px;background:var(--surface2);border:1px solid var(--border);border-radius:16px">
         <div style="font-size:36px;margin-bottom:14px">👑</div>
-        <h3 style="font-family:'Cinzel',serif;font-size:14px;margin-bottom:8px;color:var(--gold)">4. Dominate</h3>
+        <h3 style="font-family:'Inter',sans-serif;font-size:14px;margin-bottom:8px;color:var(--accent)">4. Dominate</h3>
         <p style="color:var(--muted);font-size:13px">Climb the global ranking and claim weekly leaderboard rewards.</p>
       </div>
     </div>
@@ -729,9 +713,9 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
   <footer>
     <div class="logo"><span class="logo-icon">♛</span>ChessWin7</div>
     <div style="display:flex;gap:24px;justify-content:center;margin:14px 0">
-      <a onclick="showLegalPage('terms')" style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dark);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">Terms & Conditions</a>
-      <a onclick="showLegalPage('faq')" style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dark);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">FAQ</a>
-      <a onclick="showLegalPage('about')" style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dark);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">About Us</a>
+      <a onclick="showLegalPage('terms')" style="font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">Terms & Conditions</a>
+      <a onclick="showLegalPage('faq')" style="font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">FAQ</a>
+      <a onclick="showLegalPage('about')" style="font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">About Us</a>
     </div>
     <p style="margin-bottom:6px">© 2026 ChessWin7 · Black Gold Chess Arena · All rights reserved.</p>
     <p style="font-size:11px">1 USDT = 1 COIN · Skill-based platform · Results depend on player skill.</p>
@@ -742,7 +726,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="modal-bg" id="legalModal" onclick="if(event.target===this)closeLegal()">
 <div class="modal-box" style="max-width:620px;width:95%;max-height:80vh;overflow-y:auto;text-align:left;padding:36px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-    <h2 class="gold" id="legalTitle" style="font-size:22px;margin:0">Terms & Conditions</h2>
+    <h2 class="accent" id="legalTitle" style="font-size:22px;margin:0">Terms & Conditions</h2>
     <button class="btn btn-o btn-sm" onclick="closeLegal()">✕ Close</button>
   </div>
   <div id="legalBody" style="font-size:15px;color:var(--muted);line-height:1.85"></div>
@@ -753,13 +737,13 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="page" id="playPage">
   <div class="play-header">
     <div class="sec-tag" style="text-align:center">Live Arena</div>
-    <h2 class="gold" style="text-align:center;margin-bottom:6px">Play Chess Online</h2>
+    <h2 class="accent" style="text-align:center;margin-bottom:6px">Play Chess Online</h2>
     <p>Challenge real players, play vs AI, or invite a friend</p>
   </div>
 
   <!-- Speed selector banner -->
   <div style="padding:0 40px 24px">
-    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Select Speed Category</div>
+    <div style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Select Speed Category</div>
     <div class="speed-grid" id="speedGrid">
       <div class="speed-card active" data-mode="ultrabullet" onclick="selectSpeed(this)"><div class="s-icon">⚡</div><div class="s-name">UltraBullet</div><div class="s-time">&lt;30s per side</div></div>
       <div class="speed-card" data-mode="bullet" onclick="selectSpeed(this)"><div class="s-icon">🔫</div><div class="s-name">Bullet</div><div class="s-time">1–2 min per side</div></div>
@@ -826,8 +810,8 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
           </div>
           <button class="btn btn-o" style="width:100%" onclick="joinRoom()">Join Room</button>
           <div id="roomDisplay" style="display:none;margin-top:12px;text-align:center">
-            <div style="font-family:'Cinzel',serif;font-size:9px;color:var(--muted);margin-bottom:5px">YOUR ROOM CODE</div>
-            <div style="font-family:'Cinzel',serif;font-size:34px;font-weight:900;color:var(--gold);letter-spacing:.2em" id="roomCode"></div>
+            <div style="font-family:'Inter',sans-serif;font-size:9px;color:var(--muted);margin-bottom:5px">YOUR ROOM CODE</div>
+            <div style="font-family:'Inter',sans-serif;font-size:34px;font-weight:900;color:var(--accent);letter-spacing:.2em" id="roomCode"></div>
             <div style="font-size:12px;color:var(--muted);margin-top:5px">Share this with your friend</div>
           </div>
         </div>
@@ -837,7 +821,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
             <select id="mtc"><option value="30">30s UltraBullet</option><option value="60">1 min Bullet</option><option value="180">3 min Blitz</option><option value="600" selected>10 min Rapid</option><option value="900">15 min Classical</option></select>
           </div>
           <button class="btn" style="width:100%;margin-bottom:9px" id="matchBtn" onclick="startMatchmaking()">Find Opponent</button>
-          <div id="matchSt" style="display:none;text-align:center;font-family:'Cinzel',serif;font-size:10px;color:var(--muted)"><span class="waiting-dot"></span>Searching…</div>
+          <div id="matchSt" style="display:none;text-align:center;font-family:'Inter',sans-serif;font-size:10px;color:var(--muted)"><span class="waiting-dot"></span>Searching…</div>
           <div id="activeRooms" style="margin-top:10px"></div>
         </div>
       </div>
@@ -858,7 +842,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="page" id="tournamentPage">
   <div style="padding:36px 40px">
     <div class="sec-tag">Competitive Play</div>
-    <h2 class="gold" style="margin-bottom:24px">Tournaments</h2>
+    <h2 class="accent" style="margin-bottom:24px">Tournaments</h2>
 
     <div class="tourn-tabs" id="tournTabs">
       <button class="tourn-tab active" onclick="showTournSection('swiss',this)">Swiss</button>
@@ -945,7 +929,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
   <div id="statsContent">
     <div style="padding:36px 40px">
       <div class="sec-tag">Your Performance</div>
-      <h2 class="gold" style="margin-bottom:24px">Statistics</h2>
+      <h2 class="accent" style="margin-bottom:24px">Statistics</h2>
 
       <!-- User stats header -->
       <div class="stats-header" id="statsHeader">
@@ -961,7 +945,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
           </div>
           <!-- Rating progress -->
           <div style="margin-top:14px;max-width:400px">
-            <div style="display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:10px;color:var(--muted);margin-bottom:4px">
+            <div style="display:flex;justify-content:space-between;font-family:'Inter',sans-serif;font-size:10px;color:var(--muted);margin-bottom:4px">
               <span id="tierProgressLabel">Progress to Silver</span>
               <span id="tierProgressPct">0%</span>
             </div>
@@ -980,7 +964,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 
       <!-- Rating system -->
       <div style="margin-bottom:28px">
-        <div style="font-family:'Cinzel',serif;font-size:14px;color:var(--gold);margin-bottom:14px">Rating System</div>
+        <div style="font-family:'Inter',sans-serif;font-size:14px;color:var(--accent);margin-bottom:14px">Rating System</div>
         <div style="display:flex;gap:20px;margin-bottom:16px;font-size:14px;color:var(--muted)">
           <span>✅ Win: <span style="color:#27ae60">+10 points</span></span>
           <span>❌ Loss: <span style="color:#c0392b">−8 points</span></span>
@@ -1000,7 +984,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="page" id="chatPage">
   <div style="padding:36px 40px 0">
     <div class="sec-tag">Community</div>
-    <h2 class="gold" style="margin-bottom:24px">Live Chat</h2>
+    <h2 class="accent" style="margin-bottom:24px">Live Chat</h2>
   </div>
   <div style="padding:0 40px 40px">
     <div class="chat-layout">
@@ -1033,7 +1017,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
           <div id="onlineUsersList"></div>
         </div>
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px">
-          <div style="font-family:'Cinzel',serif;font-size:12px;color:var(--gold);margin-bottom:10px">Chat Rules</div>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;color:var(--accent);margin-bottom:10px">Chat Rules</div>
           <ul style="font-size:12px;color:var(--muted);line-height:1.9;padding-left:16px">
             <li>Be respectful</li>
             <li>No spam</li>
@@ -1050,7 +1034,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="page" id="profilePage">
   <div style="padding:36px 40px">
     <div class="sec-tag">Account</div>
-    <h2 class="gold" style="margin-bottom:24px">My Profile</h2>
+    <h2 class="accent" style="margin-bottom:24px">My Profile</h2>
     <div class="profile-layout">
       <!-- Left card -->
       <div>
@@ -1068,7 +1052,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
         </div>
         <!-- Daily bonus -->
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center">
-          <div style="font-family:'Cinzel',serif;font-size:14px;color:var(--gold);margin-bottom:8px">Daily Bonus</div>
+          <div style="font-family:'Inter',sans-serif;font-size:14px;color:var(--accent);margin-bottom:8px">Daily Bonus</div>
           <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Claim your daily login bonus!</p>
           <button class="btn" style="width:100%" id="profDailyBtn" onclick="claimDaily()">🎁 Claim Bonus</button>
         </div>
@@ -1105,7 +1089,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="page" id="languagePage">
   <div style="padding:36px 40px">
     <div class="sec-tag">Settings</div>
-    <h2 class="gold" style="margin-bottom:24px">🌐 Language</h2>
+    <h2 class="accent" style="margin-bottom:24px">🌐 Language</h2>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:700px">
       <div class="lang-card active" onclick="selectLang(this,'en')"><span style="font-size:28px">🇬🇧</span><div class="lang-name">English</div></div>
       <div class="lang-card" onclick="selectLang(this,'hi')"><span style="font-size:28px">🇮🇳</span><div class="lang-name">Hindi</div></div>
@@ -1119,7 +1103,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
       <div class="lang-card" onclick="selectLang(this,'ur')"><span style="font-size:28px">🇵🇰</span><div class="lang-name">Urdu</div></div>
       <div class="lang-card" onclick="selectLang(this,'ru')"><span style="font-size:28px">🇷🇺</span><div class="lang-name">Russian</div></div>
     </div>
-    <div style="margin-top:24px;font-size:13px;color:var(--muted)">Selected: <span id="langSelected" style="color:var(--gold);font-family:'Cinzel',serif">English</span></div>
+    <div style="margin-top:24px;font-size:13px;color:var(--muted)">Selected: <span id="langSelected" style="color:var(--accent);font-family:'Inter',sans-serif">English</span></div>
   </div>
 </div>
 
@@ -1127,10 +1111,10 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="page" id="themePage">
   <div style="padding:36px 40px">
     <div class="sec-tag">Settings</div>
-    <h2 class="gold" style="margin-bottom:8px">🎨 Board Theme</h2>
+    <h2 class="accent" style="margin-bottom:8px">🎨 Board Theme</h2>
     <p style="color:var(--muted);font-size:14px;margin-bottom:28px">Choose your chess board colour for playing games</p>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:900px" id="themePickerGrid"></div>
-    <div style="margin-top:24px;font-size:13px;color:var(--muted)">Active Theme: <span id="themeSelected" style="color:var(--gold);font-family:'Cinzel',serif">Classic</span></div>
+    <div style="margin-top:24px;font-size:13px;color:var(--muted)">Active Theme: <span id="themeSelected" style="color:var(--accent);font-family:'Inter',sans-serif">Classic</span></div>
   </div>
 </div>
 
@@ -1138,7 +1122,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="page" id="depositPage">
   <div style="padding:36px 40px;max-width:600px">
     <div class="sec-tag">Finance</div>
-    <h2 class="gold" style="margin-bottom:6px">💰 Deposit</h2>
+    <h2 class="accent" style="margin-bottom:6px">💰 Deposit</h2>
     <p style="color:var(--muted);font-size:14px;margin-bottom:28px">1 USDT = 1 COIN · Minimum deposit: 10 COINS</p>
     <div class="settings-panel">
       <h3>Submit Deposit Request</h3>
@@ -1164,13 +1148,13 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <div class="page" id="withdrawalPage">
   <div style="padding:36px 40px;max-width:600px">
     <div class="sec-tag">Finance</div>
-    <h2 class="gold" style="margin-bottom:6px">💸 Withdrawal</h2>
+    <h2 class="accent" style="margin-bottom:6px">💸 Withdrawal</h2>
     <p style="color:var(--muted);font-size:14px;margin-bottom:28px">Withdraw your coins as USDT · 5% platform fee applies</p>
     <div class="settings-panel">
       <h3>Submit Withdrawal Request</h3>
-      <div style="background:var(--surface2);border:1px solid var(--gold-dark);border-radius:10px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
-        <span style="font-family:'Cinzel',serif;font-size:12px;color:var(--muted)">Available Balance</span>
-        <span style="font-family:'Cinzel',serif;font-size:20px;font-weight:900;color:var(--gold)" id="wdBalance">0 COINS</span>
+      <div style="background:var(--surface2);border:1px solid var(--accent-dark);border-radius:10px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'Inter',sans-serif;font-size:12px;color:var(--muted)">Available Balance</span>
+        <span style="font-family:'Inter',sans-serif;font-size:20px;font-weight:900;color:var(--accent)" id="wdBalance">0 COINS</span>
       </div>
       <div class="form-row"><label>Amount (USDT)</label><input type="number" id="wdAmount" placeholder="e.g. 20" min="10"></div>
       <div class="form-row"><label>USDT Wallet Address (TRC20 / ERC20)</label><input type="text" id="wdWallet" placeholder="Paste your USDT wallet address"></div>
@@ -1192,23 +1176,24 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 
 </div><!-- end app-shell -->
 
-<!-- EARLY UTILS — must be before Firebase module -->
+<!-- EARLY UTILS -->
 <script>
-window.showToast=function(msg,type){const t=document.createElement('div');t.className='toast'+(type==='err'?' err':'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.classList.add('show'),10);setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),300);},3500);};
-
-// Auth stubs — delegate to module functions once loaded
-window._authReady=false;
-window._authQueue=[];
-function _authDelegate(fn,args){
-  if(window._authReady&&window['_real_'+fn]){window['_real_'+fn](...args);}
-  else{window._authQueue.push({fn,args});}
-}
-window.openAuth=(m)=>_authDelegate('openAuth',[m]);
-window.closeAuth=()=>_authDelegate('closeAuth',[]);
-window.switchAuth=()=>_authDelegate('switchAuth',[]);
-window.submitAuth=()=>_authDelegate('submitAuth',[]);
-window.doLogout=()=>_authDelegate('doLogout',[]);
-window.googleLogin=()=>_authDelegate('googleLogin',[]);
+window.showToast=function(msg,type){
+  const t=document.createElement('div');
+  t.className='toast'+(type==='err'?' err':'');
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.classList.add('show'),10);
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),300);},3500);
+};
+// These will be overwritten by Firebase module once loaded
+window.openAuth=function(m){document.getElementById('authModal').classList.add('show');}
+window.closeAuth=function(){document.getElementById('authModal').classList.remove('show');}
+window.switchAuth=function(){}
+window.submitAuth=function(){}
+window.googleLogin=function(){}
+window.doLogout=function(){}
+window.resendVerification=function(){}
 </script>
 
 <!-- FIREBASE -->
@@ -1228,121 +1213,138 @@ window._rtdb=rtdb;window._ref=ref;window._update=update;window._remove=remove;wi
 let CU=null,UD=null,authMode='signup';
 window._getCU=()=>CU;window._getUD=()=>UD;
 
-function _realOpenAuth(m){
+// ── AUTH FUNCTIONS ──
+window.openAuth=function(m){
   authMode=m;
-  document.getElementById('aTitle').innerText=m==='signup'?'Create Account':'Welcome Back';
-  document.getElementById('aUN').style.display=m==='signup'?'block':'none';
-  document.getElementById('atog').innerHTML=m==='signup'?'Have an account? <a onclick="switchAuth()">Login</a>':'No account? <a onclick="switchAuth()">Sign Up</a>';
-  document.getElementById('authModal').classList.add('show');
-}
-function _realCloseAuth(){document.getElementById('authModal').classList.remove('show');}
-function _realSwitchAuth(){_realOpenAuth(authMode==='signup'?'login':'signup');}
-
-async function _realSubmitAuth(){
-  const un=document.getElementById('aUN').value.trim(),em=document.getElementById('aEM').value.trim(),pw=document.getElementById('aPW').value;
-  if(!em||!pw){window.showToast('Fill all fields','err');return;}
-  try{
-    if(authMode==='signup'){
-      if(!un){window.showToast('Enter username','err');return;}
-      if(pw.length<6){window.showToast('Password min 6 characters','err');return;}
-      const cr=await createUserWithEmailAndPassword(auth,em,pw);
-      // Send verification email
-      await sendEmailVerification(cr.user);
-      await setDoc(doc(db,'users',cr.user.uid),{username:un,email:em,coins:1000,rating:1200,wins:0,losses:0,phone:'',createdAt:serverTimestamp(),lastDaily:null,emailVerified:false});
-      window.showToast('✓ Account created! Check your email to verify — '+em);
-      // Show verification notice in modal
-      document.getElementById('authModal').innerHTML=`<div class="abox" style="text-align:center">
-        <div style="font-size:48px;margin-bottom:12px">📧</div>
-        <h2 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:10px">Verify Your Email</h2>
-        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">We sent a verification link to:<br><span style="color:var(--gold)">${em}</span></p>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:20px">Click the link in your email, then login below.</p>
-        <button class="btn" style="width:100%;margin-bottom:10px" onclick="closeAuth()">Got it — Login Now</button>
-        <button class="btn btn-o" style="width:100%;font-size:10px" onclick="resendVerification()">Resend Email</button>
-      </div>`;
-    }else{
-      const cr=await signInWithEmailAndPassword(auth,em,pw);
-      // Reload user to get fresh emailVerified status from server
-      await cr.user.reload();
-      const freshUser=auth.currentUser;
-      if(!freshUser.emailVerified){
-        window.showToast('Please verify your email first! Check your inbox.','err');
-        document.getElementById('authModal').innerHTML=`<div class="abox" style="text-align:center">
-          <div style="font-size:48px;margin-bottom:12px">📧</div>
-          <h2 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:10px">Email Not Verified</h2>
-          <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Check your inbox for <span style="color:var(--gold)">${em}</span> and click the verification link.</p>
-          <button class="btn" style="width:100%;margin-bottom:10px" onclick="resendVerification()">Resend Verification Email</button>
-          <button class="btn btn-o" style="width:100%" onclick="location.reload()">Back to Login</button>
-        </div>`;
-        await signOut(auth);
-        return;
-      }
-      window.showToast('✓ Welcome back!');
-      _realCloseAuth();
-    }
-  }catch(e){window.showToast('✗ '+e.message,'err');}
-}
-
-// Google Sign-In
-async function _realGoogleLogin(){
-  try{
-    const provider=new GoogleAuthProvider();
-    provider.setCustomParameters({prompt:'select_account'});
-    const cr=await signInWithPopup(auth,provider);
-    const user=cr.user;
-    window.showToast('✓ Signed in with Google!');
-    _realCloseAuth();
-    // Small delay then redirect to home showing logged-in state
-    setTimeout(()=>{
-      window.showPage('home');
-      window.scrollTo({top:0,behavior:'smooth'});
-    },300);
-  }catch(e){
-    if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){
-      window.showToast('✗ '+e.message,'err');
-    }
-  }
-}
-
-window._currentAuthUser=null;
-async function _realDoLogout(){if(window._leaveGame)window._leaveGame();await signOut(auth);window.showToast('Logged out');window.showPage('home');}
-
-// Register real functions and flush queue
-window._real_openAuth=_realOpenAuth;
-window._real_closeAuth=_realCloseAuth;
-window._real_switchAuth=_realSwitchAuth;
-window._real_submitAuth=_realSubmitAuth;
-window._real_doLogout=_realDoLogout;
-window._real_googleLogin=_realGoogleLogin;
-window._authReady=true;
-(window._authQueue||[]).forEach(({fn,args})=>window['_real_'+fn]&&window['_real_'+fn](...args));
-window._authQueue=[];
-
-// Helper to reset modal HTML if needed
-window.resetAuthModal=()=>{
-  document.getElementById('authModal').innerHTML=`<div class="abox">
-    <h2 id="aTitle">Welcome Back</h2>
-    <input id="aUN" placeholder="Username" autocomplete="off" style="display:none">
+  const modal=document.getElementById('authModal');
+  modal.innerHTML=`<div class="abox">
+    <h2 style="font-family:'Inter',sans-serif;color:var(--accent);margin-bottom:18px">${m==='signup'?'Create Account':'Welcome Back'}</h2>
+    ${m==='signup'?'<input id="aUN" placeholder="Username" autocomplete="off">':''}
     <input id="aEM" placeholder="Email" type="email">
-    <input id="aPW" placeholder="Password" type="password">
+    <input id="aPW" placeholder="Password" type="password" onkeydown="if(event.key==='Enter')submitAuth()">
     <div style="display:flex;gap:8px;margin-top:12px">
       <button class="btn" style="flex:1" onclick="submitAuth()">Submit</button>
       <button class="btn btn-o" style="flex:1" onclick="closeAuth()">Cancel</button>
     </div>
     <div style="margin:14px 0;display:flex;align-items:center;gap:10px">
       <div style="flex:1;height:1px;background:var(--border)"></div>
-      <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--muted)">OR</span>
+      <span style="font-family:'Inter',sans-serif;font-size:10px;color:var(--muted);letter-spacing:.1em">OR</span>
       <div style="flex:1;height:1px;background:var(--border)"></div>
     </div>
-    <button class="btn btn-o" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px" onclick="googleLogin()">
-      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
+    <button onclick="googleLogin()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;background:transparent;border:1px solid var(--accent-dark);border-radius:8px;color:var(--accent);font-family:'Inter',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--gold-dim)'" onmouseout="this.style.background='transparent'">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       Continue with Google
     </button>
-    <div class="atog" id="atog">No account? <a onclick="switchAuth()">Sign Up</a></div>
+    <div style="margin-top:12px;text-align:center;font-size:13px;color:var(--muted)">
+      ${m==='signup'?'Have an account? <a onclick="openAuth(\'login\')" style="color:var(--accent);cursor:pointer">Login</a>':'No account? <a onclick="openAuth(\'signup\')" style="color:var(--accent);cursor:pointer">Sign Up</a>'}
+    </div>
   </div>`;
-  window.openAuth('login');
+  modal.classList.add('show');
 };
-window.resendVerification=async()=>{if(auth.currentUser){await sendEmailVerification(auth.currentUser);window.showToast('Verification email resent!');}};
-window.googleLogin=()=>_authDelegate('googleLogin',[]);
+
+window.closeAuth=function(){
+  document.getElementById('authModal').classList.remove('show');
+};
+
+window.switchAuth=function(){
+  window.openAuth(authMode==='signup'?'login':'signup');
+};
+
+window.submitAuth=async function(){
+  const un=document.getElementById('aUN')?.value.trim()||'';
+  const em=document.getElementById('aEM')?.value.trim()||'';
+  const pw=document.getElementById('aPW')?.value||'';
+  if(!em||!pw){window.showToast('Fill all fields','err');return;}
+  try{
+    if(authMode==='signup'){
+      if(!un){window.showToast('Enter username','err');return;}
+      if(pw.length<6){window.showToast('Password min 6 characters','err');return;}
+      const cr=await createUserWithEmailAndPassword(auth,em,pw);
+      await sendEmailVerification(cr.user);
+      await setDoc(doc(db,'users',cr.user.uid),{
+        username:un,email:em,coins:1000,rating:1200,
+        wins:0,losses:0,phone:'',
+        createdAt:serverTimestamp(),lastDaily:null
+      });
+      await signOut(auth);
+      document.getElementById('authModal').innerHTML=`<div class="abox" style="text-align:center">
+        <div style="font-size:52px;margin-bottom:14px">📧</div>
+        <h2 style="font-family:'Inter',sans-serif;color:var(--accent);margin-bottom:12px;font-size:20px">Check Your Email!</h2>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:8px">Verification link sent to:</p>
+        <p style="color:var(--accent);font-family:'Inter',sans-serif;font-size:13px;margin-bottom:20px">${em}</p>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:24px">Click the link in your email, then come back and login.</p>
+        <button class="btn" style="width:100%;margin-bottom:10px" onclick="openAuth('login')">Login Now</button>
+        <button class="btn btn-o" style="width:100%;font-size:11px" onclick="window.resendVerification()">Resend Email</button>
+      </div>`;
+    }else{
+      const cr=await signInWithEmailAndPassword(auth,em,pw);
+      await cr.user.reload();
+      if(!auth.currentUser.emailVerified){
+        await signOut(auth);
+        document.getElementById('authModal').innerHTML=`<div class="abox" style="text-align:center">
+          <div style="font-size:52px;margin-bottom:14px">📧</div>
+          <h2 style="font-family:'Inter',sans-serif;color:var(--accent);margin-bottom:12px;font-size:20px">Email Not Verified</h2>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Please verify <span style="color:var(--accent)">${em}</span> first.</p>
+          <button class="btn" style="width:100%;margin-bottom:10px" onclick="window.resendVerification2('${em}','${pw}')">Resend Verification Email</button>
+          <button class="btn btn-o" style="width:100%" onclick="openAuth('login')">Back to Login</button>
+        </div>`;
+        return;
+      }
+      window.showToast('✓ Welcome back!');
+      window.closeAuth();
+    }
+  }catch(e){window.showToast('✗ '+(e.message||'Error'),'err');}
+};
+
+window.googleLogin=async function(){
+  try{
+    const provider=new GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
+    const cr=await signInWithPopup(auth,provider);
+    const user=cr.user;
+    // Create profile if new user
+    const snap=await getDoc(doc(db,'users',user.uid));
+    if(!snap.exists()){
+      await setDoc(doc(db,'users',user.uid),{
+        username:user.displayName||user.email.split('@')[0],
+        email:user.email,coins:1000,rating:1200,
+        wins:0,losses:0,phone:'',
+        createdAt:serverTimestamp(),lastDaily:null
+      });
+      window.showToast('✓ Welcome '+( user.displayName||'Player')+'! 🎁 1000 coins added');
+    }else{
+      window.showToast('✓ Welcome back, '+(snap.data().username||user.displayName)+'!');
+    }
+    window.closeAuth();
+  }catch(e){
+    if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){
+      window.showToast('✗ '+(e.message||'Google login failed'),'err');
+    }
+  }
+};
+
+window.doLogout=async function(){
+  if(window._leaveGame)window._leaveGame();
+  await signOut(auth);
+  window.showToast('Logged out');
+  window.showPage('home');
+};
+
+window.resendVerification=async function(){
+  if(auth.currentUser){
+    await sendEmailVerification(auth.currentUser);
+    window.showToast('Verification email resent!');
+  }
+};
+
+window.resendVerification2=async function(em,pw){
+  try{
+    const cr=await signInWithEmailAndPassword(auth,em,pw);
+    await sendEmailVerification(cr.user);
+    await signOut(auth);
+    window.showToast('Verification email resent to '+em);
+  }catch(e){window.showToast('Error: '+e.message,'err');}
+};
 
 onAuthStateChanged(auth,async(user)=>{
   const hb=document.getElementById('hbtns');
@@ -1350,11 +1352,21 @@ onAuthStateChanged(auth,async(user)=>{
   const sbUser=document.getElementById('sbUser');
   const sbLogout=document.getElementById('sbLogout');
   const sidebar=document.getElementById('sidebar');
+  const isGoogle=user?.providerData?.some(p=>p.providerId==='google.com');
+  const isVerified=user?.emailVerified;
 
-  // Only allow verified users OR Google sign-in users
-  if(user&&(user.emailVerified||user.providerData.some(p=>p.providerId==='google.com'))){
+  if(user&&(isGoogle||isVerified)){
     CU=user;window._CU=user;
-    const snap=await getDoc(doc(db,'users',user.uid));
+    let snap=await getDoc(doc(db,'users',user.uid));
+    if(!snap.exists()&&isGoogle){
+      await setDoc(doc(db,'users',user.uid),{
+        username:user.displayName||user.email.split('@')[0],
+        email:user.email,coins:1000,rating:1200,
+        wins:0,losses:0,phone:'',
+        createdAt:serverTimestamp(),lastDaily:null
+      });
+      snap=await getDoc(doc(db,'users',user.uid));
+    }
     if(snap.exists()){
       UD=snap.data();window._UD=UD;
       sidebar.classList.add('logged-in');
@@ -1364,30 +1376,16 @@ onAuthStateChanged(auth,async(user)=>{
       document.getElementById('sbTier').textContent=getTier(UD.rating||1200).icon+' '+getTier(UD.rating||1200).name+' · '+(UD.rating||1200);
       if(guestNav)guestNav.style.display='none';
       hb.innerHTML=`<div class="profile-btn" onclick="toggleProfileDropdown()" title="Profile">👤<div class="profile-dropdown" id="profDrop"><div class="pd-item" onclick="showPage('profile')">👤 My Profile</div><div class="pd-item" onclick="showPage('stats')">📊 Stats</div><div class="pd-item" onclick="doLogout()">🚪 Logout</div></div></div>`;
-    }else if(user.providerData.some(p=>p.providerId==='google.com')){
-      // Google user with no Firestore doc yet — create it
-      UD={username:user.displayName||user.email.split('@')[0],email:user.email,coins:1000,rating:1200,wins:0,losses:0,phone:'',emailVerified:true};
-      await setDoc(doc(db,'users',user.uid),{...UD,createdAt:serverTimestamp(),lastDaily:null});
-      window._UD=UD;
-      sidebar.classList.add('logged-in');
-      sbUser.style.display='flex';sbLogout.style.display='flex';
-      document.getElementById('sbUN').textContent=UD.username;
-      document.getElementById('sbTier').textContent=getTier(1200).icon+' '+getTier(1200).name+' · 1200';
-      if(guestNav)guestNav.style.display='none';
-      hb.innerHTML=`<div class="profile-btn" onclick="toggleProfileDropdown()" title="Profile">👤<div class="profile-dropdown" id="profDrop"><div class="pd-item" onclick="showPage('profile')">👤 My Profile</div><div class="pd-item" onclick="showPage('stats')">📊 Stats</div><div class="pd-item" onclick="doLogout()">🚪 Logout</div></div></div>`;
+      loadLB();checkDailyBtn();loadProfilePage();refreshStatsPage();buildAwards();
+      listenGlobalChat();listenOnlineUsers();
     }
-    loadLB();checkDailyBtn();loadProfilePage();refreshStatsPage();buildAwards();
-    listenGlobalChat();listenOnlineUsers();
   }else{
-    // Not logged in OR email not verified — treat as guest
     CU=null;UD=null;window._CU=null;window._UD=null;
     sidebar.classList.remove('logged-in');
     sbUser.style.display='none';sbLogout.style.display='none';
     if(guestNav)guestNav.style.display='flex';
     hb.innerHTML=`<button class="btn btn-o btn-sm" onclick="openAuth('login')">Login</button><button class="btn btn-sm" onclick="openAuth('signup')">Sign Up Free</button>`;
     loadLB();
-    // Sign out unverified users silently
-    if(user&&!user.emailVerified)await signOut(auth);
   }
 });
 
@@ -1479,9 +1477,9 @@ function buildLBTicker(){
     row.className='lb-trow'+(isCU?' highlight':'');
     row.innerHTML=`
       <div class="lbc-rank"><span class="rnk ${cls[rank-1]||''}">${icons[rank-1]||'·'} #${rank}</span></div>
-      <div class="lbc-player">${escHtml(u.username||'?')}${isCU?' <span style="color:var(--gold-dark);font-size:10px">(you)</span>':''}</div>
+      <div class="lbc-player">${escHtml(u.username||'?')}${isCU?' <span style="color:var(--accent-dark);font-size:10px">(you)</span>':''}</div>
       <div class="lbc-tier"><span class="tier-badge">${tier.icon} ${tier.name}</span></div>
-      <div class="lbc-rating" style="color:var(--gold)">${u.rating||1200}</div>
+      <div class="lbc-rating" style="color:var(--accent)">${u.rating||1200}</div>
       <div class="lbc-wins">${u.wins||0}</div>
       <div class="lbc-coins">🪙 ${(u.coins||0).toLocaleString()}</div>`;
     return row;
@@ -1824,7 +1822,7 @@ async function loadMyDeposits(){
       <td style="color:var(--muted)">${r.createdAt?.toDate?.()?.toLocaleDateString()||'—'}</td>
       <td style="color:var(--green);font-weight:700">${r.amount} USDT</td>
       <td style="color:var(--muted);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.txid||'—'}</td>
-      <td><span style="padding:2px 8px;border-radius:5px;font-family:'Cinzel',serif;font-size:10px;background:${r.status==='approved'?'rgba(39,174,96,.2)':r.status==='rejected'?'rgba(192,57,43,.2)':'rgba(230,126,34,.2)'};color:${r.status==='approved'?'#2ecc71':r.status==='rejected'?'#e74c3c':'#f39c12'}">${r.status}</span></td>
+      <td><span style="padding:2px 8px;border-radius:5px;font-family:'Inter',sans-serif;font-size:10px;background:${r.status==='approved'?'rgba(39,174,96,.2)':r.status==='rejected'?'rgba(192,57,43,.2)':'rgba(230,126,34,.2)'};color:${r.status==='approved'?'#2ecc71':r.status==='rejected'?'#e74c3c':'#f39c12'}">${r.status}</span></td>
     </tr>`;}).join('');
     document.getElementById('myDpHistory').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px">No deposits yet</td></tr>';
   }catch(e){console.warn(e);}
@@ -1837,7 +1835,7 @@ async function loadMyWithdrawals(){
       <td style="color:var(--muted)">${r.createdAt?.toDate?.()?.toLocaleDateString()||'—'}</td>
       <td style="color:var(--red);font-weight:700">${r.amount} USDT</td>
       <td style="color:var(--muted)">${(r.wallet||'—').substring(0,14)+'…'}</td>
-      <td><span style="padding:2px 8px;border-radius:5px;font-family:'Cinzel',serif;font-size:10px;background:${r.status==='approved'?'rgba(39,174,96,.2)':r.status==='rejected'?'rgba(192,57,43,.2)':'rgba(230,126,34,.2)'};color:${r.status==='approved'?'#2ecc71':r.status==='rejected'?'#e74c3c':'#f39c12'}">${r.status}</span></td>
+      <td><span style="padding:2px 8px;border-radius:5px;font-family:'Inter',sans-serif;font-size:10px;background:${r.status==='approved'?'rgba(39,174,96,.2)':r.status==='rejected'?'rgba(192,57,43,.2)':'rgba(230,126,34,.2)'};color:${r.status==='approved'?'#2ecc71':r.status==='rejected'?'#e74c3c':'#f39c12'}">${r.status}</span></td>
     </tr>`;}).join('');
     document.getElementById('myWdHistory').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px">No withdrawals yet</td></tr>';
     // Update balance display
@@ -2081,23 +2079,23 @@ window.scrollToSection=(sel)=>{showPage('home');setTimeout(()=>{const el=documen
 const LEGAL_CONTENT={
   terms:{
     title:'Terms & Conditions',
-    body:`<h3 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:12px">Welcome to ChessWin7</h3>
+    body:`<h3 style="font-family:'Inter',sans-serif;color:var(--accent);margin-bottom:12px">Welcome to ChessWin7</h3>
 <p>By accessing or using ChessWin7, you agree to comply with these Terms & Conditions.</p>
 <br>
-<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Skill-Based Platform</h4>
+<h4 style="font-family:'Inter',sans-serif;color:var(--text);margin-bottom:8px">Skill-Based Platform</h4>
 <p>ChessWin7 is a skill-based gaming platform. All game results, tournament outcomes, wins, and losses depend entirely on the player's skill, strategy, decision-making, and performance.</p>
 <br>
-<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Deposits & Transfers</h4>
+<h4 style="font-family:'Inter',sans-serif;color:var(--text);margin-bottom:8px">Deposits & Transfers</h4>
 <p>Users are responsible for ensuring that deposits and transfers are completed correctly. If a transfer does not reach the company's designated account, the user remains liable for that amount.</p>
 <br>
-<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Tournament & Match Fees</h4>
-<p>ChessWin7 charges a platform fee of <span style="color:var(--gold)">5%</span> from the total prize pool.</p>
-<p style="margin-top:6px;background:var(--surface2);padding:10px 14px;border-radius:8px;border-left:3px solid var(--gold)">Example: 5 USDT + 5 USDT = 10 USDT pool. Winner receives <strong style="color:var(--gold)">9.50 USDT</strong> after the 5% fee deduction.</p>
+<h4 style="font-family:'Inter',sans-serif;color:var(--text);margin-bottom:8px">Tournament & Match Fees</h4>
+<p>ChessWin7 charges a platform fee of <span style="color:var(--accent)">5%</span> from the total prize pool.</p>
+<p style="margin-top:6px;background:var(--surface2);padding:10px 14px;border-radius:8px;border-left:3px solid var(--gold)">Example: 5 USDT + 5 USDT = 10 USDT pool. Winner receives <strong style="color:var(--accent)">9.50 USDT</strong> after the 5% fee deduction.</p>
 <br>
-<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Fair Play</h4>
+<h4 style="font-family:'Inter',sans-serif;color:var(--text);margin-bottom:8px">Fair Play</h4>
 <p>Cheating, hacking, bots, collusion, or fraudulent activity may result in suspension or permanent ban.</p>
 <br>
-<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Modifications</h4>
+<h4 style="font-family:'Inter',sans-serif;color:var(--text);margin-bottom:8px">Modifications</h4>
 <p>ChessWin7 reserves the right to update these terms at any time.</p>`
   },
   faq:{
@@ -2124,13 +2122,13 @@ const LEGAL_CONTENT={
   },
   about:{
     title:'About Us',
-    body:`<div style="text-align:center;margin-bottom:24px"><div style="font-size:52px">♛</div><h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:20px;margin-top:10px">Welcome to ChessWin7</h3></div>
+    body:`<div style="text-align:center;margin-bottom:24px"><div style="font-size:52px">♛</div><h3 style="font-family:'Inter',sans-serif;color:var(--accent);font-size:20px;margin-top:10px">Welcome to ChessWin7</h3></div>
 <p>ChessWin7 is a skill-based online chess platform built for players who enjoy competition, strategy, and fair gameplay. Our mission is to provide a secure and engaging environment where players can challenge opponents, participate in tournaments, and test their chess skills.</p>
 <br>
 <p>Every match is decided by player skill, decision-making, and chess knowledge. We are committed to fair play, transparency, and providing an excellent chess experience for our community.</p>
 <br>
-<div style="text-align:center;margin-top:20px;padding:20px;background:var(--surface2);border:1px solid var(--gold-dark);border-radius:12px">
-  <span style="font-family:'Cinzel',serif;font-size:15px;color:var(--gold);letter-spacing:.1em">Play Smart. Play Fair. Win with Skill.</span>
+<div style="text-align:center;margin-top:20px;padding:20px;background:var(--surface2);border:1px solid var(--accent-dark);border-radius:12px">
+  <span style="font-family:'Inter',sans-serif;font-size:15px;color:var(--accent);letter-spacing:.1em">Play Smart. Play Fair. Win with Skill.</span>
 </div>`
   }
 };
