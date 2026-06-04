@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>WinChess — Black Gold Chess Arena</title>
+<title>ChessWin7 — Black Gold Chess Arena</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -68,35 +68,47 @@ header{position:sticky;top:0;z-index:400;display:flex;justify-content:space-betw
 .mini-piece.wp{color:#ffffff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 10px rgba(255,255,255,.4)}
 .mini-piece.bp{color:#0a0a0a;text-shadow:0 1px 5px rgba(255,255,255,.3)}
 
-/* ── GLOBAL BOLD FONT BOOST ── */
-body{font-weight:500}
-.sec-tag,.tick-name,.tick-rank,.pname,.room-name,.gst,.mv-w,.mv-b{font-weight:700}
-p,li,.hdesc,.promo-desc,.card-row,.cc p{font-weight:500;font-size:15px}
-.muted,.room-info,.mini-sub,.atog{font-weight:400}
+/* ── GLOBAL BOLD WHITE TEXT ── */
+body{font-weight:600;color:#ffffff}
+h1,h2,h3,h4,h5,h6{color:#ffffff;font-weight:900}
+p,li,span,a,label,td,th{font-weight:600;color:#ffffff}
+.sb-rating-badge,.tick-rating,.room-info,.mini-sub,.atog,.card-row .lbl{color:rgba(255,255,255,.6)!important;font-weight:500}
+.btn{font-weight:800}
+.btn-o{font-weight:800}
+input,select{color:#ffffff;font-weight:600}
 
-/* ── ANIMATED LEADERBOARD — smooth vertical ticker ── */
-.lb-animated-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.lb-anim-header{display:flex;background:var(--surface2);border-bottom:1px solid var(--border);padding:0}
-.lb-anim-header span{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);padding:14px 0;font-weight:800;white-space:nowrap;overflow:hidden}
-.lb-anim-header .lbh-rank{width:70px;padding-left:16px;flex-shrink:0}
+/* ── LEADERBOARD full width spaced ── */
+.lb-animated-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;width:100%}
+.lb-anim-header{display:flex;background:var(--surface2);border-bottom:1px solid var(--border);padding:0;width:100%}
+.lb-anim-header span{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);padding:16px 20px;font-weight:800;white-space:nowrap}
+.lb-anim-header .lbh-rank{width:100px;padding-left:24px;flex-shrink:0}
 .lb-anim-header .lbh-player{flex:1;min-width:0}
-.lb-anim-header .lbh-tier{width:130px;flex-shrink:0}
-.lb-anim-header .lbh-rating{width:90px;flex-shrink:0}
-.lb-anim-header .lbh-wins{width:70px;flex-shrink:0}
-.lb-anim-header .lbh-coins{width:120px;padding-right:16px;flex-shrink:0}
-
-.lb-ticker-outer{height:440px;overflow:hidden;position:relative;background:var(--surface)}
-.lb-ticker-inner{display:flex;flex-direction:column;will-change:transform}
+.lb-anim-header .lbh-tier{width:170px;flex-shrink:0}
+.lb-anim-header .lbh-rating{width:120px;flex-shrink:0}
+.lb-anim-header .lbh-wins{width:100px;flex-shrink:0}
+.lb-anim-header .lbh-coins{width:160px;padding-right:24px;flex-shrink:0;text-align:right}
+.lb-ticker-outer{height:500px;overflow:hidden;position:relative;background:var(--surface);width:100%}
+.lb-ticker-inner{display:flex;flex-direction:column;will-change:transform;width:100%}
 .lb-ticker-inner.animating{transition:transform .4s linear}
-.lb-trow{display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:var(--surface);flex-shrink:0;height:44px;width:100%}
+.lb-trow{display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:var(--surface);flex-shrink:0;height:50px;width:100%}
 .lb-trow:hover{background:var(--surface2)!important}
 .lb-trow.highlight{background:rgba(255,215,0,.07)!important}
-.lb-trow .lbc-rank{width:70px;padding-left:16px;flex-shrink:0;font-family:'Cinzel',serif;font-size:12px;font-weight:800;white-space:nowrap}
-.lb-trow .lbc-player{flex:1;min-width:0;font-family:'Cinzel',serif;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
-.lb-trow .lbc-tier{width:130px;flex-shrink:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-trow .lbc-rating{width:90px;flex-shrink:0;font-family:'Cinzel',serif;font-size:12px;font-weight:700;white-space:nowrap}
-.lb-trow .lbc-wins{width:70px;flex-shrink:0;font-size:13px;font-weight:600;white-space:nowrap}
-.lb-trow .lbc-coins{width:120px;padding-right:16px;flex-shrink:0;font-size:12px;font-weight:700;color:var(--gold);white-space:nowrap}
+.lb-trow .lbc-rank{width:100px;padding-left:24px;flex-shrink:0;font-family:'Cinzel',serif;font-size:13px;font-weight:800;white-space:nowrap}
+.lb-trow .lbc-player{flex:1;min-width:0;font-family:'Cinzel',serif;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px;color:#ffffff}
+.lb-trow .lbc-tier{width:170px;flex-shrink:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.lb-trow .lbc-rating{width:120px;flex-shrink:0;font-family:'Cinzel',serif;font-size:14px;font-weight:800;white-space:nowrap;color:var(--gold)}
+.lb-trow .lbc-wins{width:100px;flex-shrink:0;font-size:14px;font-weight:700;white-space:nowrap;color:#ffffff}
+.lb-trow .lbc-coins{width:160px;padding-right:24px;flex-shrink:0;font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap;text-align:right}
+
+/* ── FAQ ACCORDION ── */
+.faq-item{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:border-color .2s;background:var(--surface)}
+.faq-item:hover,.faq-item.open{border-color:var(--gold-dark)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;cursor:pointer;font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#ffffff;background:var(--surface);user-select:none;letter-spacing:.04em;gap:12px}
+.faq-q:hover{background:var(--surface2)}
+.faq-icon{font-size:18px;color:var(--gold);flex-shrink:0;transition:transform .3s;font-style:normal}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{display:none;padding:14px 22px 18px;font-size:15px;color:rgba(255,255,255,.8);line-height:1.8;border-top:1px solid var(--border);background:var(--surface2)}
+.faq-item.open .faq-a{display:block}
 
 /* Profile icon top right */
 .profile-btn{width:38px;height:38px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;position:relative}
@@ -460,14 +472,23 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 <!-- AUTH MODAL -->
 <div id="authModal">
 <div class="abox">
-  <h2 id="aTitle">Sign Up Free</h2>
+  <h2 id="aTitle">Create Account</h2>
   <input id="aUN" placeholder="Username" autocomplete="off">
   <input id="aEM" placeholder="Email" type="email">
-  <input id="aPW" placeholder="Password" type="password">
+  <input id="aPW" placeholder="Password (min 6 chars)" type="password">
   <div style="display:flex;gap:8px;margin-top:12px">
     <button class="btn" style="flex:1" onclick="submitAuth()">Submit</button>
     <button class="btn btn-o" style="flex:1" onclick="closeAuth()">Cancel</button>
   </div>
+  <div style="margin:14px 0;display:flex;align-items:center;gap:10px">
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--muted);letter-spacing:.1em">OR</span>
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+  </div>
+  <button class="btn btn-o" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px" onclick="googleLogin()">
+    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+    Continue with Google
+  </button>
   <div class="atog" id="atog">Have an account? <a onclick="switchAuth()">Login</a></div>
 </div>
 </div>
@@ -485,7 +506,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
 
 <!-- HEADER -->
 <header>
-  <div class="logo" onclick="showPage('home')"><span class="logo-icon">♛</span>WinChess</div>
+  <div class="logo" onclick="showPage('home')"><span class="logo-icon">♛</span>ChessWin7</div>
   <nav class="guest-nav" id="guestNav">
     <a onclick="showPage('home')">🏠 Home</a>
     <a onclick="showPage('play')">▶ Play</a>
@@ -706,7 +727,7 @@ footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
   </section>
 
   <footer>
-    <div class="logo"><span class="logo-icon">♛</span>WinChess</div>
+    <div class="logo"><span class="logo-icon">♛</span>ChessWin7</div>
     <div style="display:flex;gap:24px;justify-content:center;margin:14px 0">
       <a onclick="showLegalPage('terms')" style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dark);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">Terms & Conditions</a>
       <a onclick="showLegalPage('faq')" style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dark);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">FAQ</a>
@@ -1187,16 +1208,17 @@ window.closeAuth=()=>_authDelegate('closeAuth',[]);
 window.switchAuth=()=>_authDelegate('switchAuth',[]);
 window.submitAuth=()=>_authDelegate('submitAuth',[]);
 window.doLogout=()=>_authDelegate('doLogout',[]);
+window.googleLogin=()=>_authDelegate('googleLogin',[]);
 </script>
 
 <!-- FIREBASE -->
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,onAuthStateChanged,sendEmailVerification,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,query,orderBy,limit,getDocs,onSnapshot,serverTimestamp,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{getDatabase,ref,set,get,push,onValue,off,update,remove,onDisconnect,serverTimestamp as dbTS}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-const FC={apiKey:"AIzaSyDJephYnwMkyNj17CJRDTexLRKc-avQJFo",authDomain:"winchess-2f8be.firebaseapp.com",projectId:"winchess-2f8be",storageBucket:"winchess-2f8be.firebasestorage.app",messagingSenderId:"194091158622",appId:"1:194091158622:web:07306d5541ee9b30d1f8cf",databaseURL:"https://winchess-2f8be-default-rtdb.firebaseio.com"};
+const FC={apiKey:"AIzaSyCmh2qfo40DS0OuMxTY8YdrQRUztGg9gWQ",authDomain:"chesswin7.firebaseapp.com",projectId:"chesswin7",storageBucket:"chesswin7.firebasestorage.app",messagingSenderId:"932516349717",appId:"1:932516349717:web:28f1cd3b0bead27dcf8b1c",databaseURL:"https://chesswin7-default-rtdb.firebaseio.com"};
 const app=initializeApp(FC);
 const auth=getAuth(app);
 const db=getFirestore(app);
@@ -1208,40 +1230,117 @@ window._getCU=()=>CU;window._getUD=()=>UD;
 
 function _realOpenAuth(m){
   authMode=m;
-  document.getElementById('aTitle').innerText=m==='signup'?'Sign Up Free':'Login';
+  document.getElementById('aTitle').innerText=m==='signup'?'Create Account':'Welcome Back';
   document.getElementById('aUN').style.display=m==='signup'?'block':'none';
   document.getElementById('atog').innerHTML=m==='signup'?'Have an account? <a onclick="switchAuth()">Login</a>':'No account? <a onclick="switchAuth()">Sign Up</a>';
   document.getElementById('authModal').classList.add('show');
 }
 function _realCloseAuth(){document.getElementById('authModal').classList.remove('show');}
 function _realSwitchAuth(){_realOpenAuth(authMode==='signup'?'login':'signup');}
+
 async function _realSubmitAuth(){
   const un=document.getElementById('aUN').value.trim(),em=document.getElementById('aEM').value.trim(),pw=document.getElementById('aPW').value;
   if(!em||!pw){window.showToast('Fill all fields','err');return;}
   try{
     if(authMode==='signup'){
       if(!un){window.showToast('Enter username','err');return;}
+      if(pw.length<6){window.showToast('Password min 6 characters','err');return;}
       const cr=await createUserWithEmailAndPassword(auth,em,pw);
-      await setDoc(doc(db,'users',cr.user.uid),{username:un,email:em,coins:1000,rating:1200,wins:0,losses:0,phone:'',createdAt:serverTimestamp(),lastDaily:null});
-      window.showToast('✓ Welcome '+un+'! 1000 coins added');
+      // Send verification email
+      await sendEmailVerification(cr.user);
+      await setDoc(doc(db,'users',cr.user.uid),{username:un,email:em,coins:1000,rating:1200,wins:0,losses:0,phone:'',createdAt:serverTimestamp(),lastDaily:null,emailVerified:false});
+      window.showToast('✓ Account created! Check your email to verify — '+em);
+      // Show verification notice in modal
+      document.getElementById('authModal').innerHTML=`<div class="abox" style="text-align:center">
+        <div style="font-size:48px;margin-bottom:12px">📧</div>
+        <h2 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:10px">Verify Your Email</h2>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">We sent a verification link to:<br><span style="color:var(--gold)">${em}</span></p>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:20px">Click the link in your email, then login below.</p>
+        <button class="btn" style="width:100%;margin-bottom:10px" onclick="closeAuth()">Got it — Login Now</button>
+        <button class="btn btn-o" style="width:100%;font-size:10px" onclick="resendVerification()">Resend Email</button>
+      </div>`;
     }else{
-      await signInWithEmailAndPassword(auth,em,pw);
+      const cr=await signInWithEmailAndPassword(auth,em,pw);
+      if(!cr.user.emailVerified){
+        window.showToast('Please verify your email first! Check your inbox.','err');
+        // Offer resend
+        document.getElementById('authModal').innerHTML=`<div class="abox" style="text-align:center">
+          <div style="font-size:48px;margin-bottom:12px">📧</div>
+          <h2 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:10px">Email Not Verified</h2>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Check your inbox for <span style="color:var(--gold)">${em}</span> and click the verification link.</p>
+          <button class="btn" style="width:100%;margin-bottom:10px" onclick="resendVerification()">Resend Verification Email</button>
+          <button class="btn btn-o" style="width:100%" onclick="resetAuthModal()">Back to Login</button>
+        </div>`;
+        await signOut(auth);
+        return;
+      }
       window.showToast('✓ Welcome back!');
+      _realCloseAuth();
     }
-    _realCloseAuth();
   }catch(e){window.showToast('✗ '+e.message,'err');}
 }
+
+// Google Sign-In
+async function _realGoogleLogin(){
+  try{
+    const provider=new GoogleAuthProvider();
+    const cr=await signInWithPopup(auth,provider);
+    const user=cr.user;
+    // Check if user profile exists
+    const snap=await getDoc(doc(db,'users',user.uid));
+    if(!snap.exists()){
+      // New Google user — create profile
+      await setDoc(doc(db,'users',user.uid),{username:user.displayName||user.email.split('@')[0],email:user.email,coins:1000,rating:1200,wins:0,losses:0,phone:'',createdAt:serverTimestamp(),lastDaily:null,emailVerified:true,photoURL:user.photoURL||''});
+      window.showToast('✓ Welcome '+( user.displayName||'Player')+'! 1000 coins added 🎁');
+    }else{
+      window.showToast('✓ Welcome back, '+(snap.data().username||user.displayName)+'!');
+    }
+    _realCloseAuth();
+  }catch(e){
+    if(e.code!=='auth/popup-closed-by-user')window.showToast('✗ '+e.message,'err');
+  }
+}
+
+window._currentAuthUser=null;
 async function _realDoLogout(){if(window._leaveGame)window._leaveGame();await signOut(auth);window.showToast('Logged out');window.showPage('home');}
 
-// Register real functions and flush any queued calls
+// Register real functions and flush queue
 window._real_openAuth=_realOpenAuth;
 window._real_closeAuth=_realCloseAuth;
 window._real_switchAuth=_realSwitchAuth;
 window._real_submitAuth=_realSubmitAuth;
 window._real_doLogout=_realDoLogout;
+window._real_googleLogin=_realGoogleLogin;
 window._authReady=true;
 (window._authQueue||[]).forEach(({fn,args})=>window['_real_'+fn]&&window['_real_'+fn](...args));
 window._authQueue=[];
+
+// Helper to reset modal HTML if needed
+window.resetAuthModal=()=>{
+  document.getElementById('authModal').innerHTML=`<div class="abox">
+    <h2 id="aTitle">Welcome Back</h2>
+    <input id="aUN" placeholder="Username" autocomplete="off" style="display:none">
+    <input id="aEM" placeholder="Email" type="email">
+    <input id="aPW" placeholder="Password" type="password">
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" style="flex:1" onclick="submitAuth()">Submit</button>
+      <button class="btn btn-o" style="flex:1" onclick="closeAuth()">Cancel</button>
+    </div>
+    <div style="margin:14px 0;display:flex;align-items:center;gap:10px">
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+      <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--muted)">OR</span>
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+    </div>
+    <button class="btn btn-o" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px" onclick="googleLogin()">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
+      Continue with Google
+    </button>
+    <div class="atog" id="atog">No account? <a onclick="switchAuth()">Sign Up</a></div>
+  </div>`;
+  window.openAuth('login');
+};
+window.resendVerification=async()=>{if(auth.currentUser){await sendEmailVerification(auth.currentUser);window.showToast('Verification email resent!');}};
+window.googleLogin=()=>_authDelegate('googleLogin',[]);
 
 onAuthStateChanged(auth,async(user)=>{
   CU=user;window._CU=user;
@@ -1985,19 +2084,25 @@ const LEGAL_CONTENT={
   },
   faq:{
     title:'FAQ — Frequently Asked Questions',
-    body:`
-<div style="display:flex;flex-direction:column;gap:16px">
-${[
-['What is ChessWin7?','A skill-based online chess platform.'],
-['Is ChessWin7 based on luck?','No. Results depend entirely on player skill and performance.'],
-['What is the coin value?','1 USDT = 1 COIN'],
-['What is the minimum deposit?','10 COINS'],
-['How are winnings calculated?','A 5% platform fee is deducted from the prize pool before winnings are distributed.'],
-['What happens if my transfer is stuck?','If a transfer does not successfully reach the company\'s account or wallet, the user remains responsible for that amount.'],
-['Can I play tournaments?','Yes, subject to availability.'],
-['Can my account be suspended?','Yes, for cheating, hacking, bot usage, or fraudulent activity.'],
-].map(([q,a])=>`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 18px"><div style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold);margin-bottom:6px">${q}</div><div style="font-size:14px;color:var(--muted)">${a}</div></div>`).join('')}
-</div>`
+    body:`<div id="faqAccordion">${[
+['What is ChessWin7?','ChessWin7 is a premium skill-based online chess platform where players compete in real-time matches, tournaments, and earn USDT rewards based on their performance.'],
+['Is ChessWin7 based on luck?','Absolutely not. Every result is determined purely by player skill, strategy, and chess knowledge. There is zero random element.'],
+['What is the coin value?','1 USDT = 1 COIN. Your coins directly represent real USDT value on our platform.'],
+['What is the minimum deposit?','The minimum deposit is 10 COINS (10 USDT). There is no maximum deposit limit.'],
+['How are winnings calculated?','A 5% platform fee is deducted from the prize pool. Example: 5 USDT + 5 USDT = 10 USDT pool → Winner receives 9.50 USDT.'],
+['Does ChessWin7 provide bonuses?','Yes! We offer Welcome Bonus (1000 coins on signup), Deposit Bonuses on your 1st, 2nd, 3rd and 5th deposits, Daily Login Bonus, and Weekly Leaderboard Rewards for top 10 players every Sunday.'],
+['What deposit bonuses are available?','1st Deposit Platinum (50% bonus), 1st Deposit Silver (25%), 2nd Deposit Gold (30%), 2nd Deposit Queen (40%), 3rd Deposit Diamond (35%), 5th Deposit Elite (45%). See Promotions page for full details.'],
+['How do I claim my deposit bonus?','Submit your USDT transaction ID in the Deposit section. Once admin verifies, your coins plus bonus are credited within 24 hours automatically.'],
+['How do I withdraw my winnings?','Go to Withdrawal section, enter your amount and USDT wallet address (TRC20 or ERC20), and submit. Admin processes within 48 hours.'],
+['What happens if my transfer is stuck?','If a transfer does not reach our account, the user remains responsible. Always double-check the wallet address before sending.'],
+['What is the minimum withdrawal?','Minimum withdrawal is 10 COINS (10 USDT) after the 5% platform fee.'],
+['Can I play tournaments?','Yes! We offer Swiss, Knockout, Double Elimination, Bullet/Blitz/Rapid Arenas, and seasonal events. Check the Tournament section.'],
+['What time controls are available?','UltraBullet (<30s), Bullet (1-2 min), Blitz (3-5 min), Rapid (10-60 min), Classical (60+ min).'],
+['How does the rating system work?','Win = +10 rating. Loss = -8 rating. Tiers: Bronze (0-799), Silver (800-999), Gold (1000-1199), Platinum (1200-1399), Diamond (1400-1599), Crown (1600-1799), Ace (1800-1999), Master (2000-2199), Grandmaster (2200-2399), Legend (2400+).'],
+['Can my account be suspended?','Yes, for cheating, hacking, using chess engines/bots, collusion, or fraudulent activity.'],
+['How do I verify my email?','After signup, a verification link is emailed to you. Click it before logging in. Use "Resend Email" if needed.'],
+['Can I sign in with Google?','Yes! Click "Continue with Google" on the login screen for instant one-click access. No password required.'],
+].map(([q,a],i)=>`<div class="faq-item" id="fi-${i}"><div class="faq-q" onclick="toggleFaq('fi-${i}')"><span>${q}</span><i class="faq-icon">+</i></div><div class="faq-a">${a}</div></div>`).join('')}</div>`
   },
   about:{
     title:'About Us',
@@ -2018,6 +2123,10 @@ window.showLegalPage=(key)=>{
   document.getElementById('legalModal').classList.add('show');
 };
 window.closeLegal=()=>document.getElementById('legalModal').classList.remove('show');
+window.toggleFaq=(id)=>{
+  const item=document.getElementById(id);if(!item)return;
+  item.classList.toggle('open');
+};
 
 // ── LANGUAGE SELECTOR ──
 const LANG_NAMES={en:'English',hi:'Hindi',ko:'Korean',ja:'Japanese',zh:'Chinese',fr:'French',es:'Spanish',id:'Indonesian',de:'German',ur:'Urdu',ru:'Russian'};
