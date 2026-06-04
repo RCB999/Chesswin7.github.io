@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WinChess — Black Gold Chess Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#c9a86a;--gold-dark:#b8860b;--gold-dim:rgba(255,215,0,0.13);
+  --bg:#080808;--surface:#0f0f0f;--surface2:#161616;--surface3:#1e1e1e;
+  --border:rgba(184,134,11,0.35);--text:#e8e0d0;--muted:#888;
+  --sidebar-w:260px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Crimson Pro',Georgia,serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.45}
+
+/* ── HEADER ── */
+header{position:sticky;top:0;z-index:400;display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:64px;background:rgba(8,8,8,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Cinzel',serif;font-size:20px;font-weight:900;color:var(--gold);letter-spacing:0.08em;text-decoration:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{font-size:24px;filter:drop-shadow(0 0 8px var(--gold))}
+.hbtns{display:flex;gap:8px;align-items:center}
+.btn{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:0.1em;background:var(--gold);color:#000;padding:9px 20px;border-radius:8px;border:none;cursor:pointer;transition:all .2s;box-shadow:0 0 18px rgba(255,215,0,.22);white-space:nowrap}
+.btn:hover{background:#fff;box-shadow:0 0 30px rgba(255,215,0,.5);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-sm{padding:7px 15px;font-size:10px}
+.btn-o{background:transparent;color:var(--gold);border:1px solid var(--gold-dark);box-shadow:none}
+.btn-o:hover{background:var(--gold);color:#000}
+.btn-red{background:#c0392b;color:#fff;box-shadow:none}.btn-red:hover{background:#e74c3c}
+.btn-green{background:#27ae60;color:#fff;box-shadow:none}.btn-green:hover{background:#2ecc71}
+.btn-icon{background:transparent;border:1px solid var(--border);color:var(--text);padding:7px 12px;font-size:16px}
+.btn-icon:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+
+/* ── PRE-LOGIN HEADER NAV ── */
+.guest-nav{display:flex;align-items:center;gap:2px}
+.guest-nav a{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:6px;transition:color .2s,background .2s;cursor:pointer}
+.guest-nav a:hover{color:var(--gold);background:var(--gold-dim)}
+.guest-nav a.promo{color:var(--gold)}
+
+/* ── 12 UNIQUE BOARD THEMES — truly distinct vivid colors ── */
+/* 1: Classic walnut brown */
+.theme-1 .mini-sq.dark{background:#5c3a1e}.theme-1 .mini-sq.light{background:#c8a97e}
+/* 2: Ocean blue */
+.theme-2 .mini-sq.dark{background:#0d3b6e}.theme-2 .mini-sq.light{background:#4e9fd4}
+/* 3: Royal purple */
+.theme-3 .mini-sq.dark{background:#3a0d6e}.theme-3 .mini-sq.light{background:#9b59b6}
+/* 4: Forest green */
+.theme-4 .mini-sq.dark{background:#1a5c2a}.theme-4 .mini-sq.light{background:#4caf72}
+/* 5: Crimson red */
+.theme-5 .mini-sq.dark{background:#6e0d0d}.theme-5 .mini-sq.light{background:#c0392b}
+/* 6: Midnight slate */
+.theme-6 .mini-sq.dark{background:#1a2030}.theme-6 .mini-sq.light{background:#4a6080}
+/* 7: Gold luxury */
+.theme-7 .mini-sq.dark{background:#5c4a00}.theme-7 .mini-sq.light{background:#c9a82a}
+/* 8: Rose pink */
+.theme-8 .mini-sq.dark{background:#6e0d3a}.theme-8 .mini-sq.light{background:#c0395a}
+/* 9: Teal mint */
+.theme-9 .mini-sq.dark{background:#0d5c50}.theme-9 .mini-sq.light{background:#1abc9c}
+/* 10: Burnt orange */
+.theme-10 .mini-sq.dark{background:#6e2d00}.theme-10 .mini-sq.light{background:#e67e22}
+/* 11: Indigo neon */
+.theme-11 .mini-sq.dark{background:#1a0d5c}.theme-11 .mini-sq.light{background:#5b6dd4}
+/* 12: Olive earth */
+.theme-12 .mini-sq.dark{background:#3a4a00}.theme-12 .mini-sq.light{background:#8aaa20}
+.mini-piece.wp{color:#ffffff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 10px rgba(255,255,255,.4)}
+.mini-piece.bp{color:#0a0a0a;text-shadow:0 1px 5px rgba(255,255,255,.3)}
+
+/* ── GLOBAL BOLD FONT BOOST ── */
+body{font-weight:500}
+.sec-tag,.tick-name,.tick-rank,.pname,.room-name,.gst,.mv-w,.mv-b{font-weight:700}
+p,li,.hdesc,.promo-desc,.card-row,.cc p{font-weight:500;font-size:15px}
+.muted,.room-info,.mini-sub,.atog{font-weight:400}
+
+/* ── ANIMATED LEADERBOARD — smooth vertical ticker ── */
+.lb-animated-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.lb-anim-header{display:flex;background:var(--surface2);border-bottom:1px solid var(--border);padding:0}
+.lb-anim-header span{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);padding:14px 0;font-weight:800;white-space:nowrap;overflow:hidden}
+.lb-anim-header .lbh-rank{width:70px;padding-left:16px;flex-shrink:0}
+.lb-anim-header .lbh-player{flex:1;min-width:0}
+.lb-anim-header .lbh-tier{width:130px;flex-shrink:0}
+.lb-anim-header .lbh-rating{width:90px;flex-shrink:0}
+.lb-anim-header .lbh-wins{width:70px;flex-shrink:0}
+.lb-anim-header .lbh-coins{width:120px;padding-right:16px;flex-shrink:0}
+
+.lb-ticker-outer{height:440px;overflow:hidden;position:relative;background:var(--surface)}
+.lb-ticker-inner{display:flex;flex-direction:column;will-change:transform}
+.lb-ticker-inner.animating{transition:transform .4s linear}
+.lb-trow{display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:var(--surface);flex-shrink:0;height:44px;width:100%}
+.lb-trow:hover{background:var(--surface2)!important}
+.lb-trow.highlight{background:rgba(255,215,0,.07)!important}
+.lb-trow .lbc-rank{width:70px;padding-left:16px;flex-shrink:0;font-family:'Cinzel',serif;font-size:12px;font-weight:800;white-space:nowrap}
+.lb-trow .lbc-player{flex:1;min-width:0;font-family:'Cinzel',serif;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.lb-trow .lbc-tier{width:130px;flex-shrink:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-trow .lbc-rating{width:90px;flex-shrink:0;font-family:'Cinzel',serif;font-size:12px;font-weight:700;white-space:nowrap}
+.lb-trow .lbc-wins{width:70px;flex-shrink:0;font-size:13px;font-weight:600;white-space:nowrap}
+.lb-trow .lbc-coins{width:120px;padding-right:16px;flex-shrink:0;font-size:12px;font-weight:700;color:var(--gold);white-space:nowrap}
+
+/* Profile icon top right */
+.profile-btn{width:38px;height:38px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;position:relative}
+.profile-btn:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(255,215,0,.3)}
+.profile-dropdown{position:absolute;top:48px;right:0;background:#111;border:1px solid var(--gold-dark);border-radius:12px;min-width:160px;z-index:500;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.profile-dropdown.open{display:block}
+.pd-item{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.08em;padding:12px 18px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .2s;color:var(--text)}
+.pd-item:last-child{border-bottom:none}
+.pd-item:hover{background:var(--gold-dim);color:var(--gold)}
+
+/* ── LAYOUT ── */
+.app-shell{display:flex;min-height:calc(100vh - 64px)}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;transition:width .3s}
+.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-thumb{background:var(--border)}
+.sidebar.collapsed{width:64px}
+.sidebar-toggle{display:flex;align-items:center;justify-content:flex-end;padding:14px 16px;border-bottom:1px solid var(--border)}
+.sb-toggle-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:14px;transition:all .2s}
+.sb-toggle-btn:hover{color:var(--gold);border-color:var(--gold)}
+.sb-user{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.sb-avatar{width:40px;height:40px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sb-user-info{overflow:hidden}
+.sb-username{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-rating-badge{font-size:11px;color:var(--muted);margin-top:2px}
+.sidebar.collapsed .sb-user-info,.sidebar.collapsed .sb-text,.sidebar.collapsed .sb-arrow{display:none}
+.sidebar.collapsed .sb-username{display:none}
+.sb-nav{padding:8px 0;flex:1}
+.sb-section-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--muted);padding:14px 18px 6px;text-transform:uppercase}
+.sidebar.collapsed .sb-section-label{display:none}
+.sb-item{display:flex;align-items:center;gap:12px;padding:11px 18px;cursor:pointer;transition:all .2s;border-radius:0;position:relative;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.07em;color:var(--muted)}
+.sb-item:hover,.sb-item.active{color:var(--gold);background:var(--gold-dim)}
+.sb-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);border-radius:0 3px 3px 0}
+.sb-icon{font-size:17px;min-width:24px;text-align:center}
+.sb-arrow{margin-left:auto;font-size:10px;transition:transform .2s}
+.sb-item.open .sb-arrow{transform:rotate(180deg)}
+.sb-sub{display:none;background:var(--surface2)}
+.sb-sub.open{display:block}
+.sb-sub-item{font-family:'Cinzel',serif;font-size:10.5px;padding:9px 18px 9px 54px;cursor:pointer;color:var(--muted);transition:color .2s;letter-spacing:.05em}
+.sb-sub-item:hover,.sb-sub-item.active{color:var(--gold)}
+
+/* ── MAIN CONTENT ── */
+.main-content{flex:1;overflow-x:hidden;min-width:0}
+
+/* ── PAGES ── */
+.page{display:none}.page.active{display:block}
+
+/* ── HERO ── */
+.hero{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:80px 56px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 30% 50%,rgba(184,134,11,.08) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 75% 30%,rgba(255,215,0,.05) 0%,transparent 70%);pointer-events:none}
+.hero-eye{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.25em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.hero-eye::before{content:'';display:block;width:30px;height:1px;background:var(--gold-dark)}
+h1{font-family:'Cinzel',serif;font-size:54px;font-weight:900;line-height:1.07;margin-bottom:26px}
+.gold{color:var(--gold)}
+.hdesc{font-size:18px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:38px;max-width:460px}
+.hbtns2{display:flex;gap:14px;flex-wrap:wrap}
+.hbtns2 .btn{font-size:13px;padding:13px 28px}
+
+/* BOARD WIDGET */
+.board-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+.board-wrap::before{content:'';position:absolute;inset:-28px;border-radius:12px;background:radial-gradient(ellipse at center,rgba(255,215,0,.1) 0%,transparent 70%);pointer-events:none}
+.board-outer{display:flex;gap:0;align-items:flex-start}
+.rank-col{display:flex;flex-direction:column;width:22px}
+.rank-col span{height:55px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark)}
+.file-row{display:flex;padding-left:0}
+.file-row span{width:55px;text-align:center;font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark);padding-top:4px}
+.chessboard{display:grid;grid-template-columns:repeat(8,55px);grid-template-rows:repeat(8,55px);border:2px solid var(--gold-dark);border-radius:3px;overflow:hidden;box-shadow:0 0 60px rgba(184,134,11,.3),0 0 120px rgba(184,134,11,.1)}
+.sq{width:55px;height:55px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:filter .1s}
+.sq.dark{background:#1a1208}.sq.light{background:#3d2c0a}
+.sq.sel{background:rgba(255,215,0,.45)!important}
+.sq.lm::after{content:'';position:absolute;width:32%;height:32%;border-radius:50%;background:rgba(100,220,100,.65);pointer-events:none}
+.sq.lc::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 4px rgba(100,220,100,.65);pointer-events:none}
+.sq.lmv{background:rgba(255,215,0,.18)!important}
+.sq.chk{background:rgba(220,50,50,.55)!important}
+.sq:hover{filter:brightness(1.25)}
+.piece{pointer-events:none;font-size:34px;line-height:1;user-select:none}
+.gst{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.1em;color:var(--gold);text-align:center;min-height:18px}
+.gctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+/* ── STATS BAR ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:40px 32px;background:var(--surface);text-align:center;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:2px;background:var(--gold)}
+.stat-n{font-family:'Cinzel',serif;font-size:44px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:8px;text-shadow:0 0 40px rgba(255,215,0,.3)}
+.stat-l{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-family:'Cinzel',serif}
+
+/* ── SECTION ── */
+.sec{padding:72px 56px;position:relative}
+.sec-tag{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.25em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:10px}
+h2{font-family:'Cinzel',serif;font-size:34px;font-weight:900;margin-bottom:40px;line-height:1.2}
+
+/* ── TICKER ── */
+.ticker-section{padding:0;background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
+.ticker-track{display:flex;gap:0;animation:ticker 15s linear infinite;white-space:nowrap}
+/* Sidebar hidden before login */
+.sidebar{display:none!important}
+.sidebar.logged-in{display:flex!important}
+.ticker-track:hover{animation-play-state:paused}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tick-item{display:inline-flex;align-items:center;gap:12px;padding:12px 28px;border-right:1px solid var(--border);flex-shrink:0}
+.tick-rank{font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark);font-weight:700}
+.tick-name{font-family:'Cinzel',serif;font-size:12px;color:var(--text)}
+.tick-rating{font-size:11px;color:var(--muted)}
+.tick-coins{font-size:11px;color:var(--gold)}
+.tick-medal{font-size:15px}
+
+/* ── ARENA CARDS ── */
+.arena-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,var(--gold-dim) 0%,transparent 60%);opacity:0;transition:opacity .25s}
+.card:hover{border-color:var(--gold-dark);transform:translateY(-4px);box-shadow:0 16px 48px rgba(184,134,11,.2)}
+.card:hover::before{opacity:1}
+.card-badge{display:inline-block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.15em;color:#000;background:var(--gold);padding:4px 10px;border-radius:4px;margin-bottom:16px;text-transform:uppercase}
+.card h3{font-family:'Cinzel',serif;font-size:19px;font-weight:700;color:var(--text);margin-bottom:16px}
+.card-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px}
+.card-row:last-of-type{border-bottom:none;margin-bottom:20px}
+.card-row .lbl{color:var(--muted)}.card-row .val{color:var(--gold)}
+
+/* ── LEADERBOARD ── */
+.lb-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.lb-table{width:100%;border-collapse:collapse}
+.lb-table th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);background:var(--surface2);padding:14px 20px;text-align:left;border-bottom:1px solid var(--border)}
+.lb-table td{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.04);font-size:15px;background:var(--surface)}
+.lb-table tr:last-child td{border-bottom:none}
+.lb-table tr:hover td{background:var(--surface2)}
+.rnk{font-family:'Cinzel',serif;font-weight:700;font-size:13px}
+.r1{color:#c9a86a}.r2{color:#c0c0c0}.r3{color:#cd7f32}
+.pname{font-family:'Cinzel',serif}
+.rbadge{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px}
+.cv{color:var(--gold)}
+.tier-badge{font-size:11px;padding:2px 8px;border-radius:4px;font-family:'Cinzel',serif;background:var(--surface2);border:1px solid var(--border)}
+
+/* ── COINS ── */
+.coins-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cc{display:flex;align-items:flex-start;gap:16px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;transition:border-color .2s}
+.cc:hover{border-color:var(--gold-dark)}
+.ci{font-size:26px;min-width:44px;height:44px;background:var(--gold-dim);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.cc h3{font-family:'Cinzel',serif;font-size:15px;margin-bottom:5px}
+.cc p{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ── PLAY PAGE ── */
+#playPage{padding:36px 40px}
+.play-header{margin-bottom:28px;text-align:center}
+.play-header h2{margin-bottom:6px}
+.play-header p{color:var(--muted);font-size:16px}
+.play-layout{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+.panel h3{font-family:'Cinzel',serif;font-size:14px;margin-bottom:14px;color:var(--gold)}
+.mode-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.mt{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.1em;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.mt.active,.mt:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+.mc{display:none}.mc.active{display:block}
+.inp label{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+.inp input,.inp select{width:100%;padding:9px 11px;margin-bottom:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Crimson Pro',serif;font-size:14px}
+.inp input:focus,.inp select:focus{outline:none;border-color:var(--gold-dark)}
+.pbar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-family:'Cinzel',serif;font-size:12px;width:100%;max-width:480px}
+.pbar .pn{color:var(--text)}.pbar .pt{color:var(--gold);font-size:15px;font-weight:700}
+.pbar.active-p{border-color:var(--gold-dark);background:rgba(255,215,0,.05)}
+.mvlist{max-height:180px;overflow-y:auto;font-family:'Cinzel',serif;font-size:11px;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.mv-w{color:var(--text)}.mv-b{color:var(--muted)}.mv-n{color:var(--gold-dark);margin-right:3px}
+.chat-msgs{height:130px;overflow-y:auto;background:var(--surface2);border-radius:8px;padding:10px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.cm .cmu{font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark)}
+.cm .cmt{color:var(--text)}
+.chat-row{display:flex;gap:8px;margin-top:8px}
+.chat-row input{flex:1;padding:8px 11px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Crimson Pro',serif;font-size:13px}
+.chat-row input:focus{outline:none;border-color:var(--gold-dark)}
+.waiting-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#27ae60;margin-right:5px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.room-item{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-size:13px;margin-bottom:7px}
+.room-name{font-family:'Cinzel',serif;font-size:11px;color:var(--text)}
+.room-info{font-size:10px;color:var(--muted)}
+
+/* ── SPEED SELECTOR ── */
+.speed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.speed-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s}
+.speed-card:hover,.speed-card.active{border-color:var(--gold-dark);background:var(--gold-dim)}
+.speed-card .s-icon{font-size:24px;margin-bottom:6px}
+.speed-card .s-name{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.08em;color:var(--gold)}
+.speed-card .s-time{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ── TOURNAMENT PAGE ── */
+#tournamentPage{padding:36px 40px}
+.tourn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+.tourn-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .25s;cursor:pointer}
+.tourn-card:hover{border-color:var(--gold-dark);transform:translateY(-3px);box-shadow:0 12px 36px rgba(184,134,11,.18)}
+.tourn-type{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:8px}
+.tourn-name{font-family:'Cinzel',serif;font-size:18px;color:var(--text);margin-bottom:14px}
+.tourn-info{font-size:13px;color:var(--muted);line-height:1.7}
+.tourn-info span{color:var(--gold)}
+.tourn-actions{display:flex;gap:10px;margin-top:16px}
+.tourn-tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.tourn-tab{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.tourn-tab.active{background:var(--gold);color:#000;border-color:var(--gold)}
+.tourn-section{display:none}.tourn-section.active{display:block}
+
+/* ── STATS PAGE ── */
+#statsPage{padding:36px 40px}
+.stats-header{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;margin-bottom:40px;padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:20px}
+.stats-avatar{width:90px;height:90px;border-radius:50%;background:var(--gold-dim);border:3px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:42px}
+.stats-name{font-family:'Cinzel',serif;font-size:26px;color:var(--gold);margin-bottom:4px}
+.stats-tier{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);font-family:'Cinzel',serif;font-size:12px;margin-bottom:12px}
+.stats-meta{display:flex;gap:24px;flex-wrap:wrap}
+.stats-meta-item{font-size:14px;color:var(--muted)}
+.stats-meta-item span{color:var(--gold);font-family:'Cinzel',serif}
+.stats-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.stats-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center}
+.stats-card .sc-val{font-family:'Cinzel',serif;font-size:36px;font-weight:900;color:var(--gold);line-height:1}
+.stats-card .sc-lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-family:'Cinzel',serif;margin-top:6px}
+.tier-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.tier-table th{background:var(--surface2);font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;color:var(--gold-dark);padding:12px 20px;text-align:left;border-bottom:1px solid var(--border)}
+.tier-table td{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.04);background:var(--surface);font-size:14px}
+.tier-table tr:last-child td{border-bottom:none}
+.tier-table tr:hover td{background:var(--surface2)}
+.tier-current{background:rgba(255,215,0,.06)!important}
+.progress-bar{width:100%;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:4px;transition:width .6s ease}
+
+/* ── LIVE CHAT PAGE ── */
+#chatPage{padding:36px 40px}
+.chat-layout{display:grid;grid-template-columns:1fr 280px;gap:24px;height:calc(100vh - 200px)}
+.chat-main{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.chat-header-bar{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.chat-header-bar h3{font-family:'Cinzel',serif;font-size:14px;color:var(--gold)}
+.chat-lang-sel{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;font-family:'Cinzel',serif;font-size:10px}
+.chat-messages-full{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chat-messages-full::-webkit-scrollbar{width:4px}.chat-messages-full::-webkit-scrollbar-thumb{background:var(--border)}
+.chat-msg{display:flex;flex-direction:column;gap:3px;max-width:70%}
+.chat-msg.me{align-self:flex-end;align-items:flex-end}
+.chat-msg.other{align-self:flex-start}
+.chat-msg .msg-user{font-family:'Cinzel',serif;font-size:10px;color:var(--gold-dark)}
+.chat-msg .msg-text{padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.5}
+.chat-msg.me .msg-text{background:rgba(184,134,11,.25);border:1px solid var(--gold-dark);color:var(--text)}
+.chat-msg.other .msg-text{background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.chat-msg .msg-time{font-size:10px;color:var(--muted)}
+.chat-input-bar{padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:10px}
+.chat-input-bar input{flex:1;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Crimson Pro',serif;font-size:14px}
+.chat-input-bar input:focus{outline:none;border-color:var(--gold-dark)}
+.chat-sidebar-panel{display:flex;flex-direction:column;gap:16px}
+.online-users{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;flex:1}
+.online-users h4{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);margin-bottom:12px}
+.ou-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.ou-item:last-child{border-bottom:none}
+.ou-dot{width:8px;height:8px;border-radius:50%;background:#27ae60;flex-shrink:0}
+.ou-name{font-family:'Cinzel',serif;font-size:11px;color:var(--text)}
+.ou-flag{font-size:14px}
+
+/* ── PROFILE PAGE ── */
+#profilePage{padding:36px 40px}
+.profile-layout{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;text-align:center}
+.profile-avatar-big{width:100px;height:100px;border-radius:50%;background:var(--gold-dim);border:3px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 16px}
+.profile-uname{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);margin-bottom:4px}
+.profile-email{font-size:14px;color:var(--muted);margin-bottom:16px}
+.profile-tier-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-family:'Cinzel',serif;font-size:12px;margin-bottom:20px}
+.profile-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.psr{background:var(--surface2);border-radius:10px;padding:12px 8px;text-align:center}
+.psr .psr-val{font-family:'Cinzel',serif;font-size:20px;color:var(--gold)}
+.psr .psr-lbl{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.profile-right{display:flex;flex-direction:column;gap:20px}
+.settings-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.settings-panel h3{font-family:'Cinzel',serif;font-size:15px;color:var(--gold);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px;text-transform:uppercase}
+.form-row input{width:100%;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Crimson Pro',serif;font-size:14px}
+.form-row input:focus{outline:none;border-color:var(--gold-dark)}
+.awards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.award-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;transition:border-color .2s}
+.award-item.earned{border-color:var(--gold-dark)}
+.award-item .aw-icon{font-size:28px;margin-bottom:6px}
+.award-item .aw-name{font-family:'Cinzel',serif;font-size:10px;color:var(--text)}
+.award-item .aw-desc{font-size:11px;color:var(--muted);margin-top:3px}
+.award-item.earned .aw-name{color:var(--gold)}
+
+/* ── MINI BOARDS SECTION ── */
+.boards-section{padding:64px 40px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.boards-section h2{text-align:center;margin-bottom:8px}
+.boards-section .sub{text-align:center;color:var(--muted);font-size:16px;margin-bottom:44px}
+.boards-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.mini-board-wrap{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.mini-board-wrap:hover{border-color:var(--gold-dark);transform:translateY(-4px);box-shadow:0 16px 48px rgba(184,134,11,.2)}
+.mini-board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:1px solid var(--gold-dark);border-radius:2px;overflow:hidden}
+.mini-sq{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.mini-label{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);text-align:center;font-weight:700}
+.mini-sub{font-size:11px;color:var(--muted);text-align:center}
+.mini-piece{font-size:clamp(7px,1.6vw,20px);pointer-events:none;line-height:1}
+.row-gold .mini-board-wrap{border-color:rgba(184,134,11,.4)}
+.row-silver .mini-board-wrap{border-color:rgba(100,149,237,.25)}
+.row-copper .mini-board-wrap{border-color:rgba(205,127,50,.35)}
+
+/* ── OVERLAYS ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:500;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--gold-dark);border-radius:24px;padding:44px;max-width:440px;width:92%;text-align:center;box-shadow:0 0 80px rgba(255,215,0,.18)}
+.modal-box h2{margin-bottom:12px;font-size:28px;font-family:'Cinzel',serif}
+.modal-box p{color:var(--muted);font-size:15px;margin-bottom:24px}
+.modal-box .btn{font-size:12px;padding:12px 26px;margin:5px}
+
+/* AUTH MODAL */
+#authModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;align-items:center;justify-content:center}
+#authModal.show{display:flex}
+.abox{background:#111;border:1px solid var(--gold-dark);border-radius:22px;padding:36px;width:320px;box-shadow:0 0 60px rgba(255,215,0,.2)}
+.abox h2{font-family:'Cinzel',serif;color:var(--gold);margin-bottom:18px;font-size:20px}
+.abox input{width:100%;padding:9px 13px;margin:4px 0;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Crimson Pro',serif;font-size:14px}
+.abox input:focus{outline:none;border-color:var(--gold-dark)}
+.atog{margin-top:10px;text-align:center;font-size:13px;color:var(--muted)}
+.atog a{color:var(--gold);cursor:pointer;text-decoration:underline}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:#c9a86a;color:#000;font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.08em;padding:13px 22px;border-radius:10px;box-shadow:0 8px 32px rgba(255,215,0,.4);z-index:9998;transform:translateY(80px);opacity:0;transition:transform .3s,opacity .3s;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.err{background:#c0392b;color:#fff}
+
+/* FOOTER */
+footer{text-align:center;padding:36px 40px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 60px rgba(184,134,11,.3),0 0 120px rgba(184,134,11,.1)}50%{box-shadow:0 0 80px rgba(184,134,11,.5),0 0 160px rgba(184,134,11,.2)}}
+.hero-text>*{animation:fadeUp .6s ease both}
+.hero-eye{animation-delay:.1s}h1{animation-delay:.2s}.hdesc{animation-delay:.3s}.hbtns2{animation-delay:.4s}
+.chessboard{animation:glow 4s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ── LANGUAGE & THEME PAGES ── */
+.lang-card{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:20px 16px;text-align:center;cursor:pointer;transition:all .2s}
+.lang-card:hover{border-color:var(--gold-dark);background:var(--gold-dim)}
+.lang-card.active{border-color:var(--gold);background:var(--gold-dim);box-shadow:0 0 20px rgba(255,215,0,.2)}
+.lang-name{font-family:'Cinzel',serif;font-size:12px;color:var(--text);margin-top:8px;letter-spacing:.06em}
+.lang-card.active .lang-name{color:var(--gold)}
+.theme-pick-card{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:all .2s;text-align:center}
+.theme-pick-card:hover{border-color:var(--gold-dark);transform:translateY(-2px)}
+.theme-pick-card.active{border-color:var(--gold);box-shadow:0 0 20px rgba(255,215,0,.25)}
+.theme-pick-board{display:grid;grid-template-columns:repeat(4,1fr);width:80px;height:80px;margin:0 auto 10px;border-radius:6px;overflow:hidden;border:2px solid rgba(255,255,255,.1)}
+.theme-pick-sq{aspect-ratio:1}
+.theme-pick-name{font-family:'Cinzel',serif;font-size:10px;color:var(--muted);letter-spacing:.06em}
+.theme-pick-card.active .theme-pick-name{color:var(--gold)}
+@media(max-width:1100px){.arena-grid{grid-template-columns:repeat(2,1fr)}.boards-row{grid-template-columns:repeat(2,1fr)}.stats-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .sidebar{display:none}
+  .hero{grid-template-columns:1fr;padding:40px 16px;min-height:auto;gap:32px}
+  h1{font-size:36px}
+  .chessboard{grid-template-columns:repeat(8,40px);grid-template-rows:repeat(8,40px)}
+  .sq{width:40px;height:40px}.piece{font-size:24px}
+  .rank-col span{height:40px}.file-row span{width:40px}
+  .stats{grid-template-columns:1fr}
+  .arena-grid,.coins-grid{grid-template-columns:1fr}
+  .boards-row{grid-template-columns:repeat(2,1fr)}
+  .sec,.boards-section{padding:40px 16px}
+  h2{font-size:26px}
+  #playPage,#tournamentPage,#statsPage,#chatPage,#profilePage{padding:20px 16px}
+  .play-layout,.chat-layout,.profile-layout{grid-template-columns:1fr}
+  .tourn-grid{grid-template-columns:1fr}
+}
+@media(max-width:500px){.boards-row{grid-template-columns:1fr}.awards-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- AUTH MODAL -->
+<div id="authModal">
+<div class="abox">
+  <h2 id="aTitle">Sign Up Free</h2>
+  <input id="aUN" placeholder="Username" autocomplete="off">
+  <input id="aEM" placeholder="Email" type="email">
+  <input id="aPW" placeholder="Password" type="password">
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn" style="flex:1" onclick="submitAuth()">Submit</button>
+    <button class="btn btn-o" style="flex:1" onclick="closeAuth()">Cancel</button>
+  </div>
+  <div class="atog" id="atog">Have an account? <a onclick="switchAuth()">Login</a></div>
+</div>
+</div>
+
+<!-- GAME OVER MODAL -->
+<div class="modal-bg" id="goModal">
+<div class="modal-box">
+  <div style="font-size:52px;margin-bottom:14px" id="goIcon">♛</div>
+  <h2 class="gold" id="goTitle">Game Over</h2>
+  <p id="goMsg">The game has ended.</p>
+  <button class="btn" onclick="resetPlayGame();closeModal('goModal')">New Game</button>
+  <button class="btn btn-o" onclick="closeModal('goModal')">Close</button>
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="showPage('home')"><span class="logo-icon">♛</span>WinChess</div>
+  <nav class="guest-nav" id="guestNav">
+    <a onclick="showPage('home')">🏠 Home</a>
+    <a onclick="showPage('play')">▶ Play</a>
+    <a onclick="scrollToSection('#arena')">⚔️ Arena</a>
+    <a class="promo" onclick="window.open('promotions/index.html','_self')">🎁 Promotions</a>
+  </nav>
+  <div class="hbtns" id="hbtns">
+    <button class="btn btn-o btn-sm" onclick="openAuth('login')">Login</button>
+    <button class="btn btn-sm" onclick="openAuth('signup')">Sign Up Free</button>
+  </div>
+</header>
+
+<!-- APP SHELL -->
+<div class="app-shell">
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-toggle">
+    <button class="sb-toggle-btn" onclick="toggleSidebar()" title="Collapse">◀</button>
+  </div>
+  <div class="sb-user" id="sbUser" style="display:none">
+    <div class="sb-avatar">♟</div>
+    <div class="sb-user-info">
+      <div class="sb-username" id="sbUN">—</div>
+      <div class="sb-rating-badge" id="sbTier">Bronze · 1200</div>
+    </div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section-label">Main</div>
+    <div class="sb-item active" onclick="showPage('home')"><span class="sb-icon">🏠</span><span class="sb-text">Home</span></div>
+
+    <div class="sb-section-label">Finance</div>
+    <div class="sb-item" onclick="showPage('deposit')"><span class="sb-icon">💰</span><span class="sb-text">Deposit</span></div>
+    <div class="sb-item" onclick="showPage('withdrawal')"><span class="sb-icon">💸</span><span class="sb-text">Withdrawal</span></div>
+
+    <div class="sb-section-label">Play</div>
+    <div class="sb-item" onclick="toggleSbSub('subPlay',this)">
+      <span class="sb-icon">♟</span><span class="sb-text">Play 1v1</span><span class="sb-arrow">▾</span>
+    </div>
+    <div class="sb-sub" id="subPlay">
+      <div class="sb-sub-item" onclick="showPlayMode('ultrabullet')">⚡ UltraBullet</div>
+      <div class="sb-sub-item" onclick="showPlayMode('bullet')">🔫 Bullet</div>
+      <div class="sb-sub-item" onclick="showPlayMode('blitz')">💨 Blitz</div>
+      <div class="sb-sub-item" onclick="showPlayMode('rapid')">⏱ Rapid</div>
+      <div class="sb-sub-item" onclick="showPlayMode('classical')">♛ Classical</div>
+    </div>
+
+    <!-- Tournament -->
+    <div class="sb-item" onclick="toggleSbSub('subTourn',this)">
+      <span class="sb-icon">🏆</span><span class="sb-text">Tournament</span><span class="sb-arrow">▾</span>
+    </div>
+    <div class="sb-sub" id="subTourn">
+      <div class="sb-sub-item" onclick="showTournSection('swiss')">Swiss Tournament</div>
+      <div class="sb-sub-item" onclick="showTournSection('knockout')">Knockout</div>
+      <div class="sb-sub-item" onclick="showTournSection('double')">Double Elimination</div>
+      <div style="height:1px;background:var(--border);margin:4px 16px"></div>
+      <div class="sb-sub-item" onclick="showTournSection('bullet-arena')">Bullet Arena</div>
+      <div class="sb-sub-item" onclick="showTournSection('blitz-arena')">Blitz Arena</div>
+      <div class="sb-sub-item" onclick="showTournSection('rapid-arena')">Rapid Arena</div>
+      <div style="height:1px;background:var(--border);margin:4px 16px"></div>
+      <div class="sb-sub-item" onclick="showTournSection('spring')">🌸 Spring Open</div>
+      <div class="sb-sub-item" onclick="showTournSection('summer')">☀️ Summer Open</div>
+      <div class="sb-sub-item" onclick="showTournSection('autumn')">🍂 Autumn Open</div>
+      <div class="sb-sub-item" onclick="showTournSection('winter')">❄️ Winter Crown</div>
+    </div>
+
+    <div class="sb-section-label">Progress</div>
+    <div class="sb-item" onclick="showPage('stats')"><span class="sb-icon">📊</span><span class="sb-text">Stats</span></div>
+
+    <div class="sb-section-label">Community</div>
+    <div class="sb-item" onclick="showPage('chat')"><span class="sb-icon">💬</span><span class="sb-text">Live Chat</span></div>
+    <div class="sb-item" onclick="scrollToSection('#leaderboard')"><span class="sb-icon">🥇</span><span class="sb-text">Leaderboard</span></div>
+    <div class="sb-item" onclick="scrollToSection('#arena')"><span class="sb-icon">⚔️</span><span class="sb-text">Arena</span></div>
+
+    <div class="sb-section-label">Settings</div>
+    <div class="sb-item" onclick="showPage('language')"><span class="sb-icon">🌐</span><span class="sb-text">Language</span></div>
+    <div class="sb-item" onclick="showPage('theme')"><span class="sb-icon">🎨</span><span class="sb-text">Board Theme</span></div>
+    <div class="sb-section-label">Account</div>
+    <div class="sb-item" onclick="showPage('profile')"><span class="sb-icon">👤</span><span class="sb-text">Profile</span></div>
+    <div class="sb-item" id="sbLogout" style="display:none" onclick="doLogout()"><span class="sb-icon">🚪</span><span class="sb-text">Logout</span></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+
+<!-- ══ HOME PAGE ══ -->
+<div class="page active" id="homePage">
+  <section class="hero" id="homeHero">
+    <div class="hero-text">
+      <div class="hero-eye">Black Gold Chess Arena</div>
+      <h1>Play Chess.<br><span class="gold">Earn Coins.</span><br>Become King.</h1>
+      <p class="hdesc">The premium arena for competitive chess. Challenge real players worldwide, climb the leaderboard, and win coins with every victory.</p>
+      <div class="hbtns2">
+        <button class="btn" onclick="showPage('play')">▶ Play Now</button>
+        <button class="btn btn-o" onclick="scrollToSection('#leaderboard')">View Rankings</button>
+      </div>
+    </div>
+    <div class="board-wrap">
+      <div class="board-outer">
+        <div class="rank-col" id="hRanks"></div>
+        <div>
+          <div class="chessboard" id="hBoard"></div>
+          <div class="file-row" id="hFiles"></div>
+        </div>
+      </div>
+      <div class="gst" id="hSt">White to move — click a piece to start</div>
+      <div class="gctrl">
+        <button class="btn btn-sm" onclick="resetHomeGame()">New Game</button>
+        <button class="btn btn-o btn-sm" onclick="homeUndo()">Undo</button>
+        <button class="btn btn-o btn-sm" id="aiBtn" onclick="toggleHomeAI()">AI: ON</button>
+        <button class="btn btn-sm" style="background:#27ae60" onclick="showPage('play')">Play Online ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat reveal"><div class="stat-n">50K+</div><div class="stat-l">Active Players</div></div>
+    <div class="stat reveal"><div class="stat-n">25M</div><div class="stat-l">Coins Awarded</div></div>
+    <div class="stat reveal"><div class="stat-n">1,200+</div><div class="stat-l">Tournaments Run</div></div>
+  </div>
+
+  <div class="ticker-section" id="tickerSec">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- Mini boards -->
+  <div class="boards-section">
+    <div class="sec-tag" style="text-align:center">Live Games</div>
+    <h2 class="gold" style="text-align:center">Active Arenas</h2>
+    <p class="sub">Watch live board positions from ongoing matches across all skill levels</p>
+    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px">♛ Gold Tier — Elite Matches</div>
+    <div class="boards-row row-gold" id="rowGold"></div>
+    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:#6495ed;text-transform:uppercase;margin:28px 0 12px">♜ Silver Tier — Rapid Matches</div>
+    <div class="boards-row row-silver" id="rowSilver"></div>
+    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:#cd7f32;text-transform:uppercase;margin:28px 0 12px">♟ Bronze Tier — Beginner Matches</div>
+    <div class="boards-row row-copper" id="rowCopper"></div>
+  </div>
+
+  <!-- Arena -->
+  <section class="sec" id="arena">
+    <div class="sec-tag">Live Now</div>
+    <h2 class="gold">The Arena</h2>
+    <div class="arena-grid">
+      <div class="card reveal">
+        <div class="card-badge">Beginner</div><h3>Royal Blitz</h3>
+        <div class="card-row"><span class="lbl">Entry Fee</span><span class="val">100 Coins</span></div>
+        <div class="card-row"><span class="lbl">Prize Pool</span><span class="val">1,000 Coins</span></div>
+        <div class="card-row"><span class="lbl">Time Control</span><span class="val">3+2 Blitz</span></div>
+        <div class="card-row"><span class="lbl">Players</span><span class="val" id="t1p">Loading…</span></div>
+        <button class="btn" style="width:100%" onclick="enterTournament('Royal Blitz',100,'t1')">Enter Tournament</button>
+      </div>
+      <div class="card reveal">
+        <div class="card-badge" style="background:#c0c0c0">Intermediate</div><h3>Golden Rapid</h3>
+        <div class="card-row"><span class="lbl">Entry Fee</span><span class="val">250 Coins</span></div>
+        <div class="card-row"><span class="lbl">Prize Pool</span><span class="val">5,000 Coins</span></div>
+        <div class="card-row"><span class="lbl">Time Control</span><span class="val">10+5 Rapid</span></div>
+        <div class="card-row"><span class="lbl">Players</span><span class="val" id="t2p">Loading…</span></div>
+        <button class="btn" style="width:100%" onclick="enterTournament('Golden Rapid',250,'t2')">Enter Tournament</button>
+      </div>
+      <div class="card reveal">
+        <div class="card-badge" style="border:1px solid #b8860b;background:transparent;color:var(--gold)">Elite</div><h3>King War</h3>
+        <div class="card-row"><span class="lbl">Entry Fee</span><span class="val">500 Coins</span></div>
+        <div class="card-row"><span class="lbl">Prize Pool</span><span class="val">15,000 Coins</span></div>
+        <div class="card-row"><span class="lbl">Time Control</span><span class="val">15+10 Classical</span></div>
+        <div class="card-row"><span class="lbl">Players</span><span class="val" id="t3p">Loading…</span></div>
+        <button class="btn" style="width:100%" onclick="enterTournament('King War',500,'t3')">Enter Tournament</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section class="sec" id="leaderboard" style="background:var(--surface)">
+    <div class="sec-tag">Global Rankings</div>
+    <h2 class="gold">Leaderboard</h2>
+    <div class="lb-animated-wrap">
+      <div class="lb-anim-header">
+        <span class="lbh-rank">Rank</span>
+        <span class="lbh-player">Player</span>
+        <span class="lbh-tier">Tier</span>
+        <span class="lbh-rating">Rating</span>
+        <span class="lbh-wins">Wins</span>
+        <span class="lbh-coins">Coins</span>
+      </div>
+      <div class="lb-ticker-outer" id="lbTickerOuter">
+        <div class="lb-ticker-inner" id="lbTickerInner"></div>
+      </div>
+    </div>
+    <table style="display:none"><tbody id="lbBody"></tbody></table>
+  </section>
+
+  <!-- How it works -->
+  <section class="sec" style="background:var(--surface)">
+    <div class="sec-tag">Getting Started</div>
+    <h2 class="gold">How It Works</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+      <div class="reveal" style="text-align:center;padding:24px;background:var(--surface2);border:1px solid var(--border);border-radius:16px">
+        <div style="font-size:36px;margin-bottom:14px">📝</div>
+        <h3 style="font-family:'Cinzel',serif;font-size:14px;margin-bottom:8px;color:var(--gold)">1. Sign Up</h3>
+        <p style="color:var(--muted);font-size:13px">Create your free account and receive 1,000 welcome coins instantly.</p>
+      </div>
+      <div class="reveal" style="text-align:center;padding:24px;background:var(--surface2);border:1px solid var(--border);border-radius:16px">
+        <div style="font-size:36px;margin-bottom:14px">♟</div>
+        <h3 style="font-family:'Cinzel',serif;font-size:14px;margin-bottom:8px;color:var(--gold)">2. Play</h3>
+        <p style="color:var(--muted);font-size:13px">Challenge real opponents or practice vs AI across multiple time controls.</p>
+      </div>
+      <div class="reveal" style="text-align:center;padding:24px;background:var(--surface2);border:1px solid var(--border);border-radius:16px">
+        <div style="font-size:36px;margin-bottom:14px">🏆</div>
+        <h3 style="font-family:'Cinzel',serif;font-size:14px;margin-bottom:8px;color:var(--gold)">3. Win Coins</h3>
+        <p style="color:var(--muted);font-size:13px">Earn coins for every win, daily login, and tournament placement.</p>
+      </div>
+      <div class="reveal" style="text-align:center;padding:24px;background:var(--surface2);border:1px solid var(--border);border-radius:16px">
+        <div style="font-size:36px;margin-bottom:14px">👑</div>
+        <h3 style="font-family:'Cinzel',serif;font-size:14px;margin-bottom:8px;color:var(--gold)">4. Dominate</h3>
+        <p style="color:var(--muted);font-size:13px">Climb the global ranking and claim weekly leaderboard rewards.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo"><span class="logo-icon">♛</span>WinChess</div>
+    <div style="display:flex;gap:24px;justify-content:center;margin:14px 0">
+      <a onclick="showLegalPage('terms')" style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dark);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">Terms & Conditions</a>
+      <a onclick="showLegalPage('faq')" style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dark);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">FAQ</a>
+      <a onclick="showLegalPage('about')" style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dark);cursor:pointer;letter-spacing:.08em;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-dark)'">About Us</a>
+    </div>
+    <p style="margin-bottom:6px">© 2026 ChessWin7 · Black Gold Chess Arena · All rights reserved.</p>
+    <p style="font-size:11px">1 USDT = 1 COIN · Skill-based platform · Results depend on player skill.</p>
+  </footer>
+</div><!-- end homePage -->
+
+<!-- ══ LEGAL MODAL ══ -->
+<div class="modal-bg" id="legalModal" onclick="if(event.target===this)closeLegal()">
+<div class="modal-box" style="max-width:620px;width:95%;max-height:80vh;overflow-y:auto;text-align:left;padding:36px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <h2 class="gold" id="legalTitle" style="font-size:22px;margin:0">Terms & Conditions</h2>
+    <button class="btn btn-o btn-sm" onclick="closeLegal()">✕ Close</button>
+  </div>
+  <div id="legalBody" style="font-size:15px;color:var(--muted);line-height:1.85"></div>
+</div>
+</div>
+
+<!-- ══ PLAY PAGE ══ -->
+<div class="page" id="playPage">
+  <div class="play-header">
+    <div class="sec-tag" style="text-align:center">Live Arena</div>
+    <h2 class="gold" style="text-align:center;margin-bottom:6px">Play Chess Online</h2>
+    <p>Challenge real players, play vs AI, or invite a friend</p>
+  </div>
+
+  <!-- Speed selector banner -->
+  <div style="padding:0 40px 24px">
+    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Select Speed Category</div>
+    <div class="speed-grid" id="speedGrid">
+      <div class="speed-card active" data-mode="ultrabullet" onclick="selectSpeed(this)"><div class="s-icon">⚡</div><div class="s-name">UltraBullet</div><div class="s-time">&lt;30s per side</div></div>
+      <div class="speed-card" data-mode="bullet" onclick="selectSpeed(this)"><div class="s-icon">🔫</div><div class="s-name">Bullet</div><div class="s-time">1–2 min per side</div></div>
+      <div class="speed-card" data-mode="blitz" onclick="selectSpeed(this)"><div class="s-icon">💨</div><div class="s-name">Blitz</div><div class="s-time">3–5 min per side</div></div>
+      <div class="speed-card" data-mode="rapid" onclick="selectSpeed(this)"><div class="s-icon">⏱</div><div class="s-name">Rapid</div><div class="s-time">10–60 min per side</div></div>
+      <div class="speed-card" data-mode="classical" onclick="selectSpeed(this)"><div class="s-icon">♛</div><div class="s-name">Classical</div><div class="s-time">&gt;60 min per side</div></div>
+    </div>
+  </div>
+
+  <div class="play-layout" style="padding:0 40px 40px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div class="pbar" id="oppBar">
+        <div><span class="waiting-dot" id="oppDot" style="display:none"></span><span id="oppName">Waiting for opponent…</span></div>
+        <span class="pt" id="oppTimer">—</span>
+      </div>
+      <div class="board-wrap">
+        <div class="board-outer">
+          <div class="rank-col" id="pRanks"></div>
+          <div>
+            <div class="chessboard" id="pBoard" style="width:440px;height:440px;grid-template-columns:repeat(8,55px);grid-template-rows:repeat(8,55px)"></div>
+            <div class="file-row" id="pFiles"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pbar active-p" id="meBar">
+        <div><span id="meName">You (White)</span></div>
+        <span class="pt" id="meTimer">—</span>
+      </div>
+      <div class="gst" id="pSt">Choose a mode on the right →</div>
+      <div class="gctrl">
+        <button class="btn btn-sm" onclick="resetPlayGame()">New Game</button>
+        <button class="btn btn-o btn-sm" onclick="undoPlayMove()">Undo</button>
+        <button class="btn btn-o btn-sm" onclick="offerDraw()">½ Draw</button>
+        <button class="btn btn-red btn-sm" onclick="resignGame()">Resign</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="panel">
+        <h3>Game Mode</h3>
+        <div class="mode-tabs">
+          <button class="mt active" onclick="switchMode('ai',this)">vs AI</button>
+          <button class="mt" onclick="switchMode('friend',this)">vs Friend</button>
+          <button class="mt" onclick="switchMode('match',this)">Matchmaking</button>
+        </div>
+        <div class="mc active" id="mc-ai">
+          <div class="inp">
+            <label>Difficulty</label>
+            <select id="aiDiff"><option value="1">Beginner</option><option value="2" selected>Easy</option><option value="3">Medium</option><option value="4">Hard</option></select>
+            <label>Play As</label>
+            <select id="aiCol"><option value="w">White</option><option value="b">Black</option><option value="r">Random</option></select>
+          </div>
+          <button class="btn" style="width:100%" onclick="startAIGame()">Start vs AI</button>
+        </div>
+        <div class="mc" id="mc-friend">
+          <div class="inp">
+            <label>Time Control</label>
+            <select id="ftc"><option value="30">30s UltraBullet</option><option value="60">1 min Bullet</option><option value="180">3 min Blitz</option><option value="600" selected>10 min Rapid</option><option value="900">15 min Classical</option><option value="0">No Limit</option></select>
+          </div>
+          <button class="btn" style="width:100%;margin-bottom:9px" onclick="createRoom()">Create Room</button>
+          <div style="text-align:center;color:var(--muted);font-size:12px;margin:5px 0">— or join —</div>
+          <div class="inp">
+            <label>Room Code</label>
+            <input id="joinCode" placeholder="6-digit code" style="text-transform:uppercase">
+          </div>
+          <button class="btn btn-o" style="width:100%" onclick="joinRoom()">Join Room</button>
+          <div id="roomDisplay" style="display:none;margin-top:12px;text-align:center">
+            <div style="font-family:'Cinzel',serif;font-size:9px;color:var(--muted);margin-bottom:5px">YOUR ROOM CODE</div>
+            <div style="font-family:'Cinzel',serif;font-size:34px;font-weight:900;color:var(--gold);letter-spacing:.2em" id="roomCode"></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:5px">Share this with your friend</div>
+          </div>
+        </div>
+        <div class="mc" id="mc-match">
+          <div class="inp">
+            <label>Time Control</label>
+            <select id="mtc"><option value="30">30s UltraBullet</option><option value="60">1 min Bullet</option><option value="180">3 min Blitz</option><option value="600" selected>10 min Rapid</option><option value="900">15 min Classical</option></select>
+          </div>
+          <button class="btn" style="width:100%;margin-bottom:9px" id="matchBtn" onclick="startMatchmaking()">Find Opponent</button>
+          <div id="matchSt" style="display:none;text-align:center;font-family:'Cinzel',serif;font-size:10px;color:var(--muted)"><span class="waiting-dot"></span>Searching…</div>
+          <div id="activeRooms" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="panel"><h3>Move History</h3><div class="mvlist" id="pMvList"></div></div>
+      <div class="panel" id="chatPanel" style="display:none">
+        <h3>Chat</h3>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-row">
+          <input id="chatIn" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="btn btn-sm" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- end playPage -->
+
+<!-- ══ TOURNAMENT PAGE ══ -->
+<div class="page" id="tournamentPage">
+  <div style="padding:36px 40px">
+    <div class="sec-tag">Competitive Play</div>
+    <h2 class="gold" style="margin-bottom:24px">Tournaments</h2>
+
+    <div class="tourn-tabs" id="tournTabs">
+      <button class="tourn-tab active" onclick="showTournSection('swiss',this)">Swiss</button>
+      <button class="tourn-tab" onclick="showTournSection('knockout',this)">Knockout</button>
+      <button class="tourn-tab" onclick="showTournSection('double',this)">Double Elim.</button>
+      <button class="tourn-tab" onclick="showTournSection('bullet-arena',this)">Bullet Arena</button>
+      <button class="tourn-tab" onclick="showTournSection('blitz-arena',this)">Blitz Arena</button>
+      <button class="tourn-tab" onclick="showTournSection('rapid-arena',this)">Rapid Arena</button>
+      <button class="tourn-tab" onclick="showTournSection('spring',this)">🌸 Spring</button>
+      <button class="tourn-tab" onclick="showTournSection('summer',this)">☀️ Summer</button>
+      <button class="tourn-tab" onclick="showTournSection('autumn',this)">🍂 Autumn</button>
+      <button class="tourn-tab" onclick="showTournSection('winter',this)">❄️ Winter</button>
+    </div>
+
+    <!-- Swiss -->
+    <div class="tourn-section active" id="ts-swiss">
+      <div class="tourn-grid">
+        <div class="tourn-card">
+          <div class="tourn-type">Swiss Tournament</div>
+          <div class="tourn-name">Weekly Swiss Open</div>
+          <div class="tourn-info">Entry: <span>Free</span> · Prize: <span>2,000 Coins</span><br>Rounds: <span>7</span> · Time: <span>10 min Rapid</span><br>Players: <span id="sw1p">Loading…</span></div>
+          <div class="tourn-actions"><button class="btn" onclick="joinTournament('Weekly Swiss Open',0)">Join</button><button class="btn btn-o">Details</button></div>
+        </div>
+        <div class="tourn-card">
+          <div class="tourn-type">Swiss Tournament</div>
+          <div class="tourn-name">Gold Swiss Masters</div>
+          <div class="tourn-info">Entry: <span>300 Coins</span> · Prize: <span>8,000 Coins</span><br>Rounds: <span>9</span> · Time: <span>15 min Classical</span><br>Players: <span id="sw2p">Loading…</span></div>
+          <div class="tourn-actions"><button class="btn" onclick="joinTournament('Gold Swiss Masters',300)">Join</button><button class="btn btn-o">Details</button></div>
+        </div>
+        <div class="tourn-card">
+          <div class="tourn-type">Swiss Tournament</div>
+          <div class="tourn-name">Blitz Swiss Cup</div>
+          <div class="tourn-info">Entry: <span>150 Coins</span> · Prize: <span>3,500 Coins</span><br>Rounds: <span>7</span> · Time: <span>5 min Blitz</span><br>Players: <span id="sw3p">Loading…</span></div>
+          <div class="tourn-actions"><button class="btn" onclick="joinTournament('Blitz Swiss Cup',150)">Join</button><button class="btn btn-o">Details</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Knockout -->
+    <div class="tourn-section" id="ts-knockout">
+      <div class="tourn-grid">
+        <div class="tourn-card">
+          <div class="tourn-type">Knockout</div>
+          <div class="tourn-name">King's Knockout</div>
+          <div class="tourn-info">Entry: <span>200 Coins</span> · Prize: <span>5,000 Coins</span><br>Format: <span>Single Elimination</span> · Slots: <span>16</span><br>Time: <span>10 min Rapid</span></div>
+          <div class="tourn-actions"><button class="btn" onclick="joinTournament('King\'s Knockout',200)">Join</button><button class="btn btn-o">Details</button></div>
+        </div>
+        <div class="tourn-card">
+          <div class="tourn-type">Knockout</div>
+          <div class="tourn-name">Rapid Elimination</div>
+          <div class="tourn-info">Entry: <span>Free</span> · Prize: <span>1,500 Coins</span><br>Format: <span>Single Elimination</span> · Slots: <span>32</span><br>Time: <span>5 min Blitz</span></div>
+          <div class="tourn-actions"><button class="btn" onclick="joinTournament('Rapid Elimination',0)">Join</button><button class="btn btn-o">Details</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Double Elimination -->
+    <div class="tourn-section" id="ts-double">
+      <div class="tourn-grid">
+        <div class="tourn-card">
+          <div class="tourn-type">Double Elimination</div>
+          <div class="tourn-name">Champions Arena</div>
+          <div class="tourn-info">Entry: <span>400 Coins</span> · Prize: <span>10,000 Coins</span><br>Format: <span>Double Elimination</span> · Slots: <span>16</span><br>Time: <span>15 min Classical</span></div>
+          <div class="tourn-actions"><button class="btn" onclick="joinTournament('Champions Arena',400)">Join</button><button class="btn btn-o">Details</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arena sections -->
+    <div class="tourn-section" id="ts-bullet-arena"><div class="tourn-grid"><div class="tourn-card"><div class="tourn-type">Bullet Arena</div><div class="tourn-name">🔫 Bullet Madness</div><div class="tourn-info">Entry: <span>50 Coins</span> · Prize: <span>1,200 Coins</span><br>Time: <span>1 min Bullet</span> · Duration: <span>1 Hour</span></div><div class="tourn-actions"><button class="btn" onclick="joinTournament('Bullet Madness',50)">Join</button></div></div><div class="tourn-card"><div class="tourn-type">Bullet Arena</div><div class="tourn-name">⚡ UltraBullet Rush</div><div class="tourn-info">Entry: <span>Free</span> · Prize: <span>500 Coins</span><br>Time: <span>30s UltraBullet</span> · Duration: <span>30 min</span></div><div class="tourn-actions"><button class="btn" onclick="joinTournament('UltraBullet Rush',0)">Join</button></div></div></div></div>
+    <div class="tourn-section" id="ts-blitz-arena"><div class="tourn-grid"><div class="tourn-card"><div class="tourn-type">Blitz Arena</div><div class="tourn-name">💨 Blitz Storm</div><div class="tourn-info">Entry: <span>100 Coins</span> · Prize: <span>3,000 Coins</span><br>Time: <span>3 min Blitz</span> · Duration: <span>2 Hours</span></div><div class="tourn-actions"><button class="btn" onclick="joinTournament('Blitz Storm',100)">Join</button></div></div></div></div>
+    <div class="tourn-section" id="ts-rapid-arena"><div class="tourn-grid"><div class="tourn-card"><div class="tourn-type">Rapid Arena</div><div class="tourn-name">⏱ Rapid Championship</div><div class="tourn-info">Entry: <span>250 Coins</span> · Prize: <span>7,500 Coins</span><br>Time: <span>10 min Rapid</span> · Duration: <span>3 Hours</span></div><div class="tourn-actions"><button class="btn" onclick="joinTournament('Rapid Championship',250)">Join</button></div></div></div></div>
+
+    <!-- Seasonal sections -->
+    <div class="tourn-section" id="ts-spring"><div class="tourn-grid"><div class="tourn-card"><div class="tourn-type">🌸 Seasonal</div><div class="tourn-name">Spring Open 2026</div><div class="tourn-info">Entry: <span>500 Coins</span> · Prize: <span>20,000 Coins</span><br>Format: <span>Swiss + Finals</span><br>Time: <span>All formats</span> · Status: <span>Open</span></div><div class="tourn-actions"><button class="btn" onclick="joinTournament('Spring Open 2026',500)">Register</button></div></div></div></div>
+    <div class="tourn-section" id="ts-summer"><div class="tourn-grid"><div class="tourn-card"><div class="tourn-type">☀️ Seasonal</div><div class="tourn-name">Summer Open 2026</div><div class="tourn-info">Entry: <span>500 Coins</span> · Prize: <span>20,000 Coins</span><br>Format: <span>Swiss + Finals</span><br>Status: <span style="color:#27ae60">Coming Soon</span></div><div class="tourn-actions"><button class="btn btn-o">Notify Me</button></div></div></div></div>
+    <div class="tourn-section" id="ts-autumn"><div class="tourn-grid"><div class="tourn-card"><div class="tourn-type">🍂 Seasonal</div><div class="tourn-name">Autumn Open 2026</div><div class="tourn-info">Entry: <span>500 Coins</span> · Prize: <span>20,000 Coins</span><br>Status: <span style="color:#888">Upcoming</span></div><div class="tourn-actions"><button class="btn btn-o">Notify Me</button></div></div></div></div>
+    <div class="tourn-section" id="ts-winter"><div class="tourn-grid"><div class="tourn-card"><div class="tourn-type">❄️ Seasonal</div><div class="tourn-name">Winter Crown 2025</div><div class="tourn-info">Entry: <span>1,000 Coins</span> · Prize: <span>50,000 Coins</span><br>Format: <span>Grand Slam</span><br>Status: <span style="color:#888">Results Archived</span></div><div class="tourn-actions"><button class="btn btn-o">View Results</button></div></div></div></div>
+  </div>
+</div><!-- end tournamentPage -->
+
+<!-- ══ STATS PAGE ══ -->
+<div class="page" id="statsPage">
+  <div id="statsContent">
+    <div style="padding:36px 40px">
+      <div class="sec-tag">Your Performance</div>
+      <h2 class="gold" style="margin-bottom:24px">Statistics</h2>
+
+      <!-- User stats header -->
+      <div class="stats-header" id="statsHeader">
+        <div class="stats-avatar" id="statsAvatar">♟</div>
+        <div>
+          <div class="stats-name" id="statsUN">Guest Player</div>
+          <div style="margin-bottom:10px"><span class="stats-tier" id="statsTier">🥉 Bronze</span></div>
+          <div class="stats-meta">
+            <div class="stats-meta-item">Rating: <span id="statsRating">1200</span></div>
+            <div class="stats-meta-item">Wins: <span id="statsWins">0</span></div>
+            <div class="stats-meta-item">Losses: <span id="statsLosses">0</span></div>
+            <div class="stats-meta-item">Coins: <span id="statsCoins">0</span></div>
+          </div>
+          <!-- Rating progress -->
+          <div style="margin-top:14px;max-width:400px">
+            <div style="display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:10px;color:var(--muted);margin-bottom:4px">
+              <span id="tierProgressLabel">Progress to Silver</span>
+              <span id="tierProgressPct">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="tierProgressFill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stats-cards">
+        <div class="stats-card"><div class="sc-val" id="sc-rating">1200</div><div class="sc-lbl">Rating</div></div>
+        <div class="stats-card"><div class="sc-val" id="sc-wins">0</div><div class="sc-lbl">Wins</div></div>
+        <div class="stats-card"><div class="sc-val" id="sc-losses">0</div><div class="sc-lbl">Losses</div></div>
+        <div class="stats-card"><div class="sc-val" id="sc-wr">—</div><div class="sc-lbl">Win Rate</div></div>
+      </div>
+
+      <!-- Rating system -->
+      <div style="margin-bottom:28px">
+        <div style="font-family:'Cinzel',serif;font-size:14px;color:var(--gold);margin-bottom:14px">Rating System</div>
+        <div style="display:flex;gap:20px;margin-bottom:16px;font-size:14px;color:var(--muted)">
+          <span>✅ Win: <span style="color:#27ae60">+10 points</span></span>
+          <span>❌ Loss: <span style="color:#c0392b">−8 points</span></span>
+        </div>
+        <div class="lb-wrap">
+          <table class="tier-table">
+            <thead><tr><th>Tier</th><th>Rating Range</th><th>Status</th></tr></thead>
+            <tbody id="tierTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- end statsPage -->
+
+<!-- ══ CHAT PAGE ══ -->
+<div class="page" id="chatPage">
+  <div style="padding:36px 40px 0">
+    <div class="sec-tag">Community</div>
+    <h2 class="gold" style="margin-bottom:24px">Live Chat</h2>
+  </div>
+  <div style="padding:0 40px 40px">
+    <div class="chat-layout">
+      <div class="chat-main">
+        <div class="chat-header-bar">
+          <h3>🌍 Global Chat</h3>
+          <select class="chat-lang-sel" id="chatLang" onchange="switchLang()">
+            <option value="en">🇬🇧 English</option>
+            <option value="hi">🇮🇳 Hindi</option>
+            <option value="ko">🇰🇷 Korean</option>
+            <option value="ja">🇯🇵 Japanese</option>
+            <option value="zh">🇨🇳 Chinese</option>
+            <option value="fr">🇫🇷 French</option>
+            <option value="es">🇪🇸 Spanish</option>
+            <option value="id">🇮🇩 Indonesian</option>
+            <option value="de">🇩🇪 German</option>
+            <option value="ur">🇵🇰 Urdu</option>
+            <option value="ru">🇷🇺 Russian</option>
+          </select>
+        </div>
+        <div class="chat-messages-full" id="globalChatMsgs"></div>
+        <div class="chat-input-bar">
+          <input id="globalChatIn" placeholder="Type a message… (press Enter to send)" onkeydown="if(event.key==='Enter')sendGlobalChat()">
+          <button class="btn btn-sm" onclick="sendGlobalChat()">Send</button>
+        </div>
+      </div>
+      <div class="chat-sidebar-panel">
+        <div class="online-users">
+          <h4>🟢 Online Now (<span id="onlineCount">0</span>)</h4>
+          <div id="onlineUsersList"></div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px">
+          <div style="font-family:'Cinzel',serif;font-size:12px;color:var(--gold);margin-bottom:10px">Chat Rules</div>
+          <ul style="font-size:12px;color:var(--muted);line-height:1.9;padding-left:16px">
+            <li>Be respectful</li>
+            <li>No spam</li>
+            <li>No profanity</li>
+            <li>Chess talk welcome!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- end chatPage -->
+
+<!-- ══ PROFILE PAGE ══ -->
+<div class="page" id="profilePage">
+  <div style="padding:36px 40px">
+    <div class="sec-tag">Account</div>
+    <h2 class="gold" style="margin-bottom:24px">My Profile</h2>
+    <div class="profile-layout">
+      <!-- Left card -->
+      <div>
+        <div class="profile-card" style="margin-bottom:20px">
+          <div class="profile-avatar-big">♟</div>
+          <div class="profile-uname" id="profUN">—</div>
+          <div class="profile-email" id="profEM">—</div>
+          <div><span class="profile-tier-badge" id="profTier">🥉 Bronze</span></div>
+          <div class="profile-stats-row">
+            <div class="psr"><div class="psr-val" id="profRating">1200</div><div class="psr-lbl">Rating</div></div>
+            <div class="psr"><div class="psr-val" id="profWins">0</div><div class="psr-lbl">Wins</div></div>
+            <div class="psr"><div class="psr-val" id="profCoins">0</div><div class="psr-lbl">Coins</div></div>
+          </div>
+          <button class="btn btn-red" style="width:100%;font-size:11px;padding:10px" onclick="doLogout()">🚪 Logout</button>
+        </div>
+        <!-- Daily bonus -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center">
+          <div style="font-family:'Cinzel',serif;font-size:14px;color:var(--gold);margin-bottom:8px">Daily Bonus</div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Claim your daily login bonus!</p>
+          <button class="btn" style="width:100%" id="profDailyBtn" onclick="claimDaily()">🎁 Claim Bonus</button>
+        </div>
+      </div>
+      <!-- Right panels -->
+      <div class="profile-right">
+        <!-- Settings -->
+        <div class="settings-panel">
+          <h3>⚙️ Account Settings</h3>
+          <div class="form-row"><label>Username</label><input id="profEditUN" placeholder="Username" readonly></div>
+          <div class="form-row"><label>Email Address</label><input id="profEditEM" placeholder="Email" readonly></div>
+          <div class="form-row"><label>Mobile Number (Optional)</label><input id="profEditPhone" placeholder="+1 234 567 8900" type="tel"></div>
+          <button class="btn btn-o btn-sm" onclick="saveProfile()" style="margin-right:8px">Save Changes</button>
+        </div>
+        <!-- Change password -->
+        <div class="settings-panel">
+          <h3>🔒 Change Password</h3>
+          <div class="form-row"><label>Current Password</label><input type="password" id="curPW" placeholder="Current password"></div>
+          <div class="form-row"><label>New Password</label><input type="password" id="newPW" placeholder="New password"></div>
+          <div class="form-row"><label>Confirm New Password</label><input type="password" id="confPW" placeholder="Confirm new password"></div>
+          <button class="btn btn-o btn-sm" onclick="changePassword()">Update Password</button>
+        </div>
+        <!-- Awards -->
+        <div class="settings-panel">
+          <h3>🏅 Awards & Achievements</h3>
+          <div class="awards-grid" id="awardsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- end profilePage -->
+
+<!-- ══ LANGUAGE PAGE ══ -->
+<div class="page" id="languagePage">
+  <div style="padding:36px 40px">
+    <div class="sec-tag">Settings</div>
+    <h2 class="gold" style="margin-bottom:24px">🌐 Language</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:700px">
+      <div class="lang-card active" onclick="selectLang(this,'en')"><span style="font-size:28px">🇬🇧</span><div class="lang-name">English</div></div>
+      <div class="lang-card" onclick="selectLang(this,'hi')"><span style="font-size:28px">🇮🇳</span><div class="lang-name">Hindi</div></div>
+      <div class="lang-card" onclick="selectLang(this,'ko')"><span style="font-size:28px">🇰🇷</span><div class="lang-name">Korean</div></div>
+      <div class="lang-card" onclick="selectLang(this,'ja')"><span style="font-size:28px">🇯🇵</span><div class="lang-name">Japanese</div></div>
+      <div class="lang-card" onclick="selectLang(this,'zh')"><span style="font-size:28px">🇨🇳</span><div class="lang-name">Chinese</div></div>
+      <div class="lang-card" onclick="selectLang(this,'fr')"><span style="font-size:28px">🇫🇷</span><div class="lang-name">French</div></div>
+      <div class="lang-card" onclick="selectLang(this,'es')"><span style="font-size:28px">🇪🇸</span><div class="lang-name">Spanish</div></div>
+      <div class="lang-card" onclick="selectLang(this,'id')"><span style="font-size:28px">🇮🇩</span><div class="lang-name">Indonesian</div></div>
+      <div class="lang-card" onclick="selectLang(this,'de')"><span style="font-size:28px">🇩🇪</span><div class="lang-name">German</div></div>
+      <div class="lang-card" onclick="selectLang(this,'ur')"><span style="font-size:28px">🇵🇰</span><div class="lang-name">Urdu</div></div>
+      <div class="lang-card" onclick="selectLang(this,'ru')"><span style="font-size:28px">🇷🇺</span><div class="lang-name">Russian</div></div>
+    </div>
+    <div style="margin-top:24px;font-size:13px;color:var(--muted)">Selected: <span id="langSelected" style="color:var(--gold);font-family:'Cinzel',serif">English</span></div>
+  </div>
+</div>
+
+<!-- ══ BOARD THEME PAGE ══ -->
+<div class="page" id="themePage">
+  <div style="padding:36px 40px">
+    <div class="sec-tag">Settings</div>
+    <h2 class="gold" style="margin-bottom:8px">🎨 Board Theme</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:28px">Choose your chess board colour for playing games</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:900px" id="themePickerGrid"></div>
+    <div style="margin-top:24px;font-size:13px;color:var(--muted)">Active Theme: <span id="themeSelected" style="color:var(--gold);font-family:'Cinzel',serif">Classic</span></div>
+  </div>
+</div>
+
+<!-- ══ DEPOSIT PAGE ══ -->
+<div class="page" id="depositPage">
+  <div style="padding:36px 40px;max-width:600px">
+    <div class="sec-tag">Finance</div>
+    <h2 class="gold" style="margin-bottom:6px">💰 Deposit</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:28px">1 USDT = 1 COIN · Minimum deposit: 10 COINS</p>
+    <div class="settings-panel">
+      <h3>Submit Deposit Request</h3>
+      <div class="form-row"><label>Amount (USDT)</label><input type="number" id="dpAmount" placeholder="e.g. 50" min="10"></div>
+      <div class="form-row"><label>Transaction ID / TxHash</label><input type="text" id="dpTxid" placeholder="Paste your transaction ID or hash"></div>
+      <div class="form-row"><label>Note (Optional)</label><input type="text" id="dpNote" placeholder="Any additional info"></div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;color:var(--muted)">
+        📌 Send USDT to our wallet address, then submit your TxID above. Admin will verify and credit within 24 hours.
+      </div>
+      <button class="btn" onclick="submitDeposit()" style="width:100%">📤 Submit Deposit Request</button>
+    </div>
+    <div class="settings-panel" style="margin-top:20px">
+      <h3>My Deposit History</h3>
+      <div class="lb-wrap"><table class="lb-table">
+        <thead><tr><th>Date</th><th>Amount</th><th>TxID</th><th>Status</th></tr></thead>
+        <tbody id="myDpHistory"><tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">Loading…</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WITHDRAWAL PAGE ══ -->
+<div class="page" id="withdrawalPage">
+  <div style="padding:36px 40px;max-width:600px">
+    <div class="sec-tag">Finance</div>
+    <h2 class="gold" style="margin-bottom:6px">💸 Withdrawal</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:28px">Withdraw your coins as USDT · 5% platform fee applies</p>
+    <div class="settings-panel">
+      <h3>Submit Withdrawal Request</h3>
+      <div style="background:var(--surface2);border:1px solid var(--gold-dark);border-radius:10px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'Cinzel',serif;font-size:12px;color:var(--muted)">Available Balance</span>
+        <span style="font-family:'Cinzel',serif;font-size:20px;font-weight:900;color:var(--gold)" id="wdBalance">0 COINS</span>
+      </div>
+      <div class="form-row"><label>Amount (USDT)</label><input type="number" id="wdAmount" placeholder="e.g. 20" min="10"></div>
+      <div class="form-row"><label>USDT Wallet Address (TRC20 / ERC20)</label><input type="text" id="wdWallet" placeholder="Paste your USDT wallet address"></div>
+      <div class="form-row"><label>Note (Optional)</label><input type="text" id="wdNote" placeholder="Any additional info"></div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;color:var(--muted)">
+        📌 5% platform fee deducted. e.g. 100 COINS → 95 USDT. Processing: up to 48 hours.
+      </div>
+      <button class="btn" onclick="submitWithdrawal()" style="width:100%">📤 Submit Withdrawal Request</button>
+    </div>
+    <div class="settings-panel" style="margin-top:20px">
+      <h3>My Withdrawal History</h3>
+      <div class="lb-wrap"><table class="lb-table">
+        <thead><tr><th>Date</th><th>Amount</th><th>Wallet</th><th>Status</th></tr></thead>
+        <tbody id="myWdHistory"><tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">Loading…</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end app-shell -->
+
+<!-- EARLY UTILS — must be before Firebase module -->
+<script>
+window.showToast=function(msg,type){const t=document.createElement('div');t.className='toast'+(type==='err'?' err':'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.classList.add('show'),10);setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),300);},3500);};
+
+// Auth stubs — delegate to module functions once loaded
+window._authReady=false;
+window._authQueue=[];
+function _authDelegate(fn,args){
+  if(window._authReady&&window['_real_'+fn]){window['_real_'+fn](...args);}
+  else{window._authQueue.push({fn,args});}
+}
+window.openAuth=(m)=>_authDelegate('openAuth',[m]);
+window.closeAuth=()=>_authDelegate('closeAuth',[]);
+window.switchAuth=()=>_authDelegate('switchAuth',[]);
+window.submitAuth=()=>_authDelegate('submitAuth',[]);
+window.doLogout=()=>_authDelegate('doLogout',[]);
+</script>
+
+<!-- FIREBASE -->
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,query,orderBy,limit,getDocs,onSnapshot,serverTimestamp,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getDatabase,ref,set,get,push,onValue,off,update,remove,onDisconnect,serverTimestamp as dbTS}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const FC={apiKey:"AIzaSyDJephYnwMkyNj17CJRDTexLRKc-avQJFo",authDomain:"winchess-2f8be.firebaseapp.com",projectId:"winchess-2f8be",storageBucket:"winchess-2f8be.firebasestorage.app",messagingSenderId:"194091158622",appId:"1:194091158622:web:07306d5541ee9b30d1f8cf",databaseURL:"https://winchess-2f8be-default-rtdb.firebaseio.com"};
+const app=initializeApp(FC);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const rtdb=getDatabase(app);
+window._rtdb=rtdb;window._ref=ref;window._update=update;window._remove=remove;window._push=push;window._set=set;window._get=get;window._onValue=onValue;window._off=off;window._onDisconnect=onDisconnect;window._auth=auth;window._reauthenticate=reauthenticateWithCredential;window._EmailAuthProvider=EmailAuthProvider;window._updatePassword=updatePassword;
+
+let CU=null,UD=null,authMode='signup';
+window._getCU=()=>CU;window._getUD=()=>UD;
+
+function _realOpenAuth(m){
+  authMode=m;
+  document.getElementById('aTitle').innerText=m==='signup'?'Sign Up Free':'Login';
+  document.getElementById('aUN').style.display=m==='signup'?'block':'none';
+  document.getElementById('atog').innerHTML=m==='signup'?'Have an account? <a onclick="switchAuth()">Login</a>':'No account? <a onclick="switchAuth()">Sign Up</a>';
+  document.getElementById('authModal').classList.add('show');
+}
+function _realCloseAuth(){document.getElementById('authModal').classList.remove('show');}
+function _realSwitchAuth(){_realOpenAuth(authMode==='signup'?'login':'signup');}
+async function _realSubmitAuth(){
+  const un=document.getElementById('aUN').value.trim(),em=document.getElementById('aEM').value.trim(),pw=document.getElementById('aPW').value;
+  if(!em||!pw){window.showToast('Fill all fields','err');return;}
+  try{
+    if(authMode==='signup'){
+      if(!un){window.showToast('Enter username','err');return;}
+      const cr=await createUserWithEmailAndPassword(auth,em,pw);
+      await setDoc(doc(db,'users',cr.user.uid),{username:un,email:em,coins:1000,rating:1200,wins:0,losses:0,phone:'',createdAt:serverTimestamp(),lastDaily:null});
+      window.showToast('✓ Welcome '+un+'! 1000 coins added');
+    }else{
+      await signInWithEmailAndPassword(auth,em,pw);
+      window.showToast('✓ Welcome back!');
+    }
+    _realCloseAuth();
+  }catch(e){window.showToast('✗ '+e.message,'err');}
+}
+async function _realDoLogout(){if(window._leaveGame)window._leaveGame();await signOut(auth);window.showToast('Logged out');window.showPage('home');}
+
+// Register real functions and flush any queued calls
+window._real_openAuth=_realOpenAuth;
+window._real_closeAuth=_realCloseAuth;
+window._real_switchAuth=_realSwitchAuth;
+window._real_submitAuth=_realSubmitAuth;
+window._real_doLogout=_realDoLogout;
+window._authReady=true;
+(window._authQueue||[]).forEach(({fn,args})=>window['_real_'+fn]&&window['_real_'+fn](...args));
+window._authQueue=[];
+
+onAuthStateChanged(auth,async(user)=>{
+  CU=user;window._CU=user;
+  const hb=document.getElementById('hbtns');
+  const guestNav=document.getElementById('guestNav');
+  const sbUser=document.getElementById('sbUser');
+  const sbLogout=document.getElementById('sbLogout');
+  const sidebar=document.getElementById('sidebar');
+  if(user){
+    const snap=await getDoc(doc(db,'users',user.uid));
+    if(snap.exists()){
+      UD=snap.data();window._UD=UD;
+      sidebar.classList.add('logged-in');
+      sbUser.style.display='flex';
+      sbLogout.style.display='flex';
+      document.getElementById('sbUN').textContent=UD.username||'—';
+      document.getElementById('sbTier').textContent=getTier(UD.rating||1200).icon+' '+getTier(UD.rating||1200).name+' · '+(UD.rating||1200);
+      if(guestNav)guestNav.style.display='none';
+      hb.innerHTML=`<div class="profile-btn" onclick="toggleProfileDropdown()" title="Profile">👤<div class="profile-dropdown" id="profDrop"><div class="pd-item" onclick="showPage('profile')">👤 My Profile</div><div class="pd-item" onclick="showPage('stats')">📊 Stats</div><div class="pd-item" onclick="doLogout()">🚪 Logout</div></div></div>`;
+    }
+    loadLB();checkDailyBtn();loadProfilePage();refreshStatsPage();buildAwards();
+    listenGlobalChat();listenOnlineUsers();
+  }else{
+    UD=null;window._UD=null;
+    sidebar.classList.remove('logged-in');
+    sbUser.style.display='none';sbLogout.style.display='none';
+    if(guestNav)guestNav.style.display='flex';
+    hb.innerHTML=`<button class="btn btn-o btn-sm" onclick="openAuth('login')">Login</button><button class="btn btn-sm" onclick="openAuth('signup')">Sign Up Free</button>`;
+    loadLB();
+  }
+});
+
+window.toggleProfileDropdown=()=>{document.getElementById('profDrop')?.classList.toggle('open');};
+document.addEventListener('click',(e)=>{if(!e.target.closest('.profile-btn'))document.getElementById('profDrop')?.classList.remove('open');});
+
+// ── TIER SYSTEM ──
+const TIERS=[
+  {name:'Bronze',icon:'🥉',min:0,max:799,color:'#cd7f32'},
+  {name:'Silver',icon:'🥈',min:800,max:999,color:'#c0c0c0'},
+  {name:'Gold',icon:'🥇',min:1000,max:1199,color:'#c9a86a'},
+  {name:'Platinum',icon:'🎖️',min:1200,max:1399,color:'#e5e4e2'},
+  {name:'Diamond',icon:'💎',min:1400,max:1599,color:'#b9f2ff'},
+  {name:'Crown',icon:'🎖️',min:1600,max:1799,color:'#ffd700'},
+  {name:'Ace',icon:'⚔️',min:1800,max:1999,color:'#ff6b6b'},
+  {name:'Master',icon:'🧠',min:2000,max:2199,color:'#a78bfa'},
+  {name:'Grandmaster',icon:'♛',min:2200,max:2399,color:'#f59e0b'},
+  {name:'Legend',icon:'👑',min:2400,max:9999,color:'#fbbf24'},
+];
+window.getTier=(r)=>{return TIERS.find(t=>r>=t.min&&r<=t.max)||TIERS[0];};
+
+// Build tier table
+function buildTierTable(){
+  const rating=UD?.rating||1200;
+  let html='';
+  TIERS.forEach(t=>{
+    const isCur=rating>=t.min&&rating<=t.max;
+    html+=`<tr class="${isCur?'tier-current':''}"><td>${t.icon} ${t.name}</td><td>${t.min}${t.max===9999?'+':'–'+t.max}</td><td>${isCur?'<span style="color:#27ae60;font-family:Cinzel,serif;font-size:11px">● Current</span>':''}</td></tr>`;
+  });
+  document.getElementById('tierTableBody').innerHTML=html;
+}
+
+// ── LEADERBOARD ──
+const FAKE_PLAYERS=[
+  {username:'KingMosin',rating:2450,wins:312,coins:98000},
+  {username:'DubaiKnight',rating:2380,wins:287,coins:76000},
+  {username:'GoldBishop',rating:2315,wins:251,coins:62000},
+  {username:'SilverRook99',rating:2290,wins:234,coins:48500},
+  {username:'PawnStorm',rating:2241,wins:198,coins:37200},
+  {username:'BlitzKing_AE',rating:2200,wins:187,coins:33400},
+  {username:'QueenGambit7',rating:2188,wins:175,coins:29800},
+  {username:'NightRider88',rating:2155,wins:162,coins:26500},
+  {username:'CastleRush',rating:2130,wins:154,coins:24100},
+  {username:'OpeningMaestro',rating:2105,wins:143,coins:21800},
+  {username:'TacticalFox',rating:2090,wins:138,coins:20200},
+  {username:'EndgameWizard',rating:2077,wins:132,coins:18700},
+  {username:'PinAndFork',rating:2060,wins:125,coins:17400},
+  {username:'SicilianDragon',rating:2044,wins:119,coins:16100},
+  {username:'FianchettoPro',rating:2031,wins:112,coins:14900},
+  {username:'ZugzwangKing',rating:2018,wins:107,coins:13800},
+  {username:'BishopPair',rating:2002,wins:101,coins:12700},
+  {username:'RookLifter',rating:1988,wins:96,coins:11600},
+  {username:'MateIn3',rating:1975,wins:91,coins:10700},
+  {username:'GrandPatzer',rating:1960,wins:87,coins:9800},
+  {username:'DesertKnight',rating:1945,wins:83,coins:9100},
+  {username:'AlphaGambiter',rating:1930,wins:79,coins:8400},
+  {username:'BronzeRook',rating:1915,wins:74,coins:7700},
+];
+async function loadLB(){
+  try{
+    const q=query(collection(db,'users'),orderBy('rating','desc'),limit(30));
+    const snap=await getDocs(q);
+    let players=[...FAKE_PLAYERS];
+    snap.docs.forEach(d=>{const u={...d.data(),uid:d.id};if(!players.find(p=>p.username===u.username))players.push(u);});
+    players.sort((a,b)=>(b.rating||0)-(a.rating||0));
+    buildTicker(players);
+    startAnimatedLB(players);
+  }catch(e){console.warn('LB error',e);}
+}
+
+// ── LEADERBOARD — smooth vertical ticker ──
+let lbPlayers=[],lbTickerRaf=null,lbTickerY=0,lbRowH=44;
+const ROW_SPEED=0.4; // px per frame
+
+function startAnimatedLB(players){
+  lbPlayers=players.slice(0,20);
+  buildLBTicker();
+}
+
+function buildLBTicker(){
+  const inner=document.getElementById('lbTickerInner');
+  if(!inner)return;
+  const icons=['♛','♜','♝','♞','♟'];
+  const cls=['r1','r2','r3','',''];
+
+  function makeRow(u,rank,isCU){
+    const tier=getTier(u.rating||1200);
+    const row=document.createElement('div');
+    row.className='lb-trow'+(isCU?' highlight':'');
+    row.innerHTML=`
+      <div class="lbc-rank"><span class="rnk ${cls[rank-1]||''}">${icons[rank-1]||'·'} #${rank}</span></div>
+      <div class="lbc-player">${escHtml(u.username||'?')}${isCU?' <span style="color:var(--gold-dark);font-size:10px">(you)</span>':''}</div>
+      <div class="lbc-tier"><span class="tier-badge">${tier.icon} ${tier.name}</span></div>
+      <div class="lbc-rating" style="color:var(--gold)">${u.rating||1200}</div>
+      <div class="lbc-wins">${u.wins||0}</div>
+      <div class="lbc-coins">🪙 ${(u.coins||0).toLocaleString()}</div>`;
+    return row;
+  }
+
+  // Build double set of rows for seamless loop
+  inner.innerHTML='';
+  [lbPlayers,lbPlayers].forEach(set=>{
+    set.forEach((u,i)=>{
+      const isCU=window._CU&&u.uid===window._CU.uid;
+      inner.appendChild(makeRow(u,i+1,isCU));
+    });
+  });
+
+  // Set initial position
+  lbTickerY=0;
+  inner.style.transform=`translateY(0px)`;
+
+  // Cancel previous animation
+  if(lbTickerRaf)cancelAnimationFrame(lbTickerRaf);
+
+  const totalH=lbPlayers.length*lbRowH;
+
+  function tick(){
+    lbTickerY+=ROW_SPEED;
+    if(lbTickerY>=totalH) lbTickerY=0; // seamless loop
+    inner.style.transform=`translateY(-${lbTickerY}px)`;
+    lbTickerRaf=requestAnimationFrame(tick);
+  }
+
+  // Pause on hover
+  const outer=document.getElementById('lbTickerOuter');
+  if(outer){
+    outer.onmouseenter=()=>{cancelAnimationFrame(lbTickerRaf);lbTickerRaf=null;};
+    outer.onmouseleave=()=>{if(!lbTickerRaf)tick();};
+  }
+  tick();
+}
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function buildTicker(players){
+  const medals=['🥇','🥈','🥉'];
+  const items=players.map((p,i)=>`<div class="tick-item"><span class="tick-medal">${medals[i]||'♟'}</span><span class="tick-rank">#${i+1}</span><span class="tick-name">${p.username}</span><span class="tick-rating">⭐ ${p.rating||1200}</span><span class="tick-coins">🪙 ${(p.coins||0).toLocaleString()}</span></div>`).join('');
+  document.getElementById('tickerTrack').innerHTML=items+items;
+}
+
+// ── DAILY BONUS ──
+function checkDailyBtn(){
+  if(!UD)return;
+  const last=UD.lastDaily?.toDate?.()?.toDateString(),today=new Date().toDateString();
+  const btns=[document.getElementById('dailyBtn'),document.getElementById('profDailyBtn')];
+  btns.forEach(btn=>{if(!btn)return;if(last===today){btn.textContent='Claimed Today ✓';btn.disabled=true;}else{btn.textContent='🎁 Claim Daily Bonus';btn.disabled=false;}});
+}
+window.claimDaily=async()=>{
+  if(!CU||!UD){openAuth('login');return;}
+  const last=UD.lastDaily?.toDate?.()?.toDateString(),today=new Date().toDateString();
+  if(last===today){window.showToast('Already claimed today!','err');return;}
+  const bonus=50+Math.floor(Math.random()*150);
+  await updateDoc(doc(db,'users',CU.uid),{coins:increment(bonus),lastDaily:serverTimestamp()});
+  UD.coins+=bonus;UD.lastDaily={toDate:()=>new Date()};
+  checkDailyBtn();loadProfilePage();refreshStatsPage();
+  window.showToast(`🎁 +${bonus} coins! Daily bonus claimed`);
+};
+
+// ── TOURNAMENTS ──
+window.enterTournament=async(name,fee,tid)=>{
+  if(!CU||!UD){openAuth('login');return;}
+  if(UD.coins<fee){window.showToast('Not enough coins!','err');return;}
+  if(!confirm(`Join ${name} for ${fee} coins?`))return;
+  await updateDoc(doc(db,'users',CU.uid),{coins:increment(-fee)});
+  await update(ref(rtdb,`tournaments/${tid}/${CU.uid}`),{username:UD.username,rating:UD.rating||1200,joinedAt:Date.now()});
+  UD.coins-=fee;loadProfilePage();
+  window.showToast(`✓ Joined ${name}! −${fee} coins`);
+};
+window.joinTournament=async(name,fee)=>{
+  if(!CU||!UD){openAuth('login');return;}
+  if(fee>0&&UD.coins<fee){window.showToast('Not enough coins!','err');return;}
+  if(fee>0&&!confirm(`Join ${name} for ${fee} coins?`))return;
+  if(fee>0){await updateDoc(doc(db,'users',CU.uid),{coins:increment(-fee)});UD.coins-=fee;}
+  window.showToast(`✓ Registered for ${name}!${fee>0?' −'+fee+' coins':''}`);
+  loadProfilePage();
+};
+['t1','t2','t3'].forEach((tid,i)=>{onValue(ref(rtdb,`tournaments/${tid}`),(s)=>{const c=s.exists()?Object.keys(s.val()).length:0;const el=document.getElementById(`t${i+1}p`);if(el)el.textContent=c+' registered';});});
+// Fake counts for new tournament sections
+const fakeTournCounts={sw1p:14,sw2p:8,sw3p:22};
+Object.entries(fakeTournCounts).forEach(([id,c])=>{const el=document.getElementById(id);if(el)el.textContent=c+' registered';});
+
+// ── MATCHMAKING ──
+let mmRef=null;
+window.startMatchmaking=async()=>{
+  if(!CU||!UD){openAuth('login');return;}
+  const btn=document.getElementById('matchBtn'),st=document.getElementById('matchSt');
+  if(mmRef){remove(ref(rtdb,`matchmaking/${CU.uid}`));mmRef=null;btn.textContent='Find Opponent';st.style.display='none';return;}
+  const tc=parseInt(document.getElementById('mtc').value);
+  btn.textContent='Cancel';st.style.display='block';
+  const snap=await get(ref(rtdb,'matchmaking'));
+  let matched=false;
+  if(snap.exists()){for(const[uid,data]of Object.entries(snap.val())){if(uid!==CU.uid&&data.timeControl===tc){const code=Math.random().toString(36).substr(2,6).toUpperCase();await set(ref(rtdb,`games/${code}`),{white:uid,black:CU.uid,whiteUser:data.username,blackUser:UD.username,whiteRating:data.rating||1200,blackRating:UD.rating||1200,timeControl:tc,moves:[],status:'active',createdAt:Date.now()});remove(ref(rtdb,`matchmaking/${uid}`));matched=true;btn.textContent='Find Opponent';st.style.display='none';mmRef=null;window.showToast('✓ Opponent found!');window.joinGameRoom(code,'b');break;}}}
+  if(!matched){mmRef=ref(rtdb,`matchmaking/${CU.uid}`);await set(mmRef,{username:UD.username,rating:UD.rating||1200,timeControl:tc,joinedAt:Date.now()});onDisconnect(mmRef).remove();
+    onValue(ref(rtdb,'games'),(s)=>{if(!s.exists())return;for(const[code,g]of Object.entries(s.val())){if(g.white===CU.uid&&g.status==='active'&&!window._gameCode){remove(ref(rtdb,`matchmaking/${CU.uid}`));mmRef=null;btn.textContent='Find Opponent';st.style.display='none';window.showToast('✓ Opponent found!');window.joinGameRoom(code,'w');break;}}});
+  }
+};
+window.createRoom=async()=>{
+  if(!CU||!UD){openAuth('login');return;}
+  const tc=parseInt(document.getElementById('ftc').value);
+  const code=Math.random().toString(36).substr(2,6).toUpperCase();
+  await set(ref(rtdb,`games/${code}`),{white:CU.uid,black:null,whiteUser:UD.username,blackUser:null,whiteRating:UD.rating||1200,blackRating:null,timeControl:tc,moves:[],status:'waiting',createdAt:Date.now()});
+  document.getElementById('roomDisplay').style.display='block';document.getElementById('roomCode').textContent=code;
+  window.showToast('Room created! Share code: '+code);window.joinGameRoom(code,'w');
+};
+window.joinRoom=async()=>{
+  if(!CU||!UD){openAuth('login');return;}
+  const code=document.getElementById('joinCode').value.trim().toUpperCase();
+  if(!code){window.showToast('Enter room code','err');return;}
+  const snap=await get(ref(rtdb,`games/${code}`));
+  if(!snap.exists()){window.showToast('Room not found!','err');return;}
+  const g=snap.val();
+  if(g.white===CU.uid){window.showToast('That is your own room!','err');return;}
+  if(g.black&&g.black!==CU.uid){window.showToast('Room is full!','err');return;}
+  await update(ref(rtdb,`games/${code}`),{black:CU.uid,blackUser:UD.username,blackRating:UD.rating||1200,status:'active'});
+  window.showToast('Joined room!');window.joinGameRoom(code,'b');
+};
+window.quickJoin=async(code)=>{document.getElementById('joinCode').value=code;window.joinRoom();};
+
+// ── LIVE GAME ──
+let gameRef=null,chatRef=null,timerIv=null;
+window._gameCode=null;window._myColor='w';window._gameTimers={w:0,b:0};window._gameData=null;
+window.joinGameRoom=(code,color)=>{
+  window._gameCode=code;window._myColor=color;
+  gameRef=ref(rtdb,`games/${code}`);chatRef=ref(rtdb,`chats/${code}`);
+  document.getElementById('chatPanel').style.display='block';document.getElementById('oppDot').style.display='inline-block';
+  showPage('play');
+  onValue(gameRef,(s)=>{
+    if(!s.exists())return;const g=s.val();window._gameData=g;
+    document.getElementById('meName').textContent=(color==='w'?g.whiteUser:g.blackUser||'You')+' ('+color.toUpperCase()+')';
+    document.getElementById('oppName').textContent=(color==='w'?g.blackUser||'Waiting…':g.whiteUser)||'Waiting…';
+    if(g.moves&&g.moves.length!==window._pMoveHist.length)syncFromMoves(g.moves);
+    if(['checkmate','draw','resigned'].includes(g.status)){clearInterval(timerIv);showGoModal(g);awardCoins2(g.winner===CU?.uid);}
+    if(g.timeControl>0){window._gameTimers.w=g.timerW??g.timeControl;window._gameTimers.b=g.timerB??g.timeControl;updateTimers();}
+  });
+  onValue(chatRef,(s)=>{if(!s.exists())return;const box=document.getElementById('chatMsgs');box.innerHTML='';Object.values(s.val()).sort((a,b)=>a.t-b.t).forEach(m=>{box.innerHTML+=`<div class="cm"><span class="cmu">${m.u}: </span><span class="cmt">${escHtml(m.msg)}</span></div>`;});box.scrollTop=box.scrollHeight;});
+};
+function updateTimers(){const f=s=>{const m=Math.floor(s/60),sc=s%60;return m+':'+(sc<10?'0':'')+sc};const mc=window._myColor;document.getElementById('meTimer').textContent=window._gameTimers[mc]>0?f(window._gameTimers[mc]):'∞';document.getElementById('oppTimer').textContent=window._gameTimers[mc==='w'?'b':'w']>0?f(window._gameTimers[mc==='w'?'b':'w']):'∞';}
+window.sendChat=async()=>{if(!CU||!chatRef)return;const inp=document.getElementById('chatIn');const msg=inp.value.trim();if(!msg)return;inp.value='';await push(chatRef,{u:UD?.username||'?',msg,t:Date.now()});};
+window.offerDraw=async()=>{if(!gameRef){window.showToast('No active online game','err');return;}if(confirm('Offer draw?'))await update(gameRef,{status:'draw',winner:null,winnerUser:'Draw'});};
+window.resignGame=async()=>{
+  if(!gameRef){if(window._playMode==='ai'){window._pGameOver=true;window.showToast('Game resigned');resetPlayGame();}return;}
+  if(!confirm('Resign?'))return;const g=window._gameData;const opp=window._myColor==='w'?g?.black:g?.white;const oppU=window._myColor==='w'?g?.blackUser:g?.whiteUser;
+  await update(gameRef,{status:'resigned',winner:opp,winnerUser:oppU});
+};
+function showGoModal(g){const won=g.winner===CU?.uid||(!g.winner&&g.status==='draw');document.getElementById('goIcon').textContent=g.status==='draw'?'½':won?'♛':'♚';document.getElementById('goTitle').textContent=g.status==='draw'?'Draw!':won?'You Win!':'You Lose!';document.getElementById('goMsg').textContent=g.status==='draw'?'The game ended in a draw.':(won?'Congratulations! Well played.':'Better luck next time. Winner: '+(g.winnerUser||'Opponent'));document.getElementById('goModal').classList.add('show');}
+async function awardCoins2(won){
+  if(!CU||!UD)return;
+  const coins=won?150:20,rc=won?10:-8;
+  await updateDoc(doc(db,'users',CU.uid),{coins:increment(coins),rating:increment(rc),[won?'wins':'losses']:increment(1)});
+  UD.coins+=coins;UD.rating=(UD.rating||1200)+rc;if(won)UD.wins++;else UD.losses++;
+  loadLB();loadProfilePage();refreshStatsPage();buildAwards();
+  window.showToast((won?'+'+coins+' coins, +10 rating':'+'+coins+' coins, −8 rating'));
+}
+window._leaveGame=()=>{if(gameRef){off(gameRef);gameRef=null;}if(chatRef){off(chatRef);chatRef=null;}clearInterval(timerIv);window._gameCode=null;};
+
+// Live rooms list
+onValue(ref(rtdb,'games'),(s)=>{const box=document.getElementById('activeRooms');if(!box)return;if(!s.exists()){box.innerHTML='';return;}const rooms=s.val();box.innerHTML='';Object.entries(rooms).filter(([,g])=>g.status==='waiting').forEach(([code,g])=>{box.innerHTML+=`<div class="room-item"><div><div class="room-name"><span class="waiting-dot"></span>${g.whiteUser}</div><div class="room-info">Rating ${g.whiteRating||1200} · ${g.timeControl?Math.floor(g.timeControl/60)+'min':'∞'}</div></div><button class="btn btn-sm" onclick="quickJoin('${code}')">Join</button></div>`;});});
+
+// ── PROFILE PAGE ──
+function loadProfilePage(){
+  if(!UD)return;
+  const tier=getTier(UD.rating||1200);
+  document.getElementById('profUN').textContent=UD.username||'—';
+  document.getElementById('profEM').textContent=UD.email||'—';
+  document.getElementById('profTier').textContent=tier.icon+' '+tier.name;
+  document.getElementById('profRating').textContent=UD.rating||1200;
+  document.getElementById('profWins').textContent=UD.wins||0;
+  document.getElementById('profCoins').textContent=(UD.coins||0).toLocaleString();
+  document.getElementById('profEditUN').value=UD.username||'';
+  document.getElementById('profEditEM').value=UD.email||'';
+  document.getElementById('profEditPhone').value=UD.phone||'';
+  checkDailyBtn();
+}
+window.saveProfile=async()=>{
+  if(!CU||!UD){window.showToast('Please login','err');return;}
+  const phone=document.getElementById('profEditPhone').value.trim();
+  await updateDoc(doc(db,'users',CU.uid),{phone});
+  UD.phone=phone;
+  window.showToast('✓ Profile saved!');
+};
+window.changePassword=async()=>{
+  if(!CU){window.showToast('Please login','err');return;}
+  const cur=document.getElementById('curPW').value,nw=document.getElementById('newPW').value,conf=document.getElementById('confPW').value;
+  if(!cur||!nw||!conf){window.showToast('Fill all fields','err');return;}
+  if(nw!==conf){window.showToast('Passwords do not match','err');return;}
+  if(nw.length<6){window.showToast('Password too short','err');return;}
+  try{
+    const cred=window._EmailAuthProvider.credential(CU.email,cur);
+    await window._reauthenticate(CU,cred);
+    await window._updatePassword(CU,nw);
+    document.getElementById('curPW').value='';document.getElementById('newPW').value='';document.getElementById('confPW').value='';
+    window.showToast('✓ Password updated!');
+  }catch(e){window.showToast('✗ '+e.message,'err');}
+};
+
+// ── STATS PAGE ──
+function refreshStatsPage(){
+  if(!UD)return;
+  const tier=getTier(UD.rating||1200);
+  const r=UD.rating||1200,w=UD.wins||0,l=UD.losses||0;
+  document.getElementById('statsUN').textContent=UD.username||'Guest';
+  document.getElementById('statsTier').textContent=tier.icon+' '+tier.name;
+  document.getElementById('statsRating').textContent=r;
+  document.getElementById('statsWins').textContent=w;
+  document.getElementById('statsLosses').textContent=l;
+  document.getElementById('statsCoins').textContent=(UD.coins||0).toLocaleString();
+  document.getElementById('sc-rating').textContent=r;
+  document.getElementById('sc-wins').textContent=w;
+  document.getElementById('sc-losses').textContent=l;
+  document.getElementById('sc-wr').textContent=w+l>0?Math.round(w/(w+l)*100)+'%':'—';
+  // Progress bar
+  const tIdx=TIERS.findIndex(t=>r>=t.min&&r<=t.max);
+  const cur=TIERS[tIdx],next=TIERS[tIdx+1];
+  if(cur&&next){
+    const pct=Math.round((r-cur.min)/(next.min-cur.min)*100);
+    document.getElementById('tierProgressLabel').textContent='Progress to '+next.name;
+    document.getElementById('tierProgressPct').textContent=pct+'%';
+    document.getElementById('tierProgressFill').style.width=pct+'%';
+  }else{
+    document.getElementById('tierProgressLabel').textContent='Legend — Max Tier';
+    document.getElementById('tierProgressPct').textContent='MAX';
+    document.getElementById('tierProgressFill').style.width='100%';
+  }
+  buildTierTable();
+}
+
+// ── AWARDS ──
+const AWARD_DEFS=[
+  {icon:'🏆',name:'First Win',desc:'Win your first game',check:u=>u.wins>=1},
+  {icon:'🔥',name:'Hot Streak',desc:'Win 5 games',check:u=>u.wins>=5},
+  {icon:'💎',name:'Diamond',desc:'Reach 1400 rating',check:u=>(u.rating||1200)>=1400},
+  {icon:'👑',name:'Legend',desc:'Reach 2400 rating',check:u=>(u.rating||1200)>=2400},
+  {icon:'☀️',name:'Daily Player',desc:'Claim daily bonus',check:u=>!!u.lastDaily},
+  {icon:'🪙',name:'Coin Hoarder',desc:'Earn 5000 coins',check:u=>(u.coins||0)>=5000},
+  {icon:'⚔️',name:'Warrior',desc:'Play 20 games',check:u=>(u.wins||0)+(u.losses||0)>=20},
+  {icon:'♛',name:'Grandmaster',desc:'Reach 2200 rating',check:u=>(u.rating||1200)>=2200},
+];
+function buildAwards(){
+  const box=document.getElementById('awardsGrid');if(!box)return;
+  if(!UD){box.innerHTML='<div style="color:var(--muted);font-size:13px">Login to see awards</div>';return;}
+  box.innerHTML=AWARD_DEFS.map(a=>`<div class="award-item ${a.check(UD)?'earned':''}"><div class="aw-icon">${a.icon}</div><div class="aw-name">${a.name}</div><div class="aw-desc">${a.desc}</div></div>`).join('');
+}
+
+// ── GLOBAL CHAT ──
+let globalChatRef=null,onlineRef=null;
+function listenGlobalChat(){
+  globalChatRef=ref(rtdb,'globalChat');
+  onValue(globalChatRef,(s)=>{
+    if(!s.exists())return;
+    const box=document.getElementById('globalChatMsgs');if(!box)return;
+    const msgs=Object.values(s.val()).sort((a,b)=>a.t-b.t).slice(-100);
+    box.innerHTML='';
+    msgs.forEach(m=>{
+      const isMe=m.uid===CU?.uid;
+      box.innerHTML+=`<div class="chat-msg ${isMe?'me':'other'}"><span class="msg-user">${escHtml(m.u)} <span style="color:var(--muted)">[${m.lang||'en'}]</span></span><div class="msg-text">${escHtml(m.msg)}</div><span class="msg-time">${new Date(m.t).toLocaleTimeString()}</span></div>`;
+    });
+    box.scrollTop=box.scrollHeight;
+  });
+}
+window.sendGlobalChat=async()=>{
+  if(!CU||!UD){openAuth('login');return;}
+  const inp=document.getElementById('globalChatIn');const msg=inp.value.trim();
+  if(!msg)return;inp.value='';
+  const lang=document.getElementById('chatLang').value;
+  await push(ref(rtdb,'globalChat'),{u:UD.username,uid:CU.uid,msg,lang,t:Date.now()});
+};
+window.switchLang=()=>{/* language filter can be added */};
+
+function listenOnlineUsers(){
+  if(!CU||!UD)return;
+  onlineRef=ref(rtdb,`online/${CU.uid}`);
+  set(onlineRef,{username:UD.username,rating:UD.rating||1200,t:Date.now()});
+  onDisconnect(onlineRef).remove();
+  onValue(ref(rtdb,'online'),(s)=>{
+    const box=document.getElementById('onlineUsersList');const cnt=document.getElementById('onlineCount');if(!box||!cnt)return;
+    if(!s.exists()){box.innerHTML='';cnt.textContent='0';return;}
+    const users=Object.values(s.val());cnt.textContent=users.length;
+    box.innerHTML=users.map(u=>`<div class="ou-item"><div class="ou-dot"></div><div class="ou-name">${escHtml(u.username||'?')}</div></div>`).join('');
+  });
+}
+
+window.showToast=showToast;
+window._loadLB=loadLB;
+window.loadProfilePage=loadProfilePage;
+window.refreshStatsPage=refreshStatsPage;
+window.buildAwards=buildAwards;
+window.buildTierTable=buildTierTable;
+window.getTier=getTier;
+window.startAnimatedLB=startAnimatedLB;
+window.loadLB=loadLB;
+
+// ── DEPOSIT SUBMIT ──
+window.submitDeposit=async()=>{
+  if(!CU||!UD){window.openAuth('login');return;}
+  const amount=parseFloat(document.getElementById('dpAmount').value);
+  const txid=document.getElementById('dpTxid').value.trim();
+  const note=document.getElementById('dpNote').value.trim();
+  if(!amount||amount<10){window.showToast('Minimum deposit is 10 USDT','err');return;}
+  if(!txid){window.showToast('Please enter your Transaction ID','err');return;}
+  try{
+    await addDoc(collection(db,'deposits'),{userId:CU.uid,username:UD.username,email:UD.email,amount,txid,note,status:'pending',createdAt:serverTimestamp()});
+    document.getElementById('dpAmount').value='';
+    document.getElementById('dpTxid').value='';
+    document.getElementById('dpNote').value='';
+    window.showToast('✓ Deposit request submitted! Admin will verify within 24h');
+    loadMyDeposits();
+  }catch(e){window.showToast('✗ '+e.message,'err');}
+};
+
+// ── WITHDRAWAL SUBMIT ──
+window.submitWithdrawal=async()=>{
+  if(!CU||!UD){window.openAuth('login');return;}
+  const amount=parseFloat(document.getElementById('wdAmount').value);
+  const wallet=document.getElementById('wdWallet').value.trim();
+  const note=document.getElementById('wdNote').value.trim();
+  if(!amount||amount<10){window.showToast('Minimum withdrawal is 10 USDT','err');return;}
+  if(!wallet){window.showToast('Please enter your wallet address','err');return;}
+  if((UD.coins||0)<amount){window.showToast('Insufficient balance!','err');return;}
+  try{
+    await addDoc(collection(db,'withdrawals'),{userId:CU.uid,username:UD.username,email:UD.email,amount,wallet,note,status:'pending',createdAt:serverTimestamp()});
+    document.getElementById('wdAmount').value='';
+    document.getElementById('wdWallet').value='';
+    document.getElementById('wdNote').value='';
+    window.showToast('✓ Withdrawal request submitted! Processing within 48h');
+    loadMyWithdrawals();
+  }catch(e){window.showToast('✗ '+e.message,'err');}
+};
+
+async function loadMyDeposits(){
+  if(!CU)return;
+  try{
+    const snap=await getDocs(query(collection(db,'deposits'),where('userId','==',CU.uid),orderBy('createdAt','desc')));
+    const rows=snap.docs.map(d=>{const r=d.data();return`<tr>
+      <td style="color:var(--muted)">${r.createdAt?.toDate?.()?.toLocaleDateString()||'—'}</td>
+      <td style="color:var(--green);font-weight:700">${r.amount} USDT</td>
+      <td style="color:var(--muted);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.txid||'—'}</td>
+      <td><span style="padding:2px 8px;border-radius:5px;font-family:'Cinzel',serif;font-size:10px;background:${r.status==='approved'?'rgba(39,174,96,.2)':r.status==='rejected'?'rgba(192,57,43,.2)':'rgba(230,126,34,.2)'};color:${r.status==='approved'?'#2ecc71':r.status==='rejected'?'#e74c3c':'#f39c12'}">${r.status}</span></td>
+    </tr>`;}).join('');
+    document.getElementById('myDpHistory').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px">No deposits yet</td></tr>';
+  }catch(e){console.warn(e);}
+}
+async function loadMyWithdrawals(){
+  if(!CU)return;
+  try{
+    const snap=await getDocs(query(collection(db,'withdrawals'),where('userId','==',CU.uid),orderBy('createdAt','desc')));
+    const rows=snap.docs.map(d=>{const r=d.data();return`<tr>
+      <td style="color:var(--muted)">${r.createdAt?.toDate?.()?.toLocaleDateString()||'—'}</td>
+      <td style="color:var(--red);font-weight:700">${r.amount} USDT</td>
+      <td style="color:var(--muted)">${(r.wallet||'—').substring(0,14)+'…'}</td>
+      <td><span style="padding:2px 8px;border-radius:5px;font-family:'Cinzel',serif;font-size:10px;background:${r.status==='approved'?'rgba(39,174,96,.2)':r.status==='rejected'?'rgba(192,57,43,.2)':'rgba(230,126,34,.2)'};color:${r.status==='approved'?'#2ecc71':r.status==='rejected'?'#e74c3c':'#f39c12'}">${r.status}</span></td>
+    </tr>`;}).join('');
+    document.getElementById('myWdHistory').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px">No withdrawals yet</td></tr>';
+    // Update balance display
+    const bal=document.getElementById('wdBalance');
+    if(bal)bal.textContent=(UD?.coins||0).toLocaleString()+' COINS';
+  }catch(e){console.warn(e);}
+}
+window.loadMyDeposits=loadMyDeposits;
+window.loadMyWithdrawals=loadMyWithdrawals;
+</script>
+
+<!-- CHESS ENGINE -->
+<script>
+const GLYPH={wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};
+const VAL={K:20000,Q:900,R:500,B:330,N:320,P:100};
+const PST_P=[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0];
+function R(i){return Math.floor(i/8)}function C(i){return i%8}function IB(r,c){return r>=0&&r<8&&c>=0&&c<8}function OPP(c){return c==='w'?'b':'w'}function IDX(r,c){return r*8+c}
+function mkB(){const b=Array(64).fill(null);const br=['R','N','B','Q','K','B','N','R'];for(let c=0;c<8;c++){b[c]={c:'b',n:br[c]};b[8+c]={c:'b',n:'P'};b[48+c]={c:'w',n:'P'};b[56+c]={c:'w',n:br[c]};}return b;}
+function pseudo(i,b,ep,cr){const p=b[i];if(!p)return[];const mvs=[],r=R(i),c=C(i),col=p.c,en=OPP(col);const sl=(dr,dc)=>{let rr=r+dr,cc=c+dc;while(IB(rr,cc)){const t=b[IDX(rr,cc)];if(t){if(t.c===en)mvs.push({f:i,t:IDX(rr,cc)});break;}mvs.push({f:i,t:IDX(rr,cc)});rr+=dr;cc+=dc;}};
+if(p.n==='P'){const d=col==='w'?-1:1,sr=col==='w'?6:1;if(IB(r+d,c)&&!b[IDX(r+d,c)]){mvs.push({f:i,t:IDX(r+d,c),pro:r+d===0||r+d===7});if(r===sr&&!b[IDX(r+d*2,c)])mvs.push({f:i,t:IDX(r+d*2,c),dbl:1});}[-1,1].forEach(dc=>{if(IB(r+d,c+dc)){const t=b[IDX(r+d,c+dc)];if(t&&t.c===en)mvs.push({f:i,t:IDX(r+d,c+dc),pro:r+d===0||r+d===7});if(ep===IDX(r+d,c+dc))mvs.push({f:i,t:ep,ep:1});}});}
+else if(p.n==='N'){[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>{if(IB(r+dr,c+dc)){const t=b[IDX(r+dr,c+dc)];if(!t||t.c===en)mvs.push({f:i,t:IDX(r+dr,c+dc)});}});}
+else if(p.n==='B'){[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([d,dc])=>sl(d,dc));}
+else if(p.n==='R'){[[-1,0],[1,0],[0,-1],[0,1]].forEach(([d,dc])=>sl(d,dc));}
+else if(p.n==='Q'){[[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]].forEach(([d,dc])=>sl(d,dc));}
+else if(p.n==='K'){[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dr,dc])=>{if(IB(r+dr,c+dc)){const t=b[IDX(r+dr,c+dc)];if(!t||t.c===en)mvs.push({f:i,t:IDX(r+dr,c+dc)});}});const br=col==='w'?7:0;if(r===br&&c===4){if(cr[col+'K']&&!b[IDX(br,5)]&&!b[IDX(br,6)])mvs.push({f:i,t:IDX(br,6),cas:'K'});if(cr[col+'Q']&&!b[IDX(br,3)]&&!b[IDX(br,2)]&&!b[IDX(br,1)])mvs.push({f:i,t:IDX(br,2),cas:'Q'});}}
+return mvs;}
+function atk(sq,byC,b,ep,cr){for(let i=0;i<64;i++){const p=b[i];if(!p||p.c!==byC)continue;if(pseudo(i,b,ep,cr).some(m=>m.t===sq))return true;}return false;}
+function kng(col,b){for(let i=0;i<64;i++)if(b[i]&&b[i].c===col&&b[i].n==='K')return i;return-1;}
+function applyM(m,b,ep,cr){const nb=b.slice(),p=nb[m.f];nb[m.t]=p;nb[m.f]=null;const nc={...cr};let nep=null;if(m.ep)nb[IDX(R(m.f),C(m.t))]=null;if(m.dbl)nep=IDX((R(m.f)+R(m.t))/2,C(m.f));if(m.pro)nb[m.t]={c:p.c,n:'Q'};if(m.cas){const br=R(m.f);if(m.cas==='K'){nb[IDX(br,5)]=nb[IDX(br,7)];nb[IDX(br,7)]=null;}else{nb[IDX(br,3)]=nb[IDX(br,0)];nb[IDX(br,0)]=null;}}if(p.n==='K'){nc[p.c+'K']=0;nc[p.c+'Q']=0;}if(p.n==='R'){if(m.f===IDX(7,0))nc.wQ=0;if(m.f===IDX(7,7))nc.wK=0;if(m.f===IDX(0,0))nc.bQ=0;if(m.f===IDX(0,7))nc.bK=0;}return{b:nb,ep:nep,cr:nc};}
+function legal(i,b,ep,cr){const p=b[i];if(!p)return[];return pseudo(i,b,ep,cr).filter(m=>{if(m.cas){const br=R(m.f),d=m.cas==='K'?1:-1;if(atk(m.f,OPP(p.c),b,ep,cr))return false;if(atk(IDX(br,4+d),OPP(p.c),b,ep,cr))return false;}const{b:nb,ep:ne,cr:nc}=applyM(m,b,ep,cr);return!atk(kng(p.c,nb),OPP(p.c),nb,ne,nc);});}
+function allL(col,b,ep,cr){const a=[];for(let i=0;i<64;i++)if(b[i]&&b[i].c===col)a.push(...legal(i,b,ep,cr));return a;}
+function evl(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;let v=VAL[p.n];if(p.n==='P')v+=p.c==='w'?PST_P[i]:PST_P[63-i];s+=p.c==='w'?v:-v;}return s;}
+function mm(b,d,al,be,mx,ep,cr){const col=mx?'w':'b',mvs=allL(col,b,ep,cr);if(d===0||mvs.length===0){if(mvs.length===0){const k=kng(col,b);if(atk(k,OPP(col),b,ep,cr))return mx?-99999:99999;return 0;}return evl(b);}if(mx){let best=-Infinity;for(const m of mvs){const{b:nb,ep:ne,cr:nc}=applyM(m,b,ep,cr);best=Math.max(best,mm(nb,d-1,al,be,false,ne,nc));al=Math.max(al,best);if(be<=al)break;}return best;}else{let best=Infinity;for(const m of mvs){const{b:nb,ep:ne,cr:nc}=applyM(m,b,ep,cr);best=Math.min(best,mm(nb,d-1,al,be,true,ne,nc));be=Math.min(be,best);if(be<=al)break;}return best;}}
+function bestAI(b,d,ep,cr){const mvs=allL('b',b,ep,cr);if(!mvs.length)return null;let best=Infinity,bm=null;for(const m of mvs){const{b:nb,ep:ne,cr:nc}=applyM(m,b,ep,cr);const s=mm(nb,d-1,-Infinity,Infinity,true,ne,nc);if(s<best){best=s;bm=m;}}return bm;}
+
+function renderBoardEl(elId,brd,trn,selI,lm,lmv,ep,cr,flip){
+  const el=document.getElementById(elId);if(!el)return;el.innerHTML='';
+  for(let vi=0;vi<64;vi++){
+    const i=flip?63-vi:vi,r=R(i),c=C(i);
+    const sq=document.createElement('div');sq.className='sq '+((r+c)%2===0?'dark':'light');sq.dataset.i=i;
+    if(lmv&&(i===lmv.f||i===lmv.t))sq.classList.add('lmv');
+    if(i===selI)sq.classList.add('sel');
+    if(lm.includes(i))sq.classList.add(brd[i]?'lc':'lm');
+    if(brd[i]){const sp=document.createElement('span');sp.className='piece';sp.textContent=GLYPH[brd[i].c+brd[i].n];sq.appendChild(sp);}
+    sq.addEventListener('click',()=>el.dataset.clickHandler==='play'?playClick(i):homeClick(i));
+    el.appendChild(sq);
+  }
+}
+function setRankFile(rId,fId,flip){
+  const rc=document.getElementById(rId),fc=document.getElementById(fId);if(!rc||!fc)return;
+  rc.innerHTML='';fc.innerHTML='';
+  for(let r=0;r<8;r++){const sp=document.createElement('span');sp.textContent=flip?r+1:8-r;rc.appendChild(sp);}
+  for(let c=0;c<8;c++){const sp=document.createElement('span');sp.textContent=flip?'hgfedcba'[c]:'abcdefgh'[c];fc.appendChild(sp);}
+}
+
+// HOME BOARD
+let hBrd=mkB(),hTurn='w',hSel=null,hLm=[],hLmv=null,hCr={wK:1,wQ:1,bK:1,bQ:1},hEp=null,hHist=[],hGO=false,hAI=true;
+function renderHome(){document.getElementById('hBoard').dataset.clickHandler='home';renderBoardEl('hBoard',hBrd,hTurn,hSel,hLm,hLmv,hEp,hCr,false);setRankFile('hRanks','hFiles',false);}
+function hCheckEnd(){const mvs=allL(hTurn,hBrd,hEp,hCr),k=kng(hTurn,hBrd),inC=atk(k,OPP(hTurn),hBrd,hEp,hCr);if(mvs.length===0){hGO=true;setSt('hSt',(hTurn==='w'?'Black':'White')+' wins by checkmate! ♛');}else if(inC){setSt('hSt',hTurn==='w'?'White is in check!':'Black is in check!');}else{setSt('hSt',hTurn==='w'&&hAI?'Your move (White)':hTurn==='w'?'White to move':'Black to move…');}return mvs.length===0;}
+function homeClick(i){if(hGO)return;const p=hBrd[i];if(hSel===null){if(!p||p.c!==hTurn)return;hSel=i;hLm=legal(i,hBrd,hEp,hCr).map(m=>m.t);renderHome();}else{if(i===hSel){hSel=null;hLm=[];renderHome();return;}if(p&&p.c===hTurn){hSel=i;hLm=legal(i,hBrd,hEp,hCr).map(m=>m.t);renderHome();return;}const mvs=legal(hSel,hBrd,hEp,hCr),mv=mvs.find(m=>m.t===i);if(mv)hDoMove(mv);else{hSel=null;hLm=[];renderHome();}}}
+function hDoMove(mv){hHist.push({b:hBrd.slice(),t:hTurn,s:hSel,l:hLm.slice(),lv:hLmv,cr:{...hCr},ep:hEp});const{b,ep:ne,cr:nc}=applyM(mv,hBrd,hEp,hCr);hBrd=b;hEp=ne;hCr=nc;hLmv=mv;hSel=null;hLm=[];hTurn=OPP(hTurn);renderHome();const ended=hCheckEnd();if(!ended&&hTurn==='b'&&hAI)setTimeout(()=>{const bm=bestAI(hBrd,2,hEp,hCr);if(bm)hDoMove(bm);},400);}
+window.resetHomeGame=()=>{hBrd=mkB();hTurn='w';hSel=null;hLm=[];hLmv=null;hCr={wK:1,wQ:1,bK:1,bQ:1};hEp=null;hHist=[];hGO=false;renderHome();setSt('hSt','White to move — click a piece to start');};
+window.homeUndo=()=>{if(!hHist.length)return;const h=hHist.pop();hBrd=h.b;hTurn=h.t;hSel=h.s;hLm=h.l;hLmv=h.lv;hCr=h.cr;hEp=h.ep;hGO=false;renderHome();hCheckEnd();};
+window.toggleHomeAI=()=>{hAI=!hAI;document.getElementById('aiBtn').textContent='AI: '+(hAI?'ON':'OFF');if(hAI&&hTurn==='b'&&!hGO)setTimeout(()=>{const bm=bestAI(hBrd,2,hEp,hCr);if(bm)hDoMove(bm);},400);};
+
+// PLAY BOARD
+let pBrd=mkB(),pTurn='w',pSel=null,pLm=[],pLmv=null,pCr={wK:1,wQ:1,bK:1,bQ:1},pEp=null,pHist=[];
+window._pMoveHist=[];window._pGameOver=false;window._playMode='ai';window._playColor='w';
+function renderPlay(){document.getElementById('pBoard').dataset.clickHandler='play';renderBoardEl('pBoard',pBrd,pTurn,pSel,pLm,pLmv,pEp,pCr,window._playColor==='b');setRankFile('pRanks','pFiles',window._playColor==='b');}
+function pCheckEnd(){const mvs=allL(pTurn,pBrd,pEp,pCr),k=kng(pTurn,pBrd),inC=atk(k,OPP(pTurn),pBrd,pEp,pCr);if(mvs.length===0){window._pGameOver=true;if(inC){setSt('pSt',(pTurn==='w'?'Black':'White')+' wins by checkmate!');if(window._playMode==='ai'){setTimeout(()=>{document.getElementById('goIcon').textContent=pTurn!==window._playColor?'♛':'♚';document.getElementById('goTitle').textContent=pTurn!==window._playColor?'You Win!':'You Lose!';document.getElementById('goMsg').textContent=pTurn!==window._playColor?'Congratulations!':'Better luck next time.';document.getElementById('goModal').classList.add('show');},400);}return{status:'checkmate',winner:OPP(pTurn)};}else{setSt('pSt','Stalemate — Draw!');return{status:'draw',winner:null};}}if(inC)setSt('pSt',(pTurn==='w'?'White':'Black')+' in check!');else setSt('pSt',pTurn==='w'?'White to move':'Black to move');return null;}
+function playClick(i){if(window._pGameOver)return;if((window._playMode==='friend'||window._playMode==='online')&&pTurn!==window._playColor)return;const p=pBrd[i];if(pSel===null){if(!p||p.c!==pTurn)return;pSel=i;pLm=legal(i,pBrd,pEp,pCr).map(m=>m.t);renderPlay();}else{if(i===pSel){pSel=null;pLm=[];renderPlay();return;}if(p&&p.c===pTurn){pSel=i;pLm=legal(i,pBrd,pEp,pCr).map(m=>m.t);renderPlay();return;}const mvs=legal(pSel,pBrd,pEp,pCr),mv=mvs.find(m=>m.t===i);if(mv)pDoMove(mv);else{pSel=null;pLm=[];renderPlay();}}}
+async function pDoMove(mv){pHist.push({b:pBrd.slice(),t:pTurn,s:pSel,l:pLm.slice(),lv:pLmv,cr:{...pCr},ep:pEp});const{b,ep:ne,cr:nc}=applyM(mv,pBrd,pEp,pCr);pBrd=b;pEp=ne;pCr=nc;pLmv=mv;pSel=null;pLm=[];pTurn=OPP(pTurn);window._pMoveHist.push(mv);updMvList();renderPlay();const ended=pCheckEnd();
+  if((window._playMode==='friend'||window._playMode==='match')&&window._gameCode){try{const gref=window._ref(window._rtdb,`games/${window._gameCode}`);const mArr=window._pMoveHist.map(m=>JSON.stringify(m));const upd={moves:mArr};if(ended)Object.assign(upd,{status:ended.status,winner:ended.winner});await window._update(gref,upd);}catch(e){console.warn('sync',e);}}
+  if(!ended&&window._playMode==='ai'&&pTurn==='b'){setSt('pSt','AI thinking…');const depth=parseInt(document.getElementById('aiDiff').value)||2;setTimeout(()=>{const bm=bestAI(pBrd,depth,pEp,pCr);if(bm)pDoMove(bm);},500);}
+}
+function syncFromMoves(movesArr){resetPlayBrdState();movesArr.forEach(ms=>{let m;try{m=typeof ms==='string'?JSON.parse(ms):ms;}catch{return;}const{b,ep:ne,cr:nc}=applyM(m,pBrd,pEp,pCr);pBrd=b;pEp=ne;pCr=nc;pLmv=m;pTurn=OPP(pTurn);window._pMoveHist.push(m);});pSel=null;pLm=[];renderPlay();pCheckEnd();updMvList();}
+function resetPlayBrdState(){pBrd=mkB();pTurn='w';pSel=null;pLm=[];pLmv=null;pCr={wK:1,wQ:1,bK:1,bQ:1};pEp=null;pHist=[];window._pMoveHist=[];window._pGameOver=false;}
+function updMvList(){const box=document.getElementById('pMvList');if(!box)return;box.innerHTML='';window._pMoveHist.forEach((m,i)=>{const d=document.createElement('div');const sq=x=>'abcdefgh'[C(x)]+(8-R(x));d.className=i%2===0?'mv-w':'mv-b';d.innerHTML=`${i%2===0?`<span class="mv-n">${Math.floor(i/2)+1}.</span>`:''}${sq(m.f)}${sq(m.t)}${m.pro?'=Q':''}`;box.appendChild(d);});box.scrollTop=box.scrollHeight;}
+window.resetPlayGame=()=>{resetPlayBrdState();setSt('pSt','Choose a mode →');renderPlay();updMvList();document.getElementById('chatPanel').style.display='none';window._leaveGame?.();};
+window.undoPlayMove=()=>{if(!pHist.length)return;if(window._playMode!=='ai'){window.showToast('Cannot undo in online game','err');return;}const h=pHist.pop();pBrd=h.b;pTurn=h.t;pSel=h.s;pLm=h.l;pLmv=h.lv;pCr=h.cr;pEp=h.ep;window._pGameOver=false;window._pMoveHist.pop();updMvList();renderPlay();pCheckEnd();};
+window.startAIGame=()=>{
+  const col=document.getElementById('aiCol').value,myC=col==='r'?(Math.random()<.5?'w':'b'):col;
+  window._playMode='ai';window._playColor=myC;resetPlayBrdState();renderPlay();
+  document.getElementById('meName').textContent='You ('+(myC==='w'?'White':'Black')+')';
+  document.getElementById('oppName').textContent='AI ('+(myC==='w'?'Black':'White')+')';
+  document.getElementById('oppDot').style.display='none';document.getElementById('chatPanel').style.display='none';
+  setSt('pSt',myC==='w'?'Your move (White)':'AI moves first…');
+  if(myC==='b'){setTimeout(()=>{const bm=bestAI(pBrd,parseInt(document.getElementById('aiDiff').value)||2,pEp,pCr);if(bm)pDoMove(bm);},600);}
+  window.showToast('AI game started!');
+};
+window.switchMode=(m,btn)=>{window._playMode=m;document.querySelectorAll('.mt').forEach(t=>t.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.mc').forEach(c=>c.classList.remove('active'));document.getElementById('mc-'+m).classList.add('active');};
+
+// SPEED SELECTOR
+const SPEED_TC={ultrabullet:30,bullet:60,blitz:180,rapid:600,classical:3600};
+window.selectSpeed=(card)=>{
+  document.querySelectorAll('.speed-card').forEach(c=>c.classList.remove('active'));
+  card.classList.add('active');
+  const mode=card.dataset.mode;
+  const tc=SPEED_TC[mode]||600;
+  const mtcEl=document.getElementById('mtc'),ftcEl=document.getElementById('ftc');
+  if(mtcEl){const opt=[...mtcEl.options].find(o=>parseInt(o.value)===tc);if(opt)mtcEl.value=opt.value;}
+  if(ftcEl){const opt=[...ftcEl.options].find(o=>parseInt(o.value)===tc);if(opt)ftcEl.value=opt.value;}
+};
+window.showPlayMode=(mode)=>{
+  const card=document.querySelector(`[data-mode="${mode}"]`);
+  if(card)selectSpeed(card);
+  showPage('play');
+};
+
+// MINI BOARDS — 12 unique themes
+const NAMES_W=['KingMosin','DubaiKnight','GoldBishop','BlitzKing','QueenGambit','NightRider','PawnStorm','TacticalFox'];
+const NAMES_B=['SilverRook','CastleRush','EndgameWiz','PinAndFork','ZugzwangK','BishopPair','GrandPatzer','DesertKnight'];
+
+// Each theme: [darkSquare, lightSquare, borderAccent, labelColor]
+const BOARD_THEMES=[
+  ['#769656','#eeeed2','rgba(118,150,86,.8)','#eeeed2'],    // 0 Classic chess (green/cream)
+  ['rgb(92,58,30)','rgb(200,169,126)','rgba(200,169,126,.7)','rgb(200,169,126)'],  // 1 Walnut brown RGB
+  ['#111111','#ffffff','rgba(255,255,255,.6)','#ffffff'],    // 2 Black & White (swapped from 8)
+  ['#6e2d00','#e67e22','rgba(230,126,34,.6)','#e67e22'],    // 3 Burnt orange (swapped from 9)
+  ['#6e0d0d','#c0392b','rgba(192,57,43,.6)','#e05050'],     // 4 Crimson red
+  ['#1a2030','#4a6080','rgba(74,96,128,.6)','#8aaad4'],     // 5 Midnight slate
+  ['#5c4a00','#c9a82a','rgba(201,168,42,.6)','#f0d060'],    // 6 Gold luxury
+  ['#6e0d3a','#c0395a','rgba(192,57,90,.6)','#e06080'],     // 7 Rose pink
+  ['#3a0d6e','#9b59b6','rgba(155,89,182,.6)','#b07fe0'],    // 8 Royal purple (swapped from 2)
+  ['#1a5c2a','#4caf72','rgba(76,175,114,.6)','#4caf72'],    // 9 Forest green (swapped from 3)
+  ['#1a0d5c','#5b6dd4','rgba(91,109,212,.6)','#7b8df5'],    // 10 Indigo neon
+  ['#3a4a00','#8aaa20','rgba(138,170,32,.6)','#aad430'],    // 11 Olive earth
+];
+
+function fakeBoardPos(){const b=Array(64).fill(null);const br=['R','N','B','Q','K','B','N','R'];for(let c=0;c<8;c++){b[c]={c:'b',n:br[c]};b[8+c]={c:'b',n:'P'};b[48+c]={c:'w',n:'P'};b[56+c]={c:'w',n:br[c]};}let turn='w',ep=null,cr={wK:1,wQ:1,bK:1,bQ:1};for(let i=0;i<5+Math.floor(Math.random()*20);i++){const mvs=allL(turn,b,ep,cr);if(!mvs.length)break;const m=mvs[Math.floor(Math.random()*mvs.length)];const{b:nb,ep:ne,cr:nc}=applyM(m,b,ep,cr);b.splice(0,64,...nb);ep=ne;cr=nc;turn=OPP(turn);}return b;}
+
+function buildMiniBoard(container,themeIdx){
+  const pos=fakeBoardPos();
+  const wp=NAMES_W[Math.floor(Math.random()*NAMES_W.length)];
+  const bp=NAMES_B[Math.floor(Math.random()*NAMES_B.length)];
+  const r1=1100+Math.floor(Math.random()*1400),r2=1100+Math.floor(Math.random()*1400);
+  const [darkCol,lightCol,accent,labelColor]=BOARD_THEMES[(themeIdx)%12];
+
+  let labelText=wp+' vs '+bp;
+
+  const wrap=document.createElement('div');
+  wrap.className='mini-board-wrap';
+  wrap.style.borderColor=accent;
+
+  const label=document.createElement('div');
+  label.className='mini-label';
+  label.style.color=labelColor;
+  label.style.fontSize='10px';
+  label.textContent=labelText;
+
+  const sub=document.createElement('div');
+  sub.className='mini-sub';
+  sub.textContent=r1+' · '+r2+' · Live';
+
+  const mb=document.createElement('div');
+  mb.className='mini-board';
+  mb.style.borderColor=accent;
+
+  for(let i=0;i<64;i++){
+    const r=R(i),c=C(i);
+    const sq=document.createElement('div');
+    sq.className='mini-sq';
+    // Apply color directly via inline style — no CSS can override this
+    sq.style.background=(r+c)%2===0 ? darkCol : lightCol;
+    if(pos[i]){
+      const sp=document.createElement('span');
+      sp.className='mini-piece';
+      sp.textContent=GLYPH[pos[i].c+pos[i].n];
+      if(pos[i].c==='w'){
+        // White pieces: pure white with thick black outline
+        sp.style.cssText='color:#ffffff;text-shadow:0 0 3px #000,0 0 3px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;';
+      } else {
+        // Black pieces: pure black with white outline — on white squares use stronger contrast
+        const onLight=((R(i)+C(i))%2!==0);
+        sp.style.cssText=onLight
+          ?'color:#111111;text-shadow:1px 1px 0 rgba(255,255,255,.8),-1px -1px 0 rgba(255,255,255,.8);'
+          :'color:#000000;text-shadow:0 0 3px #fff,1px 1px 0 rgba(255,255,255,.6),-1px -1px 0 rgba(255,255,255,.6);';
+      }
+      sq.appendChild(sp);
+    }
+    mb.appendChild(sq);
+  }
+  wrap.appendChild(label);wrap.appendChild(mb);wrap.appendChild(sub);container.appendChild(wrap);
+}
+function buildAllMiniBoards(){
+  const gold=document.getElementById('rowGold');if(gold){gold.innerHTML='';for(let i=0;i<4;i++)buildMiniBoard(gold,i);}
+  const silver=document.getElementById('rowSilver');if(silver){silver.innerHTML='';for(let i=4;i<8;i++)buildMiniBoard(silver,i);}
+  const bronze=document.getElementById('rowCopper');if(bronze){bronze.innerHTML='';for(let i=8;i<12;i++)buildMiniBoard(bronze,i);}
+}
+
+// UTILITY — defined early so Firebase module can call window.showToast
+function setSt(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg;}
+function showToast(msg,type){const t=document.createElement('div');t.className='toast'+(type==='err'?' err':'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.classList.add('show'),10);setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),300);},3500);}
+window.showToast=showToast;
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+window.closeModal=closeModal;
+
+// SIDEBAR
+window.toggleSidebar=()=>{
+  const sb=document.getElementById('sidebar');
+  sb.classList.toggle('collapsed');
+  document.querySelector('.sb-toggle-btn').textContent=sb.classList.contains('collapsed')?'▶':'◀';
+};
+window.toggleSbSub=(id,el)=>{
+  const sub=document.getElementById(id);
+  sub.classList.toggle('open');
+  el.classList.toggle('open');
+};
+
+// TOURNAMENT TABS
+window.showTournSection=(section,btnEl)=>{
+  showPage('tournament');
+  document.querySelectorAll('.tourn-section').forEach(s=>s.classList.remove('active'));
+  const sec=document.getElementById('ts-'+section);if(sec)sec.classList.add('active');
+  if(btnEl){document.querySelectorAll('.tourn-tab').forEach(t=>t.classList.remove('active'));btnEl.classList.add('active');}
+};
+
+// PAGE NAV — Play & Arena require login
+window.showPage=(id)=>{
+  if((id==='play'||id==='tournament')&&!window._CU){
+    window.showToast('Please login to play!','err');
+    window.openAuth('login');
+    return;
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById(id+'Page');if(pg)pg.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.sb-item').forEach(a=>a.classList.remove('active'));
+  const map={home:'Home',play:'Play 1v1',tournament:'Tournament',stats:'Stats',chat:'Live Chat',profile:'Profile',language:'Language',theme:'Board Theme'};
+  document.querySelectorAll('.sb-item').forEach(a=>{if(a.textContent.trim().startsWith(map[id]||'__'))a.classList.add('active');});
+  if(id==='play'&&document.getElementById('pBoard').children.length===0)renderPlay();
+  if(id==='stats'){if(typeof refreshStatsPage==='function')refreshStatsPage();if(typeof buildTierTable==='function')buildTierTable();}
+  if(id==='profile'){if(typeof loadProfilePage==='function')loadProfilePage();if(typeof buildAwards==='function')buildAwards();}
+  if(id==='theme'){buildThemePicker();}
+  if(id==='deposit'){if(typeof loadMyDeposits==='function')loadMyDeposits();}
+  if(id==='withdrawal'){if(typeof loadMyWithdrawals==='function')loadMyWithdrawals();}
+};
+window.scrollToSection=(sel)=>{showPage('home');setTimeout(()=>{const el=document.querySelector(sel);if(el)el.scrollIntoView({behavior:'smooth'});},100);};
+
+// ── LEGAL PAGES ──
+const LEGAL_CONTENT={
+  terms:{
+    title:'Terms & Conditions',
+    body:`<h3 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:12px">Welcome to ChessWin7</h3>
+<p>By accessing or using ChessWin7, you agree to comply with these Terms & Conditions.</p>
+<br>
+<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Skill-Based Platform</h4>
+<p>ChessWin7 is a skill-based gaming platform. All game results, tournament outcomes, wins, and losses depend entirely on the player's skill, strategy, decision-making, and performance.</p>
+<br>
+<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Deposits & Transfers</h4>
+<p>Users are responsible for ensuring that deposits and transfers are completed correctly. If a transfer does not reach the company's designated account, the user remains liable for that amount.</p>
+<br>
+<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Tournament & Match Fees</h4>
+<p>ChessWin7 charges a platform fee of <span style="color:var(--gold)">5%</span> from the total prize pool.</p>
+<p style="margin-top:6px;background:var(--surface2);padding:10px 14px;border-radius:8px;border-left:3px solid var(--gold)">Example: 5 USDT + 5 USDT = 10 USDT pool. Winner receives <strong style="color:var(--gold)">9.50 USDT</strong> after the 5% fee deduction.</p>
+<br>
+<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Fair Play</h4>
+<p>Cheating, hacking, bots, collusion, or fraudulent activity may result in suspension or permanent ban.</p>
+<br>
+<h4 style="font-family:'Cinzel',serif;color:var(--text);margin-bottom:8px">Modifications</h4>
+<p>ChessWin7 reserves the right to update these terms at any time.</p>`
+  },
+  faq:{
+    title:'FAQ — Frequently Asked Questions',
+    body:`
+<div style="display:flex;flex-direction:column;gap:16px">
+${[
+['What is ChessWin7?','A skill-based online chess platform.'],
+['Is ChessWin7 based on luck?','No. Results depend entirely on player skill and performance.'],
+['What is the coin value?','1 USDT = 1 COIN'],
+['What is the minimum deposit?','10 COINS'],
+['How are winnings calculated?','A 5% platform fee is deducted from the prize pool before winnings are distributed.'],
+['What happens if my transfer is stuck?','If a transfer does not successfully reach the company\'s account or wallet, the user remains responsible for that amount.'],
+['Can I play tournaments?','Yes, subject to availability.'],
+['Can my account be suspended?','Yes, for cheating, hacking, bot usage, or fraudulent activity.'],
+].map(([q,a])=>`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 18px"><div style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold);margin-bottom:6px">${q}</div><div style="font-size:14px;color:var(--muted)">${a}</div></div>`).join('')}
+</div>`
+  },
+  about:{
+    title:'About Us',
+    body:`<div style="text-align:center;margin-bottom:24px"><div style="font-size:52px">♛</div><h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:20px;margin-top:10px">Welcome to ChessWin7</h3></div>
+<p>ChessWin7 is a skill-based online chess platform built for players who enjoy competition, strategy, and fair gameplay. Our mission is to provide a secure and engaging environment where players can challenge opponents, participate in tournaments, and test their chess skills.</p>
+<br>
+<p>Every match is decided by player skill, decision-making, and chess knowledge. We are committed to fair play, transparency, and providing an excellent chess experience for our community.</p>
+<br>
+<div style="text-align:center;margin-top:20px;padding:20px;background:var(--surface2);border:1px solid var(--gold-dark);border-radius:12px">
+  <span style="font-family:'Cinzel',serif;font-size:15px;color:var(--gold);letter-spacing:.1em">Play Smart. Play Fair. Win with Skill.</span>
+</div>`
+  }
+};
+window.showLegalPage=(key)=>{
+  const d=LEGAL_CONTENT[key];if(!d)return;
+  document.getElementById('legalTitle').textContent=d.title;
+  document.getElementById('legalBody').innerHTML=d.body;
+  document.getElementById('legalModal').classList.add('show');
+};
+window.closeLegal=()=>document.getElementById('legalModal').classList.remove('show');
+
+// ── LANGUAGE SELECTOR ──
+const LANG_NAMES={en:'English',hi:'Hindi',ko:'Korean',ja:'Japanese',zh:'Chinese',fr:'French',es:'Spanish',id:'Indonesian',de:'German',ur:'Urdu',ru:'Russian'};
+let _currentLang='en';
+window.selectLang=(card,lang)=>{
+  document.querySelectorAll('.lang-card').forEach(c=>c.classList.remove('active'));
+  card.classList.add('active');
+  _currentLang=lang;
+  document.getElementById('langSelected').textContent=LANG_NAMES[lang]||lang;
+  // Also sync chat language selector if on chat page
+  const chatLang=document.getElementById('chatLang');
+  if(chatLang)chatLang.value=lang;
+  window.showToast('Language set to '+LANG_NAMES[lang],'');
+};
+
+// ── BOARD THEME PICKER ──
+const THEME_NAMES=['Classic Green','Walnut Brown','Black & White','Burnt Orange','Crimson Red','Midnight Slate','Gold Luxury','Rose Pink','Royal Purple','Forest Green','Indigo Neon','Olive Earth'];
+let _selectedTheme=0;
+
+function buildThemePicker(){
+  const grid=document.getElementById('themePickerGrid');
+  if(!grid)return;
+  grid.innerHTML='';
+  BOARD_THEMES.forEach(([dark,light,accent,lc],i)=>{
+    const card=document.createElement('div');
+    card.className='theme-pick-card'+(i===_selectedTheme?' active':'');
+    card.onclick=()=>applyBoardTheme(i);
+    // Mini 4x4 preview board
+    const previewBoard=document.createElement('div');
+    previewBoard.className='theme-pick-board';
+    for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+      const sq=document.createElement('div');
+      sq.className='theme-pick-sq';
+      sq.style.background=(r+c)%2===0?dark:light;
+      previewBoard.appendChild(sq);
+    }
+    const name=document.createElement('div');
+    name.className='theme-pick-name';
+    name.textContent=THEME_NAMES[i]||'Theme '+(i+1);
+    card.appendChild(previewBoard);
+    card.appendChild(name);
+    grid.appendChild(card);
+  });
+}
+
+window.applyBoardTheme=(idx)=>{
+  _selectedTheme=idx;
+  const [dark,light]=BOARD_THEMES[idx];
+  // Apply to main hero board squares
+  document.querySelectorAll('#hBoard .sq').forEach(sq=>{
+    const r=parseInt(sq.dataset.i/8),c=sq.dataset.i%8;
+    sq.style.background=(r+c)%2===0?dark:light;
+  });
+  // Apply to play board squares
+  document.querySelectorAll('#pBoard .sq').forEach(sq=>{
+    const r=parseInt(sq.dataset.i/8),c=sq.dataset.i%8;
+    sq.style.background=(r+c)%2===0?dark:light;
+  });
+  // Update CSS variables for re-renders
+  window._themeDark=dark;window._themeLight=light;
+  // Refresh boards to apply theme
+  renderHome();renderPlay();
+  // Update picker UI
+  document.querySelectorAll('.theme-pick-card').forEach((c,i)=>c.classList.toggle('active',i===idx));
+  document.getElementById('themeSelected').textContent=THEME_NAMES[idx]||'Theme '+(idx+1);
+  window.showToast('Theme set to '+THEME_NAMES[idx]);
+};
+
+// Override renderBoardEl to use selected theme colors
+const _origRenderBoardEl=renderBoardEl;
+function renderBoardElThemed(elId,brd,trn,selI,lm,lmv,ep,cr,flip){
+  _origRenderBoardEl(elId,brd,trn,selI,lm,lmv,ep,cr,flip);
+  if(window._themeDark&&window._themeLight){
+    document.querySelectorAll('#'+elId+' .sq').forEach(sq=>{
+      const idx=parseInt(sq.dataset.i);
+      const r=Math.floor(idx/8),c=idx%8;
+      const isDark=(r+c)%2===0;
+      if(!sq.classList.contains('sel')&&!sq.classList.contains('lmv')){
+        sq.style.background=isDark?window._themeDark:window._themeLight;
+      }
+    });
+  }
+}
+// Monkey-patch renderBoardEl globally
+window.renderBoardEl=renderBoardElThemed;
+
+// Scroll reveal
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// INIT
+renderHome();
+renderPlay();
+buildAllMiniBoards();
+buildThemePicker();
+const fakeT=[{username:'KingMosin',rating:2450,wins:312,coins:98000},{username:'DubaiKnight',rating:2380,wins:287,coins:76000},{username:'GoldBishop',rating:2315,wins:251,coins:62000},{username:'SilverRook99',rating:2290,wins:234,coins:48500},{username:'PawnStorm',rating:2241,wins:198,coins:37200},{username:'BlitzKing_AE',rating:2200,wins:187,coins:33400},{username:'QueenGambit7',rating:2188,wins:175,coins:29800},{username:'NightRider88',rating:2155,wins:162,coins:26500},{username:'CastleRush',rating:2130,wins:154,coins:24100},{username:'OpeningMaestro',rating:2105,wins:143,coins:21800},{username:'TacticalFox',rating:2090,wins:138,coins:20200},{username:'EndgameWizard',rating:2077,wins:132,coins:18700},{username:'PinAndFork',rating:2060,wins:125,coins:17400},{username:'SicilianDragon',rating:2044,wins:119,coins:16100},{username:'FianchettoPro',rating:2031,wins:112,coins:14900},{username:'ZugzwangKing',rating:2018,wins:107,coins:13800},{username:'BishopPair',rating:2002,wins:101,coins:12700},{username:'RookLifter',rating:1988,wins:96,coins:11600},{username:'MateIn3',rating:1975,wins:91,coins:10700},{username:'GrandPatzer',rating:1960,wins:87,coins:9800}];
+(function bt(players){const medals=['🥇','🥈','🥉'];const items=players.map((p,i)=>`<div class="tick-item"><span class="tick-medal">${medals[i]||'♟'}</span><span class="tick-rank">#${i+1}</span><span class="tick-name">${p.username}</span><span class="tick-rating">⭐ ${p.rating}</span><span class="tick-coins">🪙 ${p.coins.toLocaleString()}</span></div>`).join('');document.getElementById('tickerTrack').innerHTML=items+items;})(fakeT);
+window._fakeT=fakeT;
+setTimeout(()=>{
+  if(typeof startAnimatedLB==='function')startAnimatedLB(fakeT);
+  if(typeof loadLB==='function')loadLB();
+},500);
+</script>
+</body>
+</html>
