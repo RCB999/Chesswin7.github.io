@@ -244,12 +244,12 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 .badge-rejected{color:var(--red);font-size:11px;font-weight:700}
 
 /* THEME PICKER */
-.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px}
-.theme-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;text-align:center;transition:all .2s}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px}
+.theme-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:center;transition:all .2s}
 .theme-card:hover,.theme-card.active{border-color:var(--accent)}
-.theme-preview{display:grid;grid-template-columns:repeat(4,1fr);height:60px;border-radius:4px;overflow:hidden;margin-bottom:8px}
-.theme-sq{flex:1}
-.theme-name{font-size:11px;font-weight:700;color:var(--muted)}
+.theme-preview{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);height:80px;border-radius:6px;overflow:hidden;margin-bottom:10px}
+.theme-sq{width:100%;height:100%}
+.theme-name{font-size:12px;font-weight:700;color:var(--muted)}
 .theme-card.active .theme-name{color:var(--accent)}
 
 
@@ -471,12 +471,14 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   .hero-btns .btn{flex:1;min-width:120px;text-align:center}
 
   /* CHESS BOARD — home hero */
-  .board-wrap{width:100%}
-  .chessboard{grid-template-columns:repeat(8,min(9vw,44px))!important;grid-template-rows:repeat(8,min(9vw,44px))!important}
-  .sq{width:min(9vw,44px)!important;height:min(9vw,44px)!important}
-  .piece{font-size:min(5vw,24px)!important}
-  #h-ranks span{height:min(9vw,44px)!important}
-  #h-files span{width:min(9vw,44px)!important}
+  .board-wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+  .chessboard{grid-template-columns:repeat(8,min(9.5vw,46px))!important;grid-template-rows:repeat(8,min(9.5vw,46px))!important}
+  .sq{width:min(9.5vw,46px)!important;height:min(9.5vw,46px)!important}
+  .piece img{width:85%!important;height:85%!important}
+  #h-ranks span{height:min(9.5vw,46px)!important}
+  #h-files span{width:min(9.5vw,46px)!important}
+  /* Center the board flex wrapper inside hero */
+  .hero .board-wrap > div:first-child{justify-content:center}
 
   /* STATS BAR */
   .stats-bar{grid-template-columns:repeat(3,1fr)}
@@ -494,11 +496,13 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   /* ARENA CARDS */
   .cards-grid{grid-template-columns:1fr;gap:14px}
 
-  /* LEADERBOARD */
-  .lb-head{grid-template-columns:50px 1fr 90px 70px 0px 80px}
-  .lb-row{grid-template-columns:50px 1fr 90px 70px 0px 80px}
-  .lb-head span:nth-child(5),.lb-row div:nth-child(5){display:none}
-  .lb-head span,.lb-row div{padding:0 8px;font-size:11px}
+  /* LEADERBOARD — scrollable wrapper */
+  .lb-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .lb-head{grid-template-columns:44px 100px 90px 62px 50px 74px;min-width:420px}
+  .lb-row{grid-template-columns:44px 100px 90px 62px 50px 74px;min-width:420px}
+  .lb-head span{padding:10px 8px;font-size:10px}
+  .lb-row div{padding:0 8px;font-size:11px}
+  .lb-viewport{min-width:420px}
 
   /* SECTION PADDING */
   .section{padding:32px 16px}
@@ -560,10 +564,9 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   .stat-item{border-right:none;border-bottom:1px solid var(--border);padding:16px}
   .stat-item:last-child{border-bottom:none}
   .mini-row{grid-template-columns:1fr;gap:10px}
-  .lb-head{grid-template-columns:40px 1fr 80px 60px}
-  .lb-row{grid-template-columns:40px 1fr 80px 60px}
-  .lb-head span:nth-child(3),.lb-row div:nth-child(3),
-  .lb-head span:nth-child(5),.lb-row div:nth-child(5){display:none}
+  .lb-head{grid-template-columns:36px 90px 80px 56px 44px 66px;min-width:372px}
+  .lb-row{grid-template-columns:36px 90px 80px 56px 44px 66px;min-width:372px}
+  .lb-viewport{min-width:372px}
   .chessboard{grid-template-columns:repeat(8,min(11vw,38px))!important;grid-template-rows:repeat(8,min(11vw,38px))!important}
   .sq{width:min(11vw,38px)!important;height:min(11vw,38px)!important}
   #h-ranks span{height:min(11vw,38px)!important}
@@ -707,27 +710,34 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 
 <!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
-  <div class="sb-user" id="sb-user">
-    <div class="sb-avatar">♟</div>
-    <div>
-      <div class="sb-name" id="sb-name">—</div>
-      <div class="sb-tier" id="sb-tier">—</div>
+  <!-- FIX 1: Close button -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)">
+    <div class="sb-user" id="sb-user" style="padding:0;border:none;flex:1">
+      <div class="sb-avatar">♟</div>
+      <div>
+        <div class="sb-name" id="sb-name">—</div>
+        <div class="sb-tier" id="sb-tier">—</div>
+      </div>
     </div>
+    <button onclick="closeSidebar()" style="background:var(--surface2);border:1px solid var(--border2);color:var(--muted);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0" title="Close">✕</button>
   </div>
   <div class="sb-section">Main</div>
+  <!-- FIX 3: Home, Play, 1vs1 first, then Tournaments dropdown -->
   <div class="sb-link active" onclick="goPage('home',this)"><span class="sb-icon">🏠</span>Home</div>
   <div class="sb-link" onclick="goPage('play',this)"><span class="sb-icon">♟</span>Play</div>
+  <div class="sb-link" onclick="goTourney('1v1')"><span class="sb-icon">⚔️</span>1 vs 1</div>
   <div class="sb-link" onclick="toggleTournDrop(event,this)" id="sbTourn"><span class="sb-icon">🏆</span>Tournaments <span style="margin-left:auto;font-size:10px">▾</span></div>
   <div id="sbTournDrop" style="display:none;background:var(--surface2);border-left:3px solid var(--accent)">
-    <div class="sb-sub" onclick="goTourney('1v1')">⚔️ 1 vs 1</div>
     <div class="sb-sub" onclick="goTourney('swiss')">🔄 Swiss Tournament</div>
     <div class="sb-sub" onclick="goTourney('knockout')">🥊 Knockout (Elimination)</div>
     <div class="sb-sub" onclick="goTourney('double')">🏅 Double Elimination</div>
+    <!-- FIX 4: Arenas heading before Rapid -->
+    <div style="padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;border-top:1px solid var(--border);margin-top:4px">⚡ Arenas</div>
     <div class="sb-sub" onclick="goTourney('rapid')">⏱ Rapid Tournament</div>
     <div class="sb-sub" onclick="goTourney('blitz')">⚡ Blitz Tournament</div>
     <div class="sb-sub" onclick="goTourney('bullet')">🔫 Bullet Tournament</div>
     <div class="sb-sub" onclick="goTourney('ultra')">💨 Ultra Bullet Tournament</div>
-    <div style="padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase">Seasonal</div>
+    <div style="padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--accent2);text-transform:uppercase;border-top:1px solid var(--border);margin-top:4px">🌸 Seasonal</div>
     <div class="sb-sub" onclick="goTourney('spring')">🌸 Spring Open</div>
     <div class="sb-sub" onclick="goTourney('summer')">☀️ Summer Open</div>
     <div class="sb-sub" onclick="goTourney('autumn')">🍂 Autumn Open</div>
@@ -741,14 +751,12 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   <div class="sb-link" onclick="goPage('stats',this)"><span class="sb-icon">📊</span>Stats</div>
   <div class="sb-link" onclick="goPage('profile',this)"><span class="sb-icon">👤</span>Profile</div>
   <div class="sb-link" onclick="goPage('theme',this)"><span class="sb-icon">🎨</span>Board Theme</div>
-  <div class="sb-link" onclick="doLogout()"><span class="sb-icon">🚪</span>Logout</div>
+  <!-- FIX 2: No logout button in sidebar -->
   <div class="sb-section">More</div>
-  <!-- LANGUAGE SELECTOR IN SIDEBAR -->
   <div class="sb-lang-wrap">
     <div class="sb-section" style="padding-top:0;padding-bottom:6px">🌐 Language</div>
     <div class="sb-lang-list" id="sbLangGrid"></div>
   </div>
-  <!-- LIVE SUPPORT IN SIDEBAR -->
   <div class="sb-section" style="margin-top:4px">Support</div>
   <div class="sb-support-btn" onclick="openSupport()">
     <span class="sb-sup-dot"></span>
@@ -1495,6 +1503,10 @@ auth.onAuthStateChanged(function(user){
     loadLB();
   }
 });
+function closeSidebar(){
+  var sb=document.getElementById('sidebar');
+  if(sb)sb.classList.remove('show');
+}
 function toggleDrop(){var d=document.getElementById('pDrop');if(d)d.classList.toggle('open');}
 document.addEventListener('click',function(e){if(!e.target.closest('#pBtn'))document.getElementById('pDrop')&&document.getElementById('pDrop').classList.remove('open');});
 
