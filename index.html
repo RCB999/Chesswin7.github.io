@@ -94,20 +94,21 @@ header{position:sticky;top:0;z-index:100;height:60px;background:var(--surface);b
 .hero p{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:32px}
 .hero-btns{display:flex;gap:12px}
 
-/* STATS BAR */
+/* STATS BAR — change 7: aligned boxes */
 .stats-bar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stat-item{padding:32px 24px;text-align:center}
+.stat-item{padding:32px 24px;text-align:center;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
 .stat-val{font-size:40px;font-weight:900;color:var(--accent)}
 .stat-label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
 
-/* TICKER */
-.ticker{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap}
-.ticker-track{display:inline-flex;animation:ticker 20s linear infinite}
+/* TICKER — change 6: 45s speed, change 8: no side margin */
+.ticker{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap;margin:0}
+.ticker-track{display:inline-flex;animation:ticker 45s linear infinite}
 .ticker-track:hover{animation-play-state:paused}
 @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .tick-item{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-right:1px solid var(--border)}
 
-/* LEADERBOARD */
+/* LEADERBOARD — change 8: no side padding */
 .lb-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 .lb-head{display:grid;grid-template-columns:80px 1fr 140px 100px 80px 130px;background:var(--surface2);border-bottom:1px solid var(--border)}
 .lb-head span{padding:13px 16px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
@@ -130,8 +131,10 @@ header{position:sticky;top:0;z-index:100;height:60px;background:var(--surface);b
 .card-row .lbl{color:var(--muted)}
 .card-row .val{color:var(--accent);font-weight:700}
 
-/* SECTIONS */
+/* SECTIONS — change 8: no side padding for lb/mini/ticker sections */
 .section{padding:60px 48px}
+.section-full{padding:60px 0}
+.section-full .section-inner{padding:0 48px}
 .section-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .section h2{font-size:32px;font-weight:900;margin-bottom:32px}
 
@@ -156,17 +159,20 @@ header{position:sticky;top:0;z-index:100;height:60px;background:var(--surface);b
 .drop-item{padding:11px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);transition:background .15s}
 .drop-item:hover{background:var(--surface3)}
 
-/* MINI BOARDS */
-.mini-boards-section{padding:48px;background:var(--surface)}
+/* MINI BOARDS — change 8: no side padding, change 4: tier labels 15px, change 5: mini-label 13px margin-bottom 5px */
+.mini-boards-section{padding:48px 0;background:var(--surface)}
 .mini-boards-section h2{font-size:28px;font-weight:900;margin-bottom:8px;text-align:center}
 .mini-boards-section p{color:var(--muted);text-align:center;margin-bottom:36px}
+.mini-boards-inner{padding:0 48px}
+.mini-tier-label{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
 .mini-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
 .mini-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px;transition:all .2s}
 .mini-card:hover{border-color:var(--border2);transform:translateY(-2px)}
 .mini-board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:4px;overflow:hidden;margin-bottom:8px}
 .mini-sq{aspect-ratio:1}
 .mini-piece{font-size:clamp(6px,1.5vw,18px);display:flex;align-items:center;justify-content:center;width:100%;height:100%;line-height:1}
-.mini-label{font-size:11px;font-weight:700;text-align:center}
+/* change 5: 13px, margin-bottom 5px */
+.mini-label{font-size:13px;font-weight:700;text-align:center;margin-bottom:5px}
 .mini-sub{font-size:10px;color:var(--muted);text-align:center;margin-top:2px}
 
 /* FOOTER */
@@ -263,7 +269,8 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   .chessboard{grid-template-columns:repeat(8,40px);grid-template-rows:repeat(8,40px)}
   .sq{width:40px;height:40px}.piece{font-size:24px}
   .cards-grid{grid-template-columns:1fr}
-  .section,.mini-boards-section{padding:32px 20px}
+  .section,.mini-boards-section{padding:32px 0}
+  .mini-boards-inner{padding:0 16px}
   .play-layout{grid-template-columns:1fr}
   .page{padding:20px}
   .sidebar{display:none!important}
@@ -301,7 +308,6 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <a class="btn btn-o btn-sm" onclick="goPage('home')">Home</a>
     <a class="btn btn-o btn-sm" onclick="goPage('play')">Play</a>
     <a class="btn btn-o btn-sm" onclick="scrollToId('arena')">Arena</a>
-    <a class="btn btn-sm" style="background:transparent;color:#f0a500;font-weight:800" onclick="scrollToId('promotions')">🎁 Promotions</a>
   </nav>
   <div id="headerRight">
     <div style="display:flex;gap:8px">
@@ -371,29 +377,32 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     </div>
   </div>
 
-  <!-- STATS -->
+  <!-- STATS — change 7: aligned boxes (border-right via CSS) -->
   <div class="stats-bar">
     <div class="stat-item reveal"><div class="stat-val">50K+</div><div class="stat-label">Active Players</div></div>
     <div class="stat-item reveal"><div class="stat-val">25M</div><div class="stat-label">Coins Awarded</div></div>
     <div class="stat-item reveal"><div class="stat-val">1,200+</div><div class="stat-label">Tournaments Run</div></div>
   </div>
 
-  <!-- TICKER -->
+  <!-- TICKER — change 8: no margin/padding wrapper -->
   <div class="ticker">
     <div class="ticker-track" id="tickerTrack"></div>
   </div>
 
-  <!-- MINI BOARDS -->
+  <!-- MINI BOARDS — change 8: full width, inner padding only -->
   <div class="mini-boards-section">
-    <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:8px">Live Games</p>
-    <h2>Active Arenas</h2>
-    <p>Watch live positions from ongoing matches across all skill levels</p>
-    <p style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">♛ Gold Tier</p>
-    <div class="mini-row" id="rowGold"></div>
-    <p style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:24px 0 12px">♜ Silver Tier</p>
-    <div class="mini-row" id="rowSilver"></div>
-    <p style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#cd7f32;margin:24px 0 12px">♟ Bronze Tier</p>
-    <div class="mini-row" id="rowBronze"></div>
+    <div class="mini-boards-inner">
+      <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:8px">Live Games</p>
+      <h2>Active Arenas</h2>
+      <p>Watch live positions from ongoing matches across all skill levels</p>
+      <!-- change 4: tier label font-size 15px via .mini-tier-label -->
+      <p class="mini-tier-label" style="color:var(--accent);margin-top:24px">♛ Gold Tier</p>
+      <div class="mini-row" id="rowGold"></div>
+      <p class="mini-tier-label" style="color:var(--accent2);margin-top:24px">♜ Silver Tier</p>
+      <div class="mini-row" id="rowSilver"></div>
+      <p class="mini-tier-label" style="color:#cd7f32;margin-top:24px">♟ Bronze Tier</p>
+      <div class="mini-row" id="rowBronze"></div>
+    </div>
   </div>
 
   <!-- ARENA -->
@@ -425,41 +434,17 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     </div>
   </div>
 
-  <!-- LEADERBOARD -->
-  <div class="section" id="leaderboard" style="background:var(--surface)">
-    <p class="section-tag">Global Rankings</p>
-    <h2>Leaderboard</h2>
-    <div class="lb-wrap">
+  <!-- LEADERBOARD — change 8: section-full removes side padding -->
+  <div style="padding:60px 0;background:var(--surface)" id="leaderboard">
+    <div style="padding:0 48px">
+      <p class="section-tag">Global Rankings</p>
+      <h2 style="font-size:32px;font-weight:900;margin-bottom:32px">Leaderboard</h2>
+    </div>
+    <div class="lb-wrap" style="margin:0">
       <div class="lb-head">
         <span>Rank</span><span>Player</span><span>Tier</span><span>Rating</span><span>Wins</span><span style="text-align:right">Coins</span>
       </div>
       <div class="lb-viewport" id="lbViewport"></div>
-    </div>
-  </div>
-
-  <!-- PROMOTIONS -->
-  <div class="section" id="promotions">
-    <p class="section-tag">Exclusive Offers</p>
-    <h2>🎁 Promotions & Bonuses</h2>
-    <div class="cards-grid">
-      <div class="card reveal">
-        <div class="card-badge" style="background:var(--red);color:#fff">🔥 Hot</div><h3>1st Deposit Platinum</h3>
-        <div class="card-row"><span class="lbl">Bonus</span><span class="val">50% Extra</span></div>
-        <div class="card-row"><span class="lbl">Min Deposit</span><span class="val">10 USDT</span></div>
-        <button class="btn" style="width:100%" onclick="goPage('deposit')">Claim Now</button>
-      </div>
-      <div class="card reveal">
-        <div class="card-badge" style="background:#f0a500;color:#000">⭐ Popular</div><h3>2nd Deposit Queen</h3>
-        <div class="card-row"><span class="lbl">Bonus</span><span class="val">40% Extra</span></div>
-        <div class="card-row"><span class="lbl">Min Deposit</span><span class="val">25 USDT</span></div>
-        <button class="btn" style="width:100%" onclick="goPage('deposit')">Claim Now</button>
-      </div>
-      <div class="card reveal">
-        <div class="card-badge">Daily Login</div><h3>Daily Bonus</h3>
-        <div class="card-row"><span class="lbl">Reward</span><span class="val">50–200 COINS</span></div>
-        <div class="card-row"><span class="lbl">Streak Bonus</span><span class="val">Up to 5×</span></div>
-        <button class="btn" style="width:100%" id="dailyBtn" onclick="claimDaily()">🎁 Claim Daily</button>
-      </div>
     </div>
   </div>
 
@@ -470,7 +455,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <div id="faqList"></div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- FOOTER — change 1: removed skill-based and results lines -->
   <footer>
     <div class="logo" style="justify-content:center;margin-bottom:12px">♛ ChessWin7</div>
     <div class="footer-links">
@@ -478,8 +463,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
       <a onclick="showLegal('faq')">FAQ</a>
       <a onclick="showLegal('about')">About Us</a>
     </div>
-    <p>© 2026 ChessWin7 · Skill-based platform · 1 USDT = 1 COIN</p>
-    <p style="font-size:11px;margin-top:4px">Results depend entirely on player skill. Platform fee: 5%.</p>
+    <p>© 2026 ChessWin7</p>
   </footer>
 </div><!-- end home -->
 
@@ -836,7 +820,6 @@ function buildLB(players){
   var doubled=players.concat(players);
   doubled.forEach(function(p,i){vp.appendChild(makeRow(p,i%players.length));});
   vp.style.height=(players.length*ROW_H)+'px';
-  // Animate
   if(lbRaf)cancelAnimationFrame(lbRaf);
   lbY=0;
   var total=players.length*ROW_H;
@@ -863,16 +846,16 @@ function loadLB(){
 // TICKER
 function buildTicker(players){
   var medals=['🥇','🥈','🥉'];
-  var items=players.map(function(p,i){return'<div class="tick-item"><span>'+( medals[i]||'♟')+'</span><span style="font-weight:800;margin:0 4px">'+(p.u||p.username)+'</span><span style="color:var(--muted)">⭐ '+(p.r||p.rating||1200)+'</span><span style="color:var(--accent);margin-left:8px">🪙 '+((p.c||p.coins||0)).toLocaleString()+'</span></div>';}).join('');
+  var items=players.map(function(p,i){return'<div class="tick-item"><span>'+(medals[i]||'♟')+'</span><span style="font-weight:800;margin:0 4px">'+(p.u||p.username)+'</span><span style="color:var(--muted)">⭐ '+(p.r||p.rating||1200)+'</span><span style="color:var(--accent);margin-left:8px">🪙 '+((p.c||p.coins||0)).toLocaleString()+'</span></div>';}).join('');
   document.getElementById('tickerTrack').innerHTML=items+items;
 }
 
-// FAQ
+// FAQ — change 2: updated answer for bonuses question
 var FAQS=[
   ['What is ChessWin7?','A skill-based online chess platform where players compete and earn real USDT rewards.'],
   ['Is ChessWin7 based on luck?','No. Results depend entirely on player skill, strategy, and chess knowledge.'],
   ['What is the coin value?','1 USDT = 1 COIN on our platform.'],
-  ['Does ChessWin7 provide bonuses?','Yes! Welcome bonus (1000 coins), deposit bonuses (1st deposit 50%, 2nd 40%, 3rd 35%, 5th 45%), daily login bonus, and weekly leaderboard rewards.'],
+  ['Does ChessWin7 provide bonuses?','Yes! Welcome refil or loss bonuses are available to all players.'],
   ['What is the minimum deposit?','10 COINS (10 USDT).'],
   ['How are winnings calculated?','A 5% platform fee is deducted. Example: 10 USDT pool → winner gets 9.50 USDT.'],
   ['How do I withdraw?','Go to the Withdrawal page, enter amount and your USDT wallet address (TRC20/ERC20). Admin processes within 48 hours.'],
@@ -940,7 +923,7 @@ function openAuth(mode){
     '<input id="a-em" placeholder="Email" type="email" style="margin-bottom:10px">'+
     '<input id="a-pw" placeholder="Password" type="password" style="margin-bottom:16px" onkeydown="if(event.key===\'Enter\')doAuth()">'+
     '<div style="display:flex;gap:8px;margin-bottom:14px">'+
-      '<button class="btn" style="flex:1" onclick="doAuth()">'+( m==='signup'?'Create Account':'Sign In')+'</button>'+
+      '<button class="btn" style="flex:1" onclick="doAuth()">'+(m==='signup'?'Create Account':'Sign In')+'</button>'+
       '<button class="btn btn-o" style="flex:1" onclick="document.getElementById(\'authModal\').classList.remove(\'open\')">Cancel</button>'+
     '</div>'+
     '<div class="divider"><span>OR</span></div>'+
@@ -950,7 +933,6 @@ function openAuth(mode){
     '</button>'+
     '<div class="switch-link">'+(m==='signup'?'Already have an account? <a onclick="openAuth(\'login\')">Sign In</a>':'No account? <a onclick="openAuth(\'signup\')">Create one</a>')+'</div>';
   modal.classList.add('open');
-  // Store mode
   modal.dataset.mode=m;
 }
 function doAuth(){
@@ -996,7 +978,7 @@ function doGoogle(){
         return db.collection('users').doc(u.uid).set({
           username:u.displayName||u.email.split('@')[0],email:u.email,coins:1000,rating:1200,wins:0,losses:0,phone:'',
           createdAt:firebase.firestore.FieldValue.serverTimestamp(),lastDaily:null
-        }).then(function(){toast('Welcome '+( u.displayName||'Player')+'! 🎁 1000 coins','ok');});
+        }).then(function(){toast('Welcome '+(u.displayName||'Player')+'! 🎁 1000 coins','ok');});
       }else{toast('Welcome back, '+snap.data().username+'!','ok');}
     });
   }).then(function(){document.getElementById('authModal').classList.remove('open');})
@@ -1023,15 +1005,12 @@ auth.onAuthStateChanged(function(user){
     db.collection('users').doc(user.uid).get().then(function(snap){
       var data=snap.exists?snap.data():{username:user.displayName||'Player',coins:1000,rating:1200,wins:0,losses:0};
       window.currentUserData=data;
-      // Update sidebar
       if(document.getElementById('sb-name'))document.getElementById('sb-name').textContent=data.username||'—';
       var t=getTier(data.rating||1200);
       if(document.getElementById('sb-tier'))document.getElementById('sb-tier').textContent=t.i+' '+t.n;
       if(sidebar)sidebar.classList.add('show');
       if(gNav)gNav.style.display='none';
-      // Profile icon
       if(hRight)hRight.innerHTML='<div class="profile-btn" onclick="toggleDrop()" id="pBtn">👤<div class="profile-drop" id="pDrop"><div class="drop-item" onclick="goPage(\'profile\')">👤 Profile</div><div class="drop-item" onclick="goPage(\'stats\')">📊 Stats</div><div class="drop-item" onclick="doLogout()">🚪 Logout</div></div></div>';
-      // Update pages
       updateProfilePage(data);
       updateStatsPage(data);
       checkDailyBtn(data);
