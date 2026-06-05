@@ -83,7 +83,7 @@ header{position:sticky;top:0;z-index:100;height:60px;background:var(--surface);b
 .sb-link:hover,.sb-link.active{color:var(--text);background:var(--surface2);border-left-color:var(--accent)}
 .sb-icon{font-size:16px;width:20px;text-align:center}
 
-/* PAGES — CHANGE 2: padding 32px 10px */
+/* PAGES */
 .page{display:none;padding:32px 10px}
 .page.active{display:block}
 
@@ -133,8 +133,6 @@ header{position:sticky;top:0;z-index:100;height:60px;background:var(--surface);b
 
 /* SECTIONS */
 .section{padding:60px 48px}
-.section-full{padding:60px 0}
-.section-full .section-inner{padding:0 48px}
 .section-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .section h2{font-size:32px;font-weight:900;margin-bottom:32px}
 
@@ -186,7 +184,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 .faq-item.open{border-color:var(--border2)}
 .faq-q{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;cursor:pointer;font-size:14px;font-weight:700;background:var(--surface);gap:12px}
 .faq-q:hover{background:var(--surface2)}
-.faq-icon{color:var(--accent);font-size:18px;transition:transform .25s;flex-shrink:0}
+.faq-icon{color:var(--accent);font-size:18px;transition:transform .25px;flex-shrink:0}
 .faq-item.open .faq-icon{transform:rotate(45deg)}
 .faq-a{display:none;padding:14px 18px;font-size:14px;color:var(--muted);line-height:1.7;background:var(--surface2);border-top:1px solid var(--border)}
 .faq-item.open .faq-a{display:block}
@@ -262,6 +260,83 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
 .reveal.in{opacity:1;transform:translateY(0)}
 
+/* ── PROMOTIONS PAGE ── */
+.promo-page{
+  min-height:calc(100vh - 60px);
+  background:var(--bg);
+  padding:32px 24px;
+}
+.promo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  max-width:1100px;
+  margin:0 auto;
+}
+/* LB.png is landscape 1167×933 → span full width */
+.promo-item{
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+  cursor:pointer;
+}
+.promo-item:hover{
+  transform:translateY(-4px);
+  border-color:rgba(0,231,1,.4);
+  box-shadow:0 12px 40px rgba(0,0,0,.5);
+}
+.promo-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+/* LB banner spans 2 columns, natural landscape ratio */
+.promo-item.wide{
+  grid-column:1 / -1;
+}
+.promo-item.square{
+  aspect-ratio:1/1;
+}
+.promo-item.tall{
+  aspect-ratio:3/4;
+}
+
+/* LIGHTBOX */
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.92);
+  z-index:2000;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.lightbox.open{display:flex;}
+.lightbox img{
+  max-width:90vw;
+  max-height:90vh;
+  object-fit:contain;
+  border-radius:8px;
+  box-shadow:0 20px 80px rgba(0,0,0,.8);
+}
+.lightbox-close{
+  position:absolute;
+  top:20px;
+  right:24px;
+  font-size:28px;
+  color:#fff;
+  cursor:pointer;
+  font-weight:700;
+  line-height:1;
+  opacity:.7;
+  transition:opacity .15s;
+}
+.lightbox-close:hover{opacity:1;}
+
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;padding:32px 20px}
   .hero h1{font-size:32px}
@@ -273,6 +348,8 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   .play-layout{grid-template-columns:1fr}
   .page{padding:20px}
   .sidebar{display:none!important}
+  .promo-grid{grid-template-columns:1fr;gap:12px}
+  .promo-item.wide{grid-column:1}
 }
 </style>
 </head>
@@ -297,18 +374,23 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   </div>
 </div>
 
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <!-- HEADER -->
 <header>
   <div class="logo" onclick="goPage('home')">♛ ChessWin7</div>
-  <!-- CHANGE 5: Added 🎁 Promotions button to guest nav -->
   <nav id="guestNav" style="display:flex;gap:4px">
     <a class="btn btn-o btn-sm" onclick="goPage('home')">Home</a>
     <a class="btn btn-o btn-sm" onclick="goPage('play')">Play</a>
     <a class="btn btn-o btn-sm" onclick="scrollToId('arena')">Arena</a>
-    <a class="btn btn-sm" style="background:linear-gradient(135deg,#f0a500,#FFD700);color:#000;font-weight:800" onclick="scrollToId('arena')">🎁 Promotions</a>
+    <a class="btn btn-sm" style="background:linear-gradient(135deg,#f0a500,#FFD700);color:#000;font-weight:800" onclick="goPage('promotions')">🎁 Promotions</a>
   </nav>
   <div id="headerRight">
     <div style="display:flex;gap:8px">
@@ -321,7 +403,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 <!-- APP -->
 <div class="app">
 
-<!-- SIDEBAR (after login) -->
+<!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
   <div class="sb-user" id="sb-user">
     <div class="sb-avatar">♟</div>
@@ -334,6 +416,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   <div class="sb-link active" onclick="goPage('home',this)"><span class="sb-icon">🏠</span>Home</div>
   <div class="sb-link" onclick="goPage('play',this)"><span class="sb-icon">♟</span>Play</div>
   <div class="sb-link" onclick="goPage('tournament',this)"><span class="sb-icon">🏆</span>Tournaments</div>
+  <div class="sb-link" onclick="goPage('promotions',this)"><span class="sb-icon">🎁</span>Promotions</div>
   <div class="sb-section">Finance</div>
   <div class="sb-link" onclick="goPage('deposit',this)"><span class="sb-icon">💰</span>Deposit</div>
   <div class="sb-link" onclick="goPage('withdrawal',this)"><span class="sb-icon">💸</span>Withdraw</div>
@@ -349,7 +432,6 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 
 <!-- HOME PAGE -->
 <div class="page active" id="page-home">
-  <!-- HERO -->
   <div class="hero">
     <div>
       <p style="font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">♛ ChessWin7 — Skill Based Arena</p>
@@ -361,8 +443,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
       </div>
     </div>
     <div class="board-wrap">
-      <!-- CHANGE 1: Added padding-left:45px to the board flex wrapper -->
-      <div style="display:flex;gap:8px;align-items:flex-start;padding-left:45px;">
+      <div style="display:flex;gap:8px;align-items:flex-start;padding-left:70px;">
         <div style="display:flex;flex-direction:column;width:20px" id="h-ranks"></div>
         <div>
           <div class="chessboard" id="hBoard"></div>
@@ -379,25 +460,21 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     </div>
   </div>
 
-  <!-- STATS -->
   <div class="stats-bar">
     <div class="stat-item reveal"><div class="stat-val">50K+</div><div class="stat-label">Active Players</div></div>
     <div class="stat-item reveal"><div class="stat-val">25M</div><div class="stat-label">Coins Awarded</div></div>
     <div class="stat-item reveal"><div class="stat-val">1,200+</div><div class="stat-label">Tournaments Run</div></div>
   </div>
 
-  <!-- TICKER -->
   <div class="ticker">
     <div class="ticker-track" id="tickerTrack"></div>
   </div>
 
-  <!-- MINI BOARDS -->
   <div class="mini-boards-section">
     <div class="mini-boards-inner">
       <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:8px">Live Games</p>
       <h2>Active Arenas</h2>
       <p>Watch live positions from ongoing matches across all skill levels</p>
-      <!-- CHANGE 3: Gold = #FFD700, Silver = #C0C0C0, Bronze = #CD7F32 -->
       <p class="mini-tier-label" style="color:#FFD700;margin-top:24px">♛ Gold Tier</p>
       <div class="mini-row" id="rowGold"></div>
       <p class="mini-tier-label" style="color:#C0C0C0;margin-top:24px">♜ Silver Tier</p>
@@ -407,7 +484,6 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     </div>
   </div>
 
-  <!-- ARENA -->
   <div class="section" id="arena">
     <p class="section-tag">Live Now</p>
     <h2>The Arena</h2>
@@ -436,7 +512,6 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     </div>
   </div>
 
-  <!-- LEADERBOARD -->
   <div style="padding:60px 0;background:var(--surface)" id="leaderboard">
     <div style="padding:0 48px">
       <p class="section-tag">Global Rankings</p>
@@ -450,14 +525,12 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     </div>
   </div>
 
-  <!-- FAQ -->
   <div class="section" id="faqSection">
     <p class="section-tag">Help</p>
     <h2>Frequently Asked Questions</h2>
     <div id="faqList"></div>
   </div>
 
-  <!-- FOOTER -->
   <footer>
     <div class="logo" style="justify-content:center;margin-bottom:12px">♛ ChessWin7</div>
     <div class="footer-links">
@@ -467,7 +540,54 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     </div>
     <p>© 2026 ChessWin7</p>
   </footer>
-</div><!-- end home -->
+</div>
+
+<!-- PROMOTIONS PAGE -->
+<div class="page" id="page-promotions">
+  <div class="promo-page">
+
+    <!-- LB.png — landscape banner, full width -->
+    <div class="promo-grid">
+
+      <div class="promo-item wide" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/LB.png"
+             alt="Leaderboard Promotion" style="aspect-ratio:1167/933;object-fit:cover">
+      </div>
+
+      <!-- Square 1000×1000 images — 2 per row -->
+      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/1P.png"
+             alt="1% Promotion">
+      </div>
+
+      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/2P.png"
+             alt="2% Promotion">
+      </div>
+
+      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/3P.png"
+             alt="3% Promotion">
+      </div>
+
+      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/5P.png"
+             alt="5% Promotion">
+      </div>
+
+      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/15P.png"
+             alt="15% Promotion">
+      </div>
+
+      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/25P.png"
+             alt="25% Promotion">
+      </div>
+
+    </div>
+  </div>
+</div>
 
 <!-- PLAY PAGE -->
 <div class="page" id="page-play">
@@ -590,10 +710,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <div class="card" style="text-align:center"><div style="font-size:32px;font-weight:900;color:var(--red)" id="st-losses">0</div><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Losses</div></div>
     <div class="card" style="text-align:center"><div style="font-size:32px;font-weight:900;color:var(--accent)" id="st-wr">—</div><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Win Rate</div></div>
   </div>
-  <div class="finance-form">
-    <h3>Rating Tiers</h3>
-    <table class="hist-table" id="tierTable"></table>
-  </div>
+  <div class="finance-form"><h3>Rating Tiers</h3><table class="hist-table" id="tierTable"></table></div>
 </div>
 
 <!-- PROFILE PAGE -->
@@ -647,7 +764,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 </div>
 
 </main>
-</div><!-- end app -->
+</div>
 
 <script>
 // ── CHESS ENGINE ──
@@ -673,6 +790,18 @@ function allL(col,b,ep,cr){var a=[];for(var i=0;i<64;i++)if(b[i]&&b[i].c===col)a
 function evl(b){var s=0;for(var i=0;i<64;i++){var p=b[i];if(!p)continue;var v=V[p.n];if(p.n==='P')v+=p.c==='w'?PP[i]:PP[63-i];s+=p.c==='w'?v:-v;}return s;}
 function mm(b,d,al,be,mx,ep,cr){var col=mx?'w':'b',mvs=allL(col,b,ep,cr);if(d===0||mvs.length===0){if(!mvs.length){var k=kng(col,b);if(atk(k,O(col),b,ep,cr))return mx?-99999:99999;return 0;}return evl(b);}if(mx){var best=-Infinity;for(var i=0;i<mvs.length;i++){var r=applyM(mvs[i],b,ep,cr);best=Math.max(best,mm(r.b,d-1,al,be,false,r.ep,r.cr));al=Math.max(al,best);if(be<=al)break;}return best;}else{var best=Infinity;for(var i=0;i<mvs.length;i++){var r=applyM(mvs[i],b,ep,cr);best=Math.min(best,mm(r.b,d-1,al,be,true,r.ep,r.cr));be=Math.min(be,best);if(be<=al)break;}return best;}}
 function bestAI(b,d,ep,cr){var mvs=allL('b',b,ep,cr);if(!mvs.length)return null;var best=Infinity,bm=null;for(var i=0;i<mvs.length;i++){var r=applyM(mvs[i],b,ep,cr);var s=mm(r.b,d-1,-Infinity,Infinity,true,r.ep,r.cr);if(s<best){best=s;bm=mvs[i];}}return bm;}
+
+// LIGHTBOX
+function openLightbox(src){
+  document.getElementById('lightboxImg').src=src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
 
 // Board themes
 var THEMES=[
@@ -728,7 +857,6 @@ function setCoords(rId,fId,flip,sqSz){
   for(var c=0;c<8;c++){var s=document.createElement('span');s.textContent=flip?'hgfedcba'[c]:'abcdefgh'[c];s.style.cssText='width:'+(sqSz||60)+'px;text-align:center;font-size:10px;color:var(--muted);font-weight:700;padding-top:3px';fc.appendChild(s);}
 }
 
-// HOME BOARD
 var hB=mkB(),hT='w',hSel=null,hLm=[],hLmv=null,hCr={wK:1,wQ:1,bK:1,bQ:1},hEp=null,hHist=[],hGO=false,hAI=true;
 function renderHome(){renderBoard('hBoard',hB,hSel,hLm,hLmv,false,60);setCoords('h-ranks','h-files',false,60);}
 function homeCheckEnd(){var mv=allL(hT,hB,hEp,hCr),k=kng(hT,hB),inC=atk(k,O(hT),hB,hEp,hCr);if(!mv.length){hGO=true;document.getElementById('hSt').textContent=(hT==='w'?'Black':'White')+' wins!';}else if(inC){document.getElementById('hSt').textContent=(hT==='w'?'White':'Black')+' in check!';}else{document.getElementById('hSt').textContent=hT==='w'?'White to move':'Black to move';}return!mv.length;}
@@ -737,7 +865,6 @@ function resetHome(){hB=mkB();hT='w';hSel=null;hLm=[];hLmv=null;hCr={wK:1,wQ:1,b
 function undoHome(){if(!hHist.length)return;var h=hHist.pop();hB=h.b;hT=h.t;hSel=h.s;hLm=h.l;hLmv=h.lv;hCr=h.cr;hEp=h.ep;hGO=false;renderHome();homeCheckEnd();}
 function toggleAI(){hAI=!hAI;document.getElementById('aiBtn').textContent='AI: '+(hAI?'ON':'OFF');if(hAI&&hT==='b'&&!hGO){var bm=bestAI(hB,2,hEp,hCr);if(bm){var res=applyM(bm,hB,hEp,hCr);hB=res.b;hEp=res.ep;hCr=res.cr;hLmv=bm;hT=O(hT);renderHome();homeCheckEnd();}}}
 
-// PLAY BOARD
 var pB=mkB(),pT='w',pSel=null,pLm=[],pLmv=null,pCr={wK:1,wQ:1,bK:1,bQ:1},pEp=null,pHist=[],pMH=[],pGO=false,pMode='ai',pColor='w';
 function renderPlay(){renderBoard('pBoard',pB,pSel,pLm,pLmv,pColor==='b',55);setCoords('p-ranks','p-files',pColor==='b',55);}
 function playCheckEnd(){var mv=allL(pT,pB,pEp,pCr),k=kng(pT,pB),inC=atk(k,O(pT),pB,pEp,pCr);if(!mv.length){pGO=true;document.getElementById('pSt').textContent=(pT==='w'?'Black':'White')+' wins!';if(pMode==='ai'&&pT!==pColor)toast('You Win! +150 coins 🎉','ok');else if(pMode==='ai')toast('You Lose. Better luck next time.','info');return{status:'checkmate',winner:O(pT)};}if(inC)document.getElementById('pSt').textContent=(pT==='w'?'White':'Black')+' in check!';else document.getElementById('pSt').textContent=pT==='w'?'White to move':'Black to move';return null;}
@@ -754,7 +881,6 @@ function joinRoom(){toast('Join room (Connect Firebase Realtime DB for multiplay
 function startMatch(){toast('Finding opponent... (Connect Firebase Realtime DB)','info');}
 function requireLogin(){if(!window.currentUser){openAuth('signup');toast('Please sign up to play tournaments','info');}else{goPage('play');}}
 
-// MINI BOARDS
 var NAMES_W=['KingMosin','DubaiKnight','GoldBishop','BlitzKing','QueenGambit','NightRider','PawnStorm','TacticalFox'];
 var NAMES_B=['SilverRook','CastleRush','EndgameWiz','PinAndFork','ZugzwangK','BishopPair','GrandPatzer','DesertKnight'];
 var MINI_THEMES=[
@@ -784,7 +910,6 @@ function buildMiniBoards(){
   });
 }
 
-// LEADERBOARD
 var FAKE_LB=[
   {u:'KingMosin',r:2450,w:312,c:98000},{u:'DubaiKnight',r:2380,w:287,c:76000},{u:'GoldBishop',r:2315,w:251,c:62000},
   {u:'SilverRook99',r:2290,w:234,c:48500},{u:'PawnStorm',r:2241,w:198,c:37200},{u:'BlitzKing',r:2200,w:187,c:33400},
@@ -800,7 +925,7 @@ var TIERS=[
   {n:'Ace',i:'⚔️',min:1800,max:1999},{n:'Master',i:'🧠',min:2000,max:2199},{n:'Grandmaster',i:'♛',min:2200,max:2399},{n:'Legend',i:'👑',min:2400,max:9999}
 ];
 function getTier(r){return TIERS.find(function(t){return r>=t.min&&r<=t.max;})||TIERS[0];}
-var lbData=FAKE_LB.slice(),lbY=0,lbRaf=null;
+var lbY=0,lbRaf=null;
 function buildLB(players){
   var vp=document.getElementById('lbViewport');if(!vp)return;
   var ROW_H=44,icons=['♛','♜','♝','♞','♟'];
@@ -840,19 +965,16 @@ function loadLB(){
     var players=FAKE_LB.slice();
     snap.docs.forEach(function(d){var u=Object.assign({uid:d.id},d.data());u.u=u.username;u.r=u.rating;u.w=u.wins;u.c=u.coins;if(!players.find(function(p){return p.u===u.u;}))players.push(u);});
     players.sort(function(a,b){return(b.r||b.rating||0)-(a.r||a.rating||0);});
-    buildLB(players);
-    buildTicker(players);
+    buildLB(players);buildTicker(players);
   }).catch(function(){buildLB(FAKE_LB);buildTicker(FAKE_LB);});
 }
 
-// TICKER
 function buildTicker(players){
   var medals=['🥇','🥈','🥉'];
   var items=players.map(function(p,i){return'<div class="tick-item"><span>'+(medals[i]||'♟')+'</span><span style="font-weight:800;margin:0 4px">'+(p.u||p.username)+'</span><span style="color:var(--muted)">⭐ '+(p.r||p.rating||1200)+'</span><span style="color:var(--accent);margin-left:8px">🪙 '+((p.c||p.coins||0)).toLocaleString()+'</span></div>';}).join('');
   document.getElementById('tickerTrack').innerHTML=items+items;
 }
 
-// FAQ — CHANGE 4: Updated bonus answer
 var FAQS=[
   ['What is ChessWin7?','A skill-based online chess platform where players compete and earn real USDT rewards.'],
   ['Is ChessWin7 based on luck?','No. Results depend entirely on player skill, strategy, and chess knowledge.'],
@@ -874,15 +996,13 @@ function buildFAQ(){
 }
 function toggleFaq(i){var el=document.getElementById('faq-'+i);if(el)el.classList.toggle('open');}
 
-// LEGAL
 var LEGAL={
-  terms:{t:'Terms & Conditions',b:'<h4>Skill-Based Platform</h4><p>ChessWin7 is a skill-based gaming platform. All results depend entirely on player skill, strategy, and performance.</p><h4>Deposits & Transfers</h4><p>Users are responsible for ensuring deposits are completed correctly. If a transfer does not reach our account, the user remains liable.</p><h4>Tournament & Match Fees</h4><p>ChessWin7 charges a 5% platform fee from the total prize pool. Example: 5 USDT + 5 USDT = 10 USDT pool → Winner receives 9.50 USDT.</p><h4>Fair Play</h4><p>Cheating, hacking, bots, collusion, or fraudulent activity may result in suspension or permanent ban.</p><h4>Modifications</h4><p>ChessWin7 reserves the right to update these terms at any time.</p>'},
+  terms:{t:'Terms & Conditions',b:'<h4>Skill-Based Platform</h4><p>ChessWin7 is a skill-based gaming platform. All results depend entirely on player skill, strategy, and performance.</p><h4>Deposits & Transfers</h4><p>Users are responsible for ensuring deposits are completed correctly.</p><h4>Tournament & Match Fees</h4><p>ChessWin7 charges a 5% platform fee from the total prize pool.</p><h4>Fair Play</h4><p>Cheating, hacking, bots, collusion, or fraudulent activity may result in suspension or permanent ban.</p>'},
   faq:{t:'FAQ',b:'<p>See the FAQ section on the home page.</p>'},
-  about:{t:'About Us',b:'<p>ChessWin7 is a skill-based online chess platform built for players who enjoy competition, strategy, and fair gameplay. Every match is decided by player skill. <strong style="color:var(--accent)">Play Smart. Play Fair. Win with Skill.</strong></p>'}
+  about:{t:'About Us',b:'<p>ChessWin7 is a skill-based online chess platform. <strong style="color:var(--accent)">Play Smart. Play Fair. Win with Skill.</strong></p>'}
 };
 function showLegal(key){var d=LEGAL[key];if(!d)return;document.getElementById('legal-title').textContent=d.t;document.getElementById('legalBody').innerHTML=d.b;document.getElementById('legalModal').classList.add('open');}
 
-// THEME PICKER
 function buildThemePicker(){
   var grid=document.getElementById('themeGrid');if(!grid)return;
   grid.innerHTML=THEMES.map(function(th,i){
@@ -899,7 +1019,6 @@ function applyTheme(i){
   toast('Theme: '+THEMES[i].name,'ok');
 }
 
-// TIER TABLE
 function buildTierTable(){
   var t=document.getElementById('tierTable');if(!t)return;
   t.innerHTML='<thead><tr><th>Tier</th><th>Rating Range</th><th>Status</th></tr></thead>';
@@ -915,7 +1034,6 @@ function buildTierTable(){
   t.appendChild(tb);
 }
 
-// AUTH
 function openAuth(mode){
   var m=mode||'login';
   var modal=document.getElementById('authModal');
@@ -949,25 +1067,12 @@ function doAuth(){
   if(m==='signup'){
     if(!un){toast('Enter a username','err');if(btn){btn.disabled=false;btn.textContent='Create Account';}return;}
     auth.createUserWithEmailAndPassword(em,pw).then(function(cr){
-      return db.collection('users').doc(cr.user.uid).set({
-        username:un,email:em,coins:1000,rating:1200,wins:0,losses:0,phone:'',
-        createdAt:firebase.firestore.FieldValue.serverTimestamp(),lastDaily:null
-      });
-    }).then(function(){
-      toast('Welcome '+un+'! 🎁 1000 coins added','ok');
-      modal.classList.remove('open');
-    }).catch(function(e){
-      toast(friendlyErr(e.code,e.message),'err');
-      if(btn){btn.disabled=false;btn.textContent='Create Account';}
-    });
+      return db.collection('users').doc(cr.user.uid).set({username:un,email:em,coins:1000,rating:1200,wins:0,losses:0,phone:'',createdAt:firebase.firestore.FieldValue.serverTimestamp(),lastDaily:null});
+    }).then(function(){toast('Welcome '+un+'! 🎁 1000 coins added','ok');modal.classList.remove('open');})
+    .catch(function(e){toast(friendlyErr(e.code,e.message),'err');if(btn){btn.disabled=false;btn.textContent='Create Account';}});
   }else{
-    auth.signInWithEmailAndPassword(em,pw).then(function(){
-      toast('Welcome back!','ok');
-      modal.classList.remove('open');
-    }).catch(function(e){
-      toast(friendlyErr(e.code,e.message),'err');
-      if(btn){btn.disabled=false;btn.textContent='Sign In';}
-    });
+    auth.signInWithEmailAndPassword(em,pw).then(function(){toast('Welcome back!','ok');modal.classList.remove('open');})
+    .catch(function(e){toast(friendlyErr(e.code,e.message),'err');if(btn){btn.disabled=false;btn.textContent='Sign In';}});
   }
 }
 function doGoogle(){
@@ -976,12 +1081,8 @@ function doGoogle(){
   auth.signInWithPopup(provider).then(function(cr){
     var u=cr.user;
     return db.collection('users').doc(u.uid).get().then(function(snap){
-      if(!snap.exists){
-        return db.collection('users').doc(u.uid).set({
-          username:u.displayName||u.email.split('@')[0],email:u.email,coins:1000,rating:1200,wins:0,losses:0,phone:'',
-          createdAt:firebase.firestore.FieldValue.serverTimestamp(),lastDaily:null
-        }).then(function(){toast('Welcome '+(u.displayName||'Player')+'! 🎁 1000 coins','ok');});
-      }else{toast('Welcome back, '+snap.data().username+'!','ok');}
+      if(!snap.exists){return db.collection('users').doc(u.uid).set({username:u.displayName||u.email.split('@')[0],email:u.email,coins:1000,rating:1200,wins:0,losses:0,phone:'',createdAt:firebase.firestore.FieldValue.serverTimestamp(),lastDaily:null}).then(function(){toast('Welcome '+(u.displayName||'Player')+'! 🎁 1000 coins','ok');});}
+      else{toast('Welcome back, '+snap.data().username+'!','ok');}
     });
   }).then(function(){document.getElementById('authModal').classList.remove('open');})
   .catch(function(e){if(e.code!=='auth/popup-closed-by-user')toast(e.message,'err');});
@@ -995,7 +1096,6 @@ function friendlyErr(code,msg){
 }
 function doLogout(){auth.signOut().then(function(){toast('Logged out','info');goPage('home');});}
 
-// AUTH STATE
 window.currentUser=null;
 window.currentUserData=null;
 auth.onAuthStateChanged(function(user){
@@ -1012,11 +1112,8 @@ auth.onAuthStateChanged(function(user){
       if(document.getElementById('sb-tier'))document.getElementById('sb-tier').textContent=t.i+' '+t.n;
       if(sidebar)sidebar.classList.add('show');
       if(gNav)gNav.style.display='none';
-      if(hRight)hRight.innerHTML='<div class="profile-btn" onclick="toggleDrop()" id="pBtn">👤<div class="profile-drop" id="pDrop"><div class="drop-item" onclick="goPage(\'profile\')">👤 Profile</div><div class="drop-item" onclick="goPage(\'stats\')">📊 Stats</div><div class="drop-item" onclick="doLogout()">🚪 Logout</div></div></div>';
-      updateProfilePage(data);
-      updateStatsPage(data);
-      checkDailyBtn(data);
-      loadLB();
+      if(hRight)hRight.innerHTML='<div class="profile-btn" onclick="toggleDrop()" id="pBtn">👤<div class="profile-drop" id="pDrop"><div class="drop-item" onclick="goPage(\'profile\')">👤 Profile</div><div class="drop-item" onclick="goPage(\'stats\')">📊 Stats</div><div class="drop-item" onclick="goPage(\'promotions\')">🎁 Promotions</div><div class="drop-item" onclick="doLogout()">🚪 Logout</div></div></div>';
+      updateProfilePage(data);updateStatsPage(data);checkDailyBtn(data);loadLB();
     });
   }else{
     window.currentUserData=null;
@@ -1029,12 +1126,11 @@ auth.onAuthStateChanged(function(user){
 function toggleDrop(){var d=document.getElementById('pDrop');if(d)d.classList.toggle('open');}
 document.addEventListener('click',function(e){if(!e.target.closest('#pBtn'))document.getElementById('pDrop')&&document.getElementById('pDrop').classList.remove('open');});
 
-// PROFILE PAGE
 function updateProfilePage(data){
   if(!data)return;
   var t=getTier(data.rating||1200);
-  ['prof-name','prof-un'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=data.username||'';});
   var pn=document.getElementById('prof-name');if(pn)pn.textContent=data.username||'';
+  var pu=document.getElementById('prof-un');if(pu)pu.value=data.username||'';
   var em=document.getElementById('prof-email');if(em)em.textContent=window.currentUser?window.currentUser.email:'';
   var pe=document.getElementById('prof-em');if(pe)pe.value=window.currentUser?window.currentUser.email:'';
   var pp=document.getElementById('prof-phone');if(pp)pp.value=data.phone||'';
@@ -1067,12 +1163,10 @@ function changePassword(){
   window.currentUser.updatePassword(np.value).then(function(){np.value='';cp.value='';toast('Password updated!','ok');}).catch(function(e){toast(e.message,'err');});
 }
 
-// DAILY BONUS
 function checkDailyBtn(data){
   if(!data)return;
   var last=data.lastDaily&&data.lastDaily.toDate?data.lastDaily.toDate().toDateString():null;
-  var today=new Date().toDateString();
-  var claimed=last===today;
+  var claimed=last===new Date().toDateString();
   ['dailyBtn','profDailyBtn'].forEach(function(id){
     var btn=document.getElementById(id);if(!btn)return;
     btn.textContent=claimed?'✓ Already Claimed Today':'🎁 Claim Daily Bonus';
@@ -1085,19 +1179,14 @@ function claimDaily(){
   var last=data.lastDaily&&data.lastDaily.toDate?data.lastDaily.toDate().toDateString():null;
   if(last===new Date().toDateString()){toast('Already claimed today!','err');return;}
   var bonus=50+Math.floor(Math.random()*150);
-  db.collection('users').doc(window.currentUser.uid).update({
-    coins:firebase.firestore.FieldValue.increment(bonus),
-    lastDaily:firebase.firestore.FieldValue.serverTimestamp()
-  }).then(function(){
+  db.collection('users').doc(window.currentUser.uid).update({coins:firebase.firestore.FieldValue.increment(bonus),lastDaily:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
     toast('🎁 +'+bonus+' coins claimed!','ok');
     window.currentUserData.coins=(window.currentUserData.coins||0)+bonus;
     window.currentUserData.lastDaily={toDate:function(){return new Date();}};
-    checkDailyBtn(window.currentUserData);
-    updateProfilePage(window.currentUserData);
+    checkDailyBtn(window.currentUserData);updateProfilePage(window.currentUserData);
   });
 }
 
-// DEPOSIT / WITHDRAWAL
 function submitDeposit(){
   if(!window.currentUser){openAuth('login');return;}
   var amt=parseFloat(document.getElementById('dpAmt').value);
@@ -1105,18 +1194,9 @@ function submitDeposit(){
   var note=document.getElementById('dpNote').value.trim();
   if(!amt||amt<10){toast('Minimum 10 USDT','err');return;}
   if(!tx){toast('Enter your TxID','err');return;}
-  db.collection('deposits').add({
-    userId:window.currentUser.uid,
-    username:window.currentUserData?window.currentUserData.username:'',
-    email:window.currentUser.email,amount:amt,txid:tx,note:note,
-    status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  }).then(function(){
-    toast('✓ Deposit request submitted! Admin credits within 24h','ok');
-    document.getElementById('dpAmt').value='';
-    document.getElementById('dpTx').value='';
-    document.getElementById('dpNote').value='';
-    loadDepositHistory();
-  }).catch(function(e){toast(e.message,'err');});
+  db.collection('deposits').add({userId:window.currentUser.uid,username:window.currentUserData?window.currentUserData.username:'',email:window.currentUser.email,amount:amt,txid:tx,note:note,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+  .then(function(){toast('✓ Deposit request submitted!','ok');document.getElementById('dpAmt').value='';document.getElementById('dpTx').value='';document.getElementById('dpNote').value='';loadDepositHistory();})
+  .catch(function(e){toast(e.message,'err');});
 }
 function submitWithdrawal(){
   if(!window.currentUser){openAuth('login');return;}
@@ -1126,25 +1206,16 @@ function submitWithdrawal(){
   if(!amt||amt<10){toast('Minimum 10 USDT','err');return;}
   if(!wallet){toast('Enter wallet address','err');return;}
   if(bal<amt){toast('Insufficient balance!','err');return;}
-  db.collection('withdrawals').add({
-    userId:window.currentUser.uid,
-    username:window.currentUserData?window.currentUserData.username:'',
-    email:window.currentUser.email,amount:amt,wallet:wallet,
-    status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  }).then(function(){
-    toast('✓ Withdrawal request submitted! Processing within 48h','ok');
-    document.getElementById('wdAmt').value='';
-    document.getElementById('wdWallet').value='';
-    loadWithdrawalHistory();
-  }).catch(function(e){toast(e.message,'err');});
+  db.collection('withdrawals').add({userId:window.currentUser.uid,username:window.currentUserData?window.currentUserData.username:'',email:window.currentUser.email,amount:amt,wallet:wallet,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+  .then(function(){toast('✓ Withdrawal request submitted!','ok');document.getElementById('wdAmt').value='';document.getElementById('wdWallet').value='';loadWithdrawalHistory();})
+  .catch(function(e){toast(e.message,'err');});
 }
 function loadDepositHistory(){
   if(!window.currentUser)return;
   db.collection('deposits').where('userId','==',window.currentUser.uid).get().then(function(snap){
     var el=document.getElementById('dpHistory');if(!el)return;
     if(snap.empty){el.innerHTML='<p style="color:var(--muted)">No deposits yet</p>';return;}
-    el.innerHTML='<table class="hist-table"><thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+
-      snap.docs.map(function(d){var r=d.data();return'<tr><td>'+(r.createdAt?r.createdAt.toDate().toLocaleDateString():'—')+'</td><td style="color:var(--green);font-weight:700">'+r.amount+' USDT</td><td><span class="badge-'+r.status+'">'+r.status+'</span></td></tr>';}).join('')+'</tbody></table>';
+    el.innerHTML='<table class="hist-table"><thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+snap.docs.map(function(d){var r=d.data();return'<tr><td>'+(r.createdAt?r.createdAt.toDate().toLocaleDateString():'—')+'</td><td style="color:var(--green);font-weight:700">'+r.amount+' USDT</td><td><span class="badge-'+r.status+'">'+r.status+'</span></td></tr>';}).join('')+'</tbody></table>';
   });
 }
 function loadWithdrawalHistory(){
@@ -1152,12 +1223,10 @@ function loadWithdrawalHistory(){
   db.collection('withdrawals').where('userId','==',window.currentUser.uid).get().then(function(snap){
     var el=document.getElementById('wdHistory');if(!el)return;
     if(snap.empty){el.innerHTML='<p style="color:var(--muted)">No withdrawals yet</p>';return;}
-    el.innerHTML='<table class="hist-table"><thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+
-      snap.docs.map(function(d){var r=d.data();return'<tr><td>'+(r.createdAt?r.createdAt.toDate().toLocaleDateString():'—')+'</td><td style="color:var(--red);font-weight:700">'+r.amount+' USDT</td><td><span class="badge-'+r.status+'">'+r.status+'</span></td></tr>';}).join('')+'</tbody></table>';
+    el.innerHTML='<table class="hist-table"><thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+snap.docs.map(function(d){var r=d.data();return'<tr><td>'+(r.createdAt?r.createdAt.toDate().toLocaleDateString():'—')+'</td><td style="color:var(--red);font-weight:700">'+r.amount+' USDT</td><td><span class="badge-'+r.status+'">'+r.status+'</span></td></tr>';}).join('')+'</tbody></table>';
   });
 }
 
-// PAGE NAV
 function goPage(id,el){
   if((id==='play'||id==='tournament'||id==='deposit'||id==='withdrawal')&&!window.currentUser){
     openAuth('login');toast('Please login first','err');return;
@@ -1167,7 +1236,7 @@ function goPage(id,el){
   window.scrollTo({top:0,behavior:'smooth'});
   document.querySelectorAll('.sb-link').forEach(function(l){l.classList.remove('active');});
   if(el)el.classList.add('active');
-  if(id==='play'){renderPlay();}
+  if(id==='play')renderPlay();
   if(id==='stats'&&window.currentUserData)updateStatsPage(window.currentUserData);
   if(id==='profile'&&window.currentUserData){updateProfilePage(window.currentUserData);loadDepositHistory();loadWithdrawalHistory();}
   if(id==='theme')buildThemePicker();
@@ -1177,7 +1246,6 @@ function scrollToId(id){
   setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});},100);
 }
 
-// TOAST
 function toast(msg,type){
   var t=document.getElementById('toast');
   t.className='toast '+(type==='ok'?'ok':type==='err'?'err':'info');
@@ -1185,11 +1253,9 @@ function toast(msg,type){
   clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},3500);
 }
 
-// SCROLL REVEAL
 var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
 
-// INIT
 renderHome();
 renderPlay();
 buildMiniBoards();
