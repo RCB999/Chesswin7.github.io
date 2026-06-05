@@ -244,12 +244,12 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 .badge-rejected{color:var(--red);font-size:11px;font-weight:700}
 
 /* THEME PICKER */
-.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
 .theme-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:center;transition:all .2s}
 .theme-card:hover,.theme-card.active{border-color:var(--accent)}
-.theme-preview{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);height:80px;border-radius:6px;overflow:hidden;margin-bottom:10px}
-.theme-sq{width:100%;height:100%}
-.theme-name{font-size:12px;font-weight:700;color:var(--muted)}
+.theme-preview{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,40px);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.theme-sq{width:100%;height:40px;display:block}
+.theme-name{font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
 .theme-card.active .theme-name{color:var(--accent)}
 
 
@@ -470,15 +470,15 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   .hero-btns{flex-wrap:wrap;gap:10px}
   .hero-btns .btn{flex:1;min-width:120px;text-align:center}
 
-  /* CHESS BOARD — home hero */
-  .board-wrap{width:100%;display:flex;flex-direction:column;align-items:center}
-  .chessboard{grid-template-columns:repeat(8,min(9.5vw,46px))!important;grid-template-rows:repeat(8,min(9.5vw,46px))!important}
-  .sq{width:min(9.5vw,46px)!important;height:min(9.5vw,46px)!important}
-  .piece img{width:85%!important;height:85%!important}
-  #h-ranks span{height:min(9.5vw,46px)!important}
-  #h-files span{width:min(9.5vw,46px)!important}
-  /* Center the board flex wrapper inside hero */
-  .hero .board-wrap > div:first-child{justify-content:center}
+  /* CHESS BOARD — home hero — truly centered */
+  .board-wrap{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .hero{justify-items:center}
+  .board-wrap > div{display:flex;justify-content:center;align-items:flex-start}
+  .chessboard{grid-template-columns:repeat(8,min(9.5vw,44px))!important;grid-template-rows:repeat(8,min(9.5vw,44px))!important}
+  .sq{width:min(9.5vw,44px)!important;height:min(9.5vw,44px)!important}
+  #h-ranks span{height:min(9.5vw,44px)!important}
+  #h-files span{width:min(9.5vw,44px)!important}
+  .board-controls{justify-content:center;flex-wrap:wrap}
 
   /* STATS BAR */
   .stats-bar{grid-template-columns:repeat(3,1fr)}
@@ -643,17 +643,18 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <div class="sb-section">Main</div>
     <div class="sb-link" onclick="goPage('home');closeMobDrawer()"><span class="sb-icon">🏠</span>Home</div>
     <div class="sb-link" onclick="goPage('play');closeMobDrawer()"><span class="sb-icon">♟</span>Play</div>
+    <div class="sb-link" onclick="goTourney('1v1');closeMobDrawer()"><span class="sb-icon">⚔️</span>1 vs 1</div>
     <div class="sb-link" onclick="toggleMobTourn(event)"><span class="sb-icon">🏆</span>Tournaments <span style="margin-left:auto;font-size:10px">▾</span></div>
     <div id="mobTournDrop" style="display:none;background:var(--surface2);border-left:3px solid var(--accent)">
-      <div class="sb-sub" onclick="goTourney('1v1');closeMobDrawer()">⚔️ 1 vs 1</div>
       <div class="sb-sub" onclick="goTourney('swiss');closeMobDrawer()">🔄 Swiss Tournament</div>
       <div class="sb-sub" onclick="goTourney('knockout');closeMobDrawer()">🥊 Knockout (Elimination)</div>
       <div class="sb-sub" onclick="goTourney('double');closeMobDrawer()">🏅 Double Elimination</div>
+      <div style="padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;border-top:1px solid var(--border);margin-top:4px">⚡ Arenas</div>
       <div class="sb-sub" onclick="goTourney('rapid');closeMobDrawer()">⏱ Rapid Tournament</div>
       <div class="sb-sub" onclick="goTourney('blitz');closeMobDrawer()">⚡ Blitz Tournament</div>
       <div class="sb-sub" onclick="goTourney('bullet');closeMobDrawer()">🔫 Bullet Tournament</div>
       <div class="sb-sub" onclick="goTourney('ultra');closeMobDrawer()">💨 Ultra Bullet Tournament</div>
-      <div style="padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase">Seasonal</div>
+      <div style="padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--accent2);text-transform:uppercase;border-top:1px solid var(--border);margin-top:4px">🌸 Seasonal</div>
       <div class="sb-sub" onclick="goTourney('spring');closeMobDrawer()">🌸 Spring Open</div>
       <div class="sb-sub" onclick="goTourney('summer');closeMobDrawer()">☀️ Summer Open</div>
       <div class="sb-sub" onclick="goTourney('autumn');closeMobDrawer()">🍂 Autumn Open</div>
@@ -667,7 +668,6 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <div class="sb-link" onclick="goPage('stats');closeMobDrawer()"><span class="sb-icon">📊</span>Stats</div>
     <div class="sb-link" onclick="goPage('profile');closeMobDrawer()"><span class="sb-icon">👤</span>Profile</div>
     <div class="sb-link" onclick="goPage('theme');closeMobDrawer()"><span class="sb-icon">🎨</span>Board Theme</div>
-    <div class="sb-link" onclick="doLogout();closeMobDrawer()"><span class="sb-icon">🚪</span>Logout</div>
     <div class="sb-section">More</div>
     <div class="sb-section" style="padding-top:0;padding-bottom:6px">🌐 Language</div>
     <div class="sb-lang-list" id="mobLangGrid"></div>
@@ -1673,15 +1673,16 @@ var LANGS=[
 ];
 var activeLang='en';
 var TRANSLATIONS={
-  es:{home:'Inicio',play:'Jugar',arena:'Arena',promotions:'Promociones',deposit:'Depósito',withdraw:'Retirar',support:'Soporte',login:'Iniciar Sesión',signup:'Registrarse'},
-  ru:{home:'Главная',play:'Играть',arena:'Арена',promotions:'Акции',deposit:'Депозит',withdraw:'Вывод',support:'Поддержка',login:'Войти',signup:'Регистрация'},
-  ja:{home:'ホーム',play:'プレイ',arena:'アリーナ',promotions:'プロモ',deposit:'入金',withdraw:'出金',support:'サポート',login:'ログイン',signup:'登録'},
-  zh:{home:'首页',play:'游戏',arena:'竞技场',promotions:'促销',deposit:'存款',withdraw:'提款',support:'支持',login:'登录',signup:'注册'},
-  ko:{home:'홈',play:'플레이',arena:'아레나',promotions:'프로모션',deposit:'입금',withdraw:'출금',support:'지원',login:'로그인',signup:'가입'},
-  ur:{home:'ہوم',play:'کھیلیں',arena:'ایرنا',promotions:'پروموشن',deposit:'جمع',withdraw:'نکالیں',support:'سپورٹ',login:'لاگ ان',signup:'سائن اپ'},
-  id:{home:'Beranda',play:'Mainkan',arena:'Arena',promotions:'Promo',deposit:'Setor',withdraw:'Tarik',support:'Dukungan',login:'Masuk',signup:'Daftar'},
-  ha:{home:'Gida',play:'Wasa',arena:'Arena',promotions:'Tallafi',deposit:'Ajiya',withdraw:'Cire',support:'Taimako',login:'Shiga',signup:'Yi rajista'},
-  de:{home:'Startseite',play:'Spielen',arena:'Arena',promotions:'Aktionen',deposit:'Einzahlung',withdraw:'Auszahlung',support:'Support',login:'Anmelden',signup:'Registrieren'},
+  en:{home:'Home',play:'Play',arena:'Arena',promotions:'Promotions',deposit:'Deposit',withdraw:'Withdraw',support:'Support',login:'Login',signup:'Sign Up',tournaments:'Tournaments','1v1':'1 vs 1',finance:'Finance',account:'Account',stats:'Stats',profile:'Profile',theme:'Board Theme',more:'More',language:'Language',playNow:'▶ Play Now',viewRankings:'View Rankings',tagline:'Play Chess. Earn Real Rewards.',subtitle:'Challenge real players worldwide, climb the leaderboard, and win USDT with every victory. 1 COIN = 1 USDT.'},
+  es:{home:'Inicio',play:'Jugar',arena:'Arena',promotions:'Promociones',deposit:'Depósito',withdraw:'Retirar',support:'Soporte',login:'Iniciar Sesión',signup:'Registrarse',tournaments:'Torneos','1v1':'1 vs 1',finance:'Finanzas',account:'Cuenta',stats:'Estadísticas',profile:'Perfil',theme:'Tablero',more:'Más',language:'Idioma',playNow:'▶ Jugar Ahora',viewRankings:'Ver Rankings',tagline:'Juega Ajedrez. Gana Recompensas Reales.',subtitle:'Desafía jugadores reales en todo el mundo y gana USDT. 1 MONEDA = 1 USDT.'},
+  ru:{home:'Главная',play:'Играть',arena:'Арена',promotions:'Акции',deposit:'Депозит',withdraw:'Вывод',support:'Поддержка',login:'Войти',signup:'Регистрация',tournaments:'Турниры','1v1':'1 против 1',finance:'Финансы',account:'Аккаунт',stats:'Статистика',profile:'Профиль',theme:'Тема доски',more:'Ещё',language:'Язык',playNow:'▶ Играть',viewRankings:'Рейтинг',tagline:'Играй в шахматы. Зарабатывай.',subtitle:'Играй с игроками по всему миру и побеждай. 1 МОНЕТА = 1 USDT.'},
+  ja:{home:'ホーム',play:'プレイ',arena:'アリーナ',promotions:'プロモ',deposit:'入金',withdraw:'出金',support:'サポート',login:'ログイン',signup:'登録',tournaments:'トーナメント','1v1':'1対1',finance:'財務',account:'アカウント',stats:'統計',profile:'プロフィール',theme:'テーマ',more:'その他',language:'言語',playNow:'▶ プレイ',viewRankings:'ランキング',tagline:'チェスで遊んで。報酬を稼いで。',subtitle:'世界中のプレイヤーと対戦してUSDTを獲得。1コイン = 1 USDT。'},
+  zh:{home:'首页',play:'游戏',arena:'竞技场',promotions:'促销',deposit:'存款',withdraw:'提款',support:'支持',login:'登录',signup:'注册',tournaments:'锦标赛','1v1':'1对1',finance:'财务',account:'账户',stats:'统计',profile:'个人资料',theme:'棋盘',more:'更多',language:'语言',playNow:'▶ 立即游戏',viewRankings:'查看排名',tagline:'下棋。赚取真实奖励。',subtitle:'挑战全球真实玩家，赢取USDT。1金币 = 1 USDT。'},
+  ko:{home:'홈',play:'플레이',arena:'아레나',promotions:'프로모션',deposit:'입금',withdraw:'출금',support:'지원',login:'로그인',signup:'가입',tournaments:'토너먼트','1v1':'1대1',finance:'재무',account:'계정',stats:'통계',profile:'프로필',theme:'테마',more:'더보기',language:'언어',playNow:'▶ 플레이',viewRankings:'순위보기',tagline:'체스를 두세요. 진짜 보상을 받으세요.',subtitle:'전 세계 플레이어와 경쟁하여 USDT를 획득하세요.'},
+  ur:{home:'ہوم',play:'کھیلیں',arena:'ایرنا',promotions:'پروموشن',deposit:'جمع',withdraw:'نکالیں',support:'سپورٹ',login:'لاگ ان',signup:'سائن اپ',tournaments:'ٹورنامنٹ','1v1':'1 بمقابلہ 1',finance:'مالیات',account:'اکاؤنٹ',stats:'اعداد',profile:'پروفائل',theme:'تھیم',more:'مزید',language:'زبان',playNow:'▶ کھیلیں',viewRankings:'درجہ بندی',tagline:'شطرنج کھیلیں۔ انعام کمائیں۔',subtitle:'دنیا بھر کے کھلاڑیوں سے مقابلہ کریں اور USDT جیتیں۔'},
+  id:{home:'Beranda',play:'Mainkan',arena:'Arena',promotions:'Promo',deposit:'Setor',withdraw:'Tarik',support:'Dukungan',login:'Masuk',signup:'Daftar',tournaments:'Turnamen','1v1':'1 vs 1',finance:'Keuangan',account:'Akun',stats:'Statistik',profile:'Profil',theme:'Tema',more:'Lainnya',language:'Bahasa',playNow:'▶ Main Sekarang',viewRankings:'Lihat Peringkat',tagline:'Main Catur. Dapatkan Hadiah Nyata.',subtitle:'Tantang pemain nyata di seluruh dunia dan menangkan USDT.'},
+  ha:{home:'Gida',play:'Wasa',arena:'Arena',promotions:'Tallafi',deposit:'Ajiya',withdraw:'Cire',support:'Taimako',login:'Shiga',signup:'Yi rajista',tournaments:'Gasar','1v1':'1 da 1',finance:'Kudi',account:'Asusun',stats:'Alkaluma',profile:'Bayani',theme:'Jigon',more:'Ƙari',language:'Harshe',playNow:'▶ Fara Wasa',viewRankings:'Dubi Matsayi',tagline:'Wasa Chess. Samu Lada.',subtitle:'Yi gasa da 'yan wasa na duniya ka lashe USDT.'},
+  de:{home:'Startseite',play:'Spielen',arena:'Arena',promotions:'Aktionen',deposit:'Einzahlung',withdraw:'Auszahlung',support:'Support',login:'Anmelden',signup:'Registrieren',tournaments:'Turniere','1v1':'1 gegen 1',finance:'Finanzen',account:'Konto',stats:'Statistiken',profile:'Profil',theme:'Design',more:'Mehr',language:'Sprache',playNow:'▶ Jetzt spielen',viewRankings:'Rangliste',tagline:'Schach spielen. Echte Belohnungen verdienen.',subtitle:'Fordere Spieler weltweit heraus und gewinne USDT. 1 Coin = 1 USDT.'},
 };
 function buildLangDrop(){
   var drop=document.getElementById('langDrop');if(!drop)return;
@@ -1712,23 +1713,63 @@ function buildHomeLangGrid(){
 function setLang(code){
   activeLang=code;
   var lang=LANGS.find(function(l){return l.code===code;})||LANGS[0];
-  var lbl=document.getElementById('langLabel');
-  if(lbl)lbl.textContent=lang.label;
-  var glbl=document.getElementById('guestLangLabel');
-  if(glbl)glbl.textContent=lang.label;
-  var drop=document.getElementById('langDrop');
-  if(drop)drop.classList.remove('open');
+  var t=TRANSLATIONS[code]||TRANSLATIONS['en'];
+  // RTL for Urdu
+  document.body.dir=(code==='ur')?'rtl':'ltr';
+  // Update lang label in header
+  var lbl=document.getElementById('langLabel');if(lbl)lbl.textContent=lang.label;
+  var glbl=document.getElementById('guestLangLabel');if(glbl)glbl.textContent=lang.label;
+  var drop=document.getElementById('langDrop');if(drop)drop.classList.remove('open');
   buildLangDrop();
-  var t=TRANSLATIONS[code]||{};
-  // update guest nav if visible
+  // ── Guest nav ──
   var gNav=document.getElementById('guestNav');
-  if(gNav&&gNav.style.display!=='none'){
+  if(gNav){
     var btns=gNav.querySelectorAll('a');
     if(btns[0])btns[0].textContent=t.home||'Home';
     if(btns[1])btns[1].textContent=t.play||'Play';
     if(btns[2])btns[2].textContent=t.arena||'Arena';
-    if(btns[3])btns[3].textContent=(t.promotions?'🎁 '+t.promotions:'🎁 Promotions');
+    if(btns[3])btns[3].textContent='🎁 '+(t.promotions||'Promotions');
   }
+  // ── Desktop sidebar links ──
+  var sbLinks=document.querySelectorAll('#sidebar .sb-link');
+  var sbMap=['home','play','1v1','','promotions','','deposit','withdraw','','stats','profile','theme'];
+  sbLinks.forEach(function(el,i){
+    var key=sbMap[i];
+    if(!key||!t[key])return;
+    var icon=el.querySelector('.sb-icon');
+    if(icon){el.innerHTML='';el.appendChild(icon);el.appendChild(document.createTextNode(t[key]));}
+  });
+  // Sidebar section labels
+  var sbSections=document.querySelectorAll('#sidebar .sb-section');
+  var secMap={0:t.finance||'Finance',1:t.account||'Account',2:t.more||'More',3:t.language||'Language',4:t.support||'Support'};
+  var secIdx=0;
+  sbSections.forEach(function(el){
+    var mapped=secMap[secIdx];
+    if(mapped)el.textContent=mapped;
+    secIdx++;
+  });
+  // ── Mobile drawer links ──
+  var mobLinks=document.querySelectorAll('#mobAuthLinks .sb-link');
+  var mobMap=['home','play','1v1',''];
+  mobLinks.forEach(function(el,i){
+    var key=mobMap[i];
+    if(!key||!t[key])return;
+    var icon=el.querySelector('.sb-icon');
+    if(icon){el.innerHTML='';el.appendChild(icon);el.appendChild(document.createTextNode(t[key]));}
+  });
+  // ── Hero text ──
+  var heroH1=document.querySelector('.hero h1');
+  if(heroH1&&t.tagline){
+    var parts=t.tagline.split('.');
+    heroH1.innerHTML=parts.map(function(p,i){return i===1?'<span>'+p.trim()+'</span>':p.trim();}).join('.<br>');
+  }
+  var heroP=document.querySelector('.hero p');
+  if(heroP&&t.subtitle)heroP.textContent=t.subtitle;
+  var heroBtn1=document.querySelector('.hero-btns .btn:first-child');
+  if(heroBtn1&&t.playNow)heroBtn1.textContent=t.playNow;
+  var heroBtn2=document.querySelector('.hero-btns .btn:last-child');
+  if(heroBtn2&&t.viewRankings)heroBtn2.textContent=t.viewRankings;
+  // ── Rebuild all lang grids ──
   buildSbLangGrid();
   buildHomeLangGrid();
   buildMobLangGrid();
