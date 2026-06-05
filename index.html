@@ -273,7 +273,6 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   max-width:1100px;
   margin:0 auto;
 }
-/* LB.png is landscape 1167×933 → span full width */
 .promo-item{
   border-radius:12px;
   overflow:hidden;
@@ -293,7 +292,6 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   object-fit:cover;
   display:block;
 }
-/* LB banner spans 2 columns, natural landscape ratio */
 .promo-item.wide{
   grid-column:1 / -1;
 }
@@ -302,6 +300,45 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 }
 .promo-item.tall{
   aspect-ratio:3/4;
+}
+/* LB banner — no hover lift, decorative gold border */
+.promo-banner{
+  cursor:default;
+  border:3px solid transparent;
+  border-radius:14px;
+  background:
+    linear-gradient(var(--surface),var(--surface)) padding-box,
+    linear-gradient(135deg,#FFD700,#f0a500,#FFD700,#cd7f32,#FFD700) border-box;
+  box-shadow:
+    0 0 0 1px rgba(255,215,0,.15),
+    0 8px 40px rgba(255,180,0,.18),
+    0 2px 8px rgba(0,0,0,.4);
+  position:relative;
+}
+.promo-banner::before{
+  content:'';
+  position:absolute;
+  inset:-3px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#FFD700,#f0a500,#FFD700,#cd7f32,#FFD700);
+  z-index:-1;
+  animation:borderShine 3s linear infinite;
+  background-size:200% 200%;
+}
+@keyframes borderShine{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.promo-banner:hover{
+  transform:none;
+  box-shadow:
+    0 0 0 1px rgba(255,215,0,.3),
+    0 12px 50px rgba(255,180,0,.25),
+    0 2px 8px rgba(0,0,0,.5);
+}
+.promo-banner img{
+  border-radius:11px;
 }
 
 /* LIGHTBOX */
@@ -436,14 +473,14 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <div>
       <p style="font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">♛ ChessWin7 — Skill Based Arena</p>
       <h1>Play Chess.<br><span>Earn Real</span><br>Rewards.</h1>
-      <p>Challenge real players worldwide, climb the leaderboard, and win USDT with every victory. 1 COIN = 1 USDT.</p>
+      <p>Challenge real players worldwide, climb the leaderboard, and win USDT with every victory.</p>
       <div class="hero-btns">
         <button class="btn" style="font-size:14px;padding:13px 28px" onclick="openAuth('signup')">▶ Play Now</button>
         <button class="btn btn-o" style="font-size:14px;padding:13px 28px" onclick="scrollToId('leaderboard')">View Rankings</button>
       </div>
     </div>
     <div class="board-wrap">
-      <div style="display:flex;gap:8px;align-items:flex-start;padding-left:70px;">
+      <div style="display:flex;gap:8px;align-items:flex-start;padding-left:45px;">
         <div style="display:flex;flex-direction:column;width:20px" id="h-ranks"></div>
         <div>
           <div class="chessboard" id="hBoard"></div>
@@ -549,20 +586,30 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <!-- LB.png — landscape banner, full width -->
     <div class="promo-grid">
 
-      <div class="promo-item wide" onclick="openLightbox(this.querySelector('img').src)">
+      <div class="promo-item wide promo-banner">
         <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/LB.png"
              alt="Leaderboard Promotion" style="aspect-ratio:1167/933;object-fit:cover">
       </div>
 
-      <!-- Square 1000×1000 images — 2 per row -->
+      <!-- Order: 1P, 15P, 2P, 25P, 3P, 5P -->
       <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
         <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/1P.png"
              alt="1% Promotion">
       </div>
 
       <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/15P.png"
+             alt="15% Promotion">
+      </div>
+
+      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
         <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/2P.png"
              alt="2% Promotion">
+      </div>
+
+      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/25P.png"
+             alt="25% Promotion">
       </div>
 
       <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
@@ -573,16 +620,6 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
       <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
         <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/5P.png"
              alt="5% Promotion">
-      </div>
-
-      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
-        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/15P.png"
-             alt="15% Promotion">
-      </div>
-
-      <div class="promo-item square" onclick="openLightbox(this.querySelector('img').src)">
-        <img src="https://raw.githubusercontent.com/chesswin7/chesswin7.github.io/cc731950cbb0c83f808961c418edfc764cd047a6/promotions/25P.png"
-             alt="25% Promotion">
       </div>
 
     </div>
@@ -837,10 +874,12 @@ function renderBoard(elId,brd,sel,lm,lmv,flip,sqSize){
     else sq.style.background=isDark?getDark():getLight();
     if(lm&&lm.includes(idx))sq.classList.add(brd[idx]?'lc':'lm');
     if(brd[idx]){
-      var sp=document.createElement('span');
+      var sp=document.createElement('img');
       sp.className='piece';
-      sp.textContent=G[brd[idx].c+brd[idx].n];
-      sp.style.cssText=brd[idx].c==='w'?'color:#fff;text-shadow:0 0 3px #000,1px 1px 0 #000,-1px -1px 0 #000':'color:#000;text-shadow:0 0 3px rgba(255,255,255,.5)';
+      var pKey=brd[idx].c+brd[idx].n.toLowerCase();
+      sp.src='https://images.chesscomfiles.com/chess-themes/pieces/neo/150/'+pKey+'.png';
+      sp.alt=pKey;
+      sp.style.cssText='width:88%;height:88%;object-fit:contain;pointer-events:none;user-select:none;display:block;margin:auto';
       sq.appendChild(sp);
     }
     sq.addEventListener('click',function(e){
@@ -897,7 +936,7 @@ function buildMiniBoard(container,themeIdx){
   var mb=document.createElement('div');mb.className='mini-board';
   for(var i=0;i<64;i++){
     var r=R(i),c=C(i),sq=document.createElement('div');sq.className='mini-sq';sq.style.background=(r+c)%2===0?th.dark:th.light;
-    if(pos[i]){var sp=document.createElement('div');sp.className='mini-piece';sp.textContent=G[pos[i].c+pos[i].n];sp.style.cssText=pos[i].c==='w'?'color:#fff;text-shadow:0 0 2px #000,1px 1px 0 #000':'color:#000;text-shadow:0 0 2px rgba(255,255,255,.5)';sq.appendChild(sp);}
+    if(pos[i]){var sp=document.createElement('img');sp.className='mini-piece';var pk=pos[i].c+pos[i].n.toLowerCase();sp.src='https://images.chesscomfiles.com/chess-themes/pieces/neo/150/'+pk+'.png';sp.alt=pk;sp.style.cssText='width:90%;height:90%;object-fit:contain;display:block;margin:auto';sq.appendChild(sp);}
     mb.appendChild(sq);
   }
   var sub=document.createElement('div');sub.className='mini-sub';sub.textContent=Math.floor(1100+Math.random()*1400)+' · Live';
