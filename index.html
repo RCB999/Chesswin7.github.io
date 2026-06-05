@@ -433,20 +433,151 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 }
 .lightbox-close:hover{opacity:1;}
 
+
+/* ═══════════════════════════════════════
+   MOBILE RESPONSIVE — All breakpoints
+   ═══════════════════════════════════════ */
+
+/* ── HAMBURGER BUTTON (mobile only) ── */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius)}
+.hamburger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── MOBILE DRAWER (sidebar as overlay) ── */
+.mob-drawer{position:fixed;top:60px;left:0;width:280px;height:calc(100vh - 60px);background:var(--surface);border-right:1px solid var(--border);z-index:500;transform:translateX(-100%);transition:transform .3s ease;overflow-y:auto;display:flex;flex-direction:column}
+.mob-drawer.open{transform:translateX(0)}
+.mob-overlay{display:none;position:fixed;inset:0;top:60px;background:rgba(0,0,0,.6);z-index:499}
+.mob-overlay.open{display:block}
+
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;padding:32px 20px}
-  .hero h1{font-size:32px}
-  .chessboard{grid-template-columns:repeat(8,40px);grid-template-rows:repeat(8,40px)}
-  .sq{width:40px;height:40px}.piece{font-size:24px}
-  .cards-grid{grid-template-columns:1fr}
-  .section,.mini-boards-section{padding:32px 0}
-  .mini-boards-inner{padding:0 16px}
-  .play-layout{grid-template-columns:1fr}
-  .page{padding:20px}
-  .sidebar{display:none!important}
+  /* HAMBURGER VISIBLE */
+  .hamburger{display:flex}
+
+  /* HEADER */
+  header{padding:0 14px;gap:8px}
+  .logo{font-size:16px}
+  #guestNav{display:none!important}
+
+  /* PAGES */
+  .page{padding:16px 12px}
+
+  /* HERO — single column */
+  .hero{grid-template-columns:1fr;padding:24px 16px;gap:24px;min-height:auto}
+  .hero h1{font-size:28px}
+  .hero p{font-size:14px;margin-bottom:20px}
+  .hero-btns{flex-wrap:wrap;gap:10px}
+  .hero-btns .btn{flex:1;min-width:120px;text-align:center}
+
+  /* CHESS BOARD — home hero */
+  .board-wrap{width:100%}
+  .chessboard{grid-template-columns:repeat(8,min(9vw,44px))!important;grid-template-rows:repeat(8,min(9vw,44px))!important}
+  .sq{width:min(9vw,44px)!important;height:min(9vw,44px)!important}
+  .piece{font-size:min(5vw,24px)!important}
+  #h-ranks span{height:min(9vw,44px)!important}
+  #h-files span{width:min(9vw,44px)!important}
+
+  /* STATS BAR */
+  .stats-bar{grid-template-columns:repeat(3,1fr)}
+  .stat-val{font-size:24px}
+  .stat-item{padding:20px 10px}
+
+  /* TICKER */
+  .tick-item{padding:10px 14px}
+
+  /* MINI BOARDS */
+  .mini-boards-section{padding:24px 0}
+  .mini-boards-inner{padding:0 12px}
+  .mini-row{grid-template-columns:repeat(2,1fr);gap:10px}
+
+  /* ARENA CARDS */
+  .cards-grid{grid-template-columns:1fr;gap:14px}
+
+  /* LEADERBOARD */
+  .lb-head{grid-template-columns:50px 1fr 90px 70px 0px 80px}
+  .lb-row{grid-template-columns:50px 1fr 90px 70px 0px 80px}
+  .lb-head span:nth-child(5),.lb-row div:nth-child(5){display:none}
+  .lb-head span,.lb-row div{padding:0 8px;font-size:11px}
+
+  /* SECTION PADDING */
+  .section{padding:32px 16px}
+
+  /* PLAY PAGE */
+  .play-layout{grid-template-columns:1fr;gap:16px}
+  .play-board-wrap{width:100%}
+  #pBoard{grid-template-columns:repeat(8,min(9vw,44px))!important;grid-template-rows:repeat(8,min(9vw,44px))!important}
+  .player-bar{max-width:100%}
+  .board-controls{gap:6px}
+  .board-controls .btn{padding:6px 10px;font-size:11px}
+  #p-ranks span{height:min(9vw,44px)!important}
+  #p-files span{width:min(9vw,44px)!important}
+
+  /* STATS PAGE */
+  #page-stats > div:first-of-type + div{grid-template-columns:repeat(2,1fr)!important}
+
+  /* PROFILE PAGE */
+  #page-profile > div{grid-template-columns:1fr!important}
+  .profile-stats{grid-template-columns:repeat(3,1fr)}
+
+  /* FINANCE FORMS */
+  .finance-form{padding:18px 14px}
+  .balance-box{flex-direction:column;align-items:flex-start;gap:6px}
+
+  /* THEME GRID */
+  .theme-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+
+  /* PROMO PAGE */
+  .promo-page{padding:16px 10px}
   .promo-grid{grid-template-columns:1fr;gap:12px}
   .promo-item.wide{grid-column:1}
+
+  /* HOME LANG+SUPPORT SECTION */
+  #langSupportSection > div{grid-template-columns:1fr!important;gap:24px}
+  .home-lang-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* MODAL */
+  .modal-box{width:92vw;padding:20px}
+  #legalModal .modal-box{width:94vw}
+
+  /* SUPPORT MODAL */
+  #supportModal .modal-box{width:94vw}
+
+  /* SIDEBAR — HIDDEN, use mobile drawer instead */
+  .sidebar{display:none!important}
+
+  /* HEADER RIGHT — compact after login */
+  #headerRight .btn{padding:6px 10px;font-size:11px}
+  #headerRight > div{gap:6px}
 }
+
+@media(max-width:480px){
+  /* EXTRA SMALL */
+  header{padding:0 10px}
+  .logo{font-size:14px}
+  .hero h1{font-size:22px}
+  .stats-bar{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border);padding:16px}
+  .stat-item:last-child{border-bottom:none}
+  .mini-row{grid-template-columns:1fr;gap:10px}
+  .lb-head{grid-template-columns:40px 1fr 80px 60px}
+  .lb-row{grid-template-columns:40px 1fr 80px 60px}
+  .lb-head span:nth-child(3),.lb-row div:nth-child(3),
+  .lb-head span:nth-child(5),.lb-row div:nth-child(5){display:none}
+  .chessboard{grid-template-columns:repeat(8,min(11vw,38px))!important;grid-template-rows:repeat(8,min(11vw,38px))!important}
+  .sq{width:min(11vw,38px)!important;height:min(11vw,38px)!important}
+  #h-ranks span{height:min(11vw,38px)!important}
+  #h-files span{width:min(11vw,38px)!important}
+  #pBoard{grid-template-columns:repeat(8,min(11vw,38px))!important;grid-template-rows:repeat(8,min(11vw,38px))!important}
+  #p-ranks span{height:min(11vw,38px)!important}
+  #p-files span{width:min(11vw,38px)!important}
+  .theme-grid{grid-template-columns:repeat(2,1fr)}
+  .home-lang-grid{grid-template-columns:1fr}
+  .profile-stats{grid-template-columns:repeat(3,1fr)}
+  .cards-grid{grid-template-columns:1fr}
+  .board-controls .btn{padding:5px 8px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -476,12 +607,87 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   <img id="lightboxImg" src="" alt="">
 </div>
 
+
+<!-- MOBILE OVERLAY -->
+<div class="mob-overlay" id="mobOverlay" onclick="closeMobDrawer()"></div>
+
+<!-- MOBILE DRAWER (mirrors sidebar content) -->
+<div class="mob-drawer" id="mobDrawer">
+  <div class="sb-user" id="mob-user" style="display:none">
+    <div class="sb-avatar">♟</div>
+    <div>
+      <div class="sb-name" id="mob-name">—</div>
+      <div class="sb-tier" id="mob-tier">—</div>
+    </div>
+  </div>
+  <!-- Guest links -->
+  <div id="mobGuestLinks">
+    <div class="sb-link" onclick="goPage('home');closeMobDrawer()"><span class="sb-icon">🏠</span>Home</div>
+    <div class="sb-link" onclick="goPage('play');closeMobDrawer()"><span class="sb-icon">♟</span>Play</div>
+    <div class="sb-link" onclick="scrollToId('arena');closeMobDrawer()"><span class="sb-icon">🏟</span>Arena</div>
+    <div class="sb-link" onclick="goPage('promotions');closeMobDrawer()"><span class="sb-icon">🎁</span>Promotions</div>
+    <div style="padding:12px 16px;display:flex;gap:8px">
+      <button class="btn btn-o btn-sm" style="flex:1" onclick="openAuth('login');closeMobDrawer()">Login</button>
+      <button class="btn btn-sm" style="flex:1" onclick="openAuth('signup');closeMobDrawer()">Sign Up</button>
+    </div>
+  </div>
+  <!-- Logged-in links -->
+  <div id="mobAuthLinks" style="display:none">
+    <div style="padding:10px 16px;display:flex;gap:8px;border-bottom:1px solid var(--border)">
+      <button class="btn btn-sm" style="flex:1;background:#00e701;color:#000;font-weight:800" onclick="goPage('deposit');closeMobDrawer()">💰 Deposit</button>
+      <button class="btn btn-sm btn-o" style="flex:1;font-weight:800" onclick="goPage('withdrawal');closeMobDrawer()">💸 Withdraw</button>
+    </div>
+    <div class="sb-section">Main</div>
+    <div class="sb-link" onclick="goPage('home');closeMobDrawer()"><span class="sb-icon">🏠</span>Home</div>
+    <div class="sb-link" onclick="goPage('play');closeMobDrawer()"><span class="sb-icon">♟</span>Play</div>
+    <div class="sb-link" onclick="toggleMobTourn(event)"><span class="sb-icon">🏆</span>Tournaments <span style="margin-left:auto;font-size:10px">▾</span></div>
+    <div id="mobTournDrop" style="display:none;background:var(--surface2);border-left:3px solid var(--accent)">
+      <div class="sb-sub" onclick="goTourney('1v1');closeMobDrawer()">⚔️ 1 vs 1</div>
+      <div class="sb-sub" onclick="goTourney('swiss');closeMobDrawer()">🔄 Swiss Tournament</div>
+      <div class="sb-sub" onclick="goTourney('knockout');closeMobDrawer()">🥊 Knockout (Elimination)</div>
+      <div class="sb-sub" onclick="goTourney('double');closeMobDrawer()">🏅 Double Elimination</div>
+      <div class="sb-sub" onclick="goTourney('rapid');closeMobDrawer()">⏱ Rapid Tournament</div>
+      <div class="sb-sub" onclick="goTourney('blitz');closeMobDrawer()">⚡ Blitz Tournament</div>
+      <div class="sb-sub" onclick="goTourney('bullet');closeMobDrawer()">🔫 Bullet Tournament</div>
+      <div class="sb-sub" onclick="goTourney('ultra');closeMobDrawer()">💨 Ultra Bullet Tournament</div>
+      <div style="padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase">Seasonal</div>
+      <div class="sb-sub" onclick="goTourney('spring');closeMobDrawer()">🌸 Spring Open</div>
+      <div class="sb-sub" onclick="goTourney('summer');closeMobDrawer()">☀️ Summer Open</div>
+      <div class="sb-sub" onclick="goTourney('autumn');closeMobDrawer()">🍂 Autumn Open</div>
+      <div class="sb-sub" onclick="goTourney('winter');closeMobDrawer()">❄️ Winter Open</div>
+    </div>
+    <div class="sb-link" onclick="goPage('promotions');closeMobDrawer()"><span class="sb-icon">🎁</span>Promotions</div>
+    <div class="sb-section">Finance</div>
+    <div class="sb-link" onclick="goPage('deposit');closeMobDrawer()"><span class="sb-icon">💰</span>Deposit</div>
+    <div class="sb-link" onclick="goPage('withdrawal');closeMobDrawer()"><span class="sb-icon">💸</span>Withdraw</div>
+    <div class="sb-section">Account</div>
+    <div class="sb-link" onclick="goPage('stats');closeMobDrawer()"><span class="sb-icon">📊</span>Stats</div>
+    <div class="sb-link" onclick="goPage('profile');closeMobDrawer()"><span class="sb-icon">👤</span>Profile</div>
+    <div class="sb-link" onclick="goPage('theme');closeMobDrawer()"><span class="sb-icon">🎨</span>Board Theme</div>
+    <div class="sb-link" onclick="doLogout();closeMobDrawer()"><span class="sb-icon">🚪</span>Logout</div>
+    <div class="sb-section">More</div>
+    <div class="sb-section" style="padding-top:0;padding-bottom:6px">🌐 Language</div>
+    <div class="sb-lang-list" id="mobLangGrid"></div>
+    <div class="sb-section" style="margin-top:4px">Support</div>
+    <div class="sb-support-btn" onclick="openSupport();closeMobDrawer()">
+      <span class="sb-sup-dot"></span>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--text)">💬 Live Support</div>
+        <div style="font-size:10px;color:var(--green);font-weight:600">● Online Now</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <!-- HEADER -->
 <header>
-  <div class="logo" onclick="goPage('home')">♛ ChessWin7</div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="hamburger" id="hamburger" onclick="toggleMobDrawer()"><span></span><span></span><span></span></div>
+    <div class="logo" onclick="goPage('home')">♛ ChessWin7</div>
+  </div>
   <nav id="guestNav" style="display:flex;gap:4px;align-items:center">
     <a class="btn btn-o btn-sm" onclick="goPage('home')">Home</a>
     <a class="btn btn-o btn-sm" onclick="goPage('play')">Play</a>
@@ -1278,12 +1484,13 @@ auth.onAuthStateChanged(function(user){
         +'<button class="btn btn-sm btn-o" style="font-weight:800" onclick="goPage(\'withdrawal\')">💸 Withdraw</button>'
         +'<div class="profile-btn" onclick="toggleDrop()" id="pBtn">👤<div class="profile-drop" id="pDrop"><div class="drop-item" onclick="goPage(\'profile\')">👤 Profile</div><div class="drop-item" onclick="goPage(\'stats\')">📊 Stats</div><div class="drop-item" onclick="goPage(\'promotions\')">🎁 Promotions</div><div class="drop-item" onclick="doLogout()">🚪 Logout</div></div></div>'
         +'</div>';
-      updateProfilePage(data);updateStatsPage(data);checkDailyBtn(data);loadLB();
+      updateProfilePage(data);updateStatsPage(data);checkDailyBtn(data);loadLB();updateMobDrawer(user,data);
     });
   }else{
     window.currentUserData=null;
     if(sidebar)sidebar.classList.remove('show');
     if(gNav)gNav.style.display='flex';
+    updateMobDrawer(null,null);
     if(hRight)hRight.innerHTML='<div style="display:flex;gap:8px"><button class="btn btn-o btn-sm" onclick="openAuth(\'login\')">Login</button><button class="btn btn-sm" onclick="openAuth(\'signup\')">Sign Up</button></div>';
     loadLB();
   }
@@ -1512,6 +1719,7 @@ function setLang(code){
   }
   buildSbLangGrid();
   buildHomeLangGrid();
+  buildMobLangGrid();
   toast(lang.flag+' '+lang.name,'info');
 }
 function toggleGuestLang(e){
@@ -1558,6 +1766,57 @@ function sendSupport(){
     msgs.appendChild(agentMsg);
     msgs.scrollTop=msgs.scrollHeight;
   },1000);
+}
+
+// ── MOBILE DRAWER ──
+function toggleMobDrawer(){
+  var drawer=document.getElementById('mobDrawer');
+  var overlay=document.getElementById('mobOverlay');
+  var ham=document.getElementById('hamburger');
+  if(!drawer)return;
+  var isOpen=drawer.classList.contains('open');
+  drawer.classList.toggle('open',!isOpen);
+  overlay.classList.toggle('open',!isOpen);
+  ham.classList.toggle('open',!isOpen);
+}
+function closeMobDrawer(){
+  var drawer=document.getElementById('mobDrawer');
+  var overlay=document.getElementById('mobOverlay');
+  var ham=document.getElementById('hamburger');
+  if(drawer)drawer.classList.remove('open');
+  if(overlay)overlay.classList.remove('open');
+  if(ham)ham.classList.remove('open');
+}
+function toggleMobTourn(e){
+  e.stopPropagation();
+  var drop=document.getElementById('mobTournDrop');
+  if(drop)drop.style.display=drop.style.display==='block'?'none':'block';
+}
+function updateMobDrawer(user,data){
+  var gLinks=document.getElementById('mobGuestLinks');
+  var aLinks=document.getElementById('mobAuthLinks');
+  var mobUser=document.getElementById('mob-user');
+  var mobName=document.getElementById('mob-name');
+  var mobTier=document.getElementById('mob-tier');
+  if(user&&data){
+    if(gLinks)gLinks.style.display='none';
+    if(aLinks)aLinks.style.display='block';
+    if(mobUser)mobUser.style.display='flex';
+    if(mobName)mobName.textContent=data.username||'—';
+    var t=getTier(data.rating||1200);
+    if(mobTier)mobTier.textContent=t.i+' '+t.n;
+    buildMobLangGrid();
+  }else{
+    if(gLinks)gLinks.style.display='block';
+    if(aLinks)aLinks.style.display='none';
+    if(mobUser)mobUser.style.display='none';
+  }
+}
+function buildMobLangGrid(){
+  var grid=document.getElementById('mobLangGrid');if(!grid)return;
+  grid.innerHTML=LANGS.map(function(l){
+    return'<div class="sb-lang-item'+(l.code===activeLang?' active':'')+'" onclick="setLang(\''+l.code+'\');"><span class="flag">'+l.flag+'</span><span>'+l.name+'</span></div>';
+  }).join('');
 }
 
 var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});
