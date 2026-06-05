@@ -252,6 +252,65 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 .theme-name{font-size:11px;font-weight:700;color:var(--muted)}
 .theme-card.active .theme-name{color:var(--accent)}
 
+
+/* TOURNAMENT DROPDOWN IN SIDEBAR */
+.sb-sub{padding:9px 16px 9px 32px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s;display:block}
+.sb-sub:hover{color:var(--text);background:var(--surface3)}
+
+/* LANGUAGE DROPDOWN */
+.lang-wrap{position:relative}
+.lang-drop{position:absolute;top:38px;right:0;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);min-width:180px;display:none;z-index:300;box-shadow:0 8px 32px rgba(0,0,0,.4);max-height:320px;overflow-y:auto}
+.lang-drop.open{display:block}
+.lang-item{padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s}
+.lang-item:hover{background:var(--surface3)}
+.lang-item.active{color:var(--accent)}
+
+/* LIVE SUPPORT MODAL */
+#supportModal .modal-box{max-width:420px;width:95%;text-align:left;padding:0;overflow:hidden}
+.support-header{background:linear-gradient(135deg,#1a9aef,#0d6ebd);padding:20px 24px;display:flex;align-items:center;gap:12px}
+.support-dot{width:10px;height:10px;border-radius:50%;background:#00e701;animation:pulse 1.5s infinite;flex-shrink:0}
+.support-body{padding:20px 24px}
+.support-msgs{height:220px;overflow-y:auto;background:var(--surface2);border-radius:var(--radius);padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.sup-msg{max-width:80%;padding:8px 12px;border-radius:8px;font-size:13px;line-height:1.5}
+.sup-msg.agent{background:var(--surface3);color:var(--text);align-self:flex-start;border-bottom-left-radius:2px}
+.sup-msg.user{background:var(--accent);color:#000;align-self:flex-end;border-bottom-right-radius:2px}
+.support-input{display:flex;gap:8px}
+.support-input input{flex:1;padding:10px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-size:13px;font-family:'Inter',sans-serif;outline:none}
+.support-input input:focus{border-color:var(--accent)}
+
+
+
+/* HOME LANG GRID */
+.home-lang-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.home-lang-btn{padding:11px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .2s}
+.home-lang-btn:hover{border-color:var(--border2);color:var(--text);background:var(--surface3);transform:translateY(-1px)}
+.home-lang-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,231,1,.07)}
+.home-lang-btn .flag{font-size:20px}
+.home-lang-btn .lname{font-size:13px;font-weight:700}
+
+/* HOME SUPPORT BOX */
+.home-support-box{background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:24px;cursor:pointer;transition:all .2s}
+.home-support-box:hover{border-color:var(--accent2);box-shadow:0 8px 32px rgba(26,154,239,.15);transform:translateY(-2px)}
+
+/* SIDEBAR FULL-NAME LANG LIST */
+.sb-lang-list{display:flex;flex-direction:column}
+.sb-lang-item{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 20px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s;border-left:2px solid transparent}
+.sb-lang-item:hover{color:var(--text);background:var(--surface2)}
+.sb-lang-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(0,231,1,.05)}
+.sb-lang-item .flag{font-size:15px}
+
+/* SIDEBAR LANGUAGE GRID */
+.sb-lang-wrap{padding:0 12px 12px}
+.sb-lang-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:4px}
+.sb-lang-btn{padding:7px 6px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;text-align:center;transition:all .15s;line-height:1.4}
+.sb-lang-btn:hover{border-color:var(--border2);color:var(--text);background:var(--surface3)}
+.sb-lang-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,231,1,.08)}
+
+/* SIDEBAR SUPPORT BUTTON */
+.sb-support-btn{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;background:rgba(26,154,239,.08);border-left:3px solid var(--accent2);margin:0 0 8px;transition:background .15s}
+.sb-support-btn:hover{background:rgba(26,154,239,.16)}
+.sb-sup-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 1.5s infinite}
+
 /* WAITING DOT */
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
@@ -423,7 +482,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
 <!-- HEADER -->
 <header>
   <div class="logo" onclick="goPage('home')">♛ ChessWin7</div>
-  <nav id="guestNav" style="display:flex;gap:4px">
+  <nav id="guestNav" style="display:flex;gap:4px;align-items:center">
     <a class="btn btn-o btn-sm" onclick="goPage('home')">Home</a>
     <a class="btn btn-o btn-sm" onclick="goPage('play')">Play</a>
     <a class="btn btn-o btn-sm" onclick="scrollToId('arena')">Arena</a>
@@ -452,7 +511,22 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   <div class="sb-section">Main</div>
   <div class="sb-link active" onclick="goPage('home',this)"><span class="sb-icon">🏠</span>Home</div>
   <div class="sb-link" onclick="goPage('play',this)"><span class="sb-icon">♟</span>Play</div>
-  <div class="sb-link" onclick="goPage('tournament',this)"><span class="sb-icon">🏆</span>Tournaments</div>
+  <div class="sb-link" onclick="toggleTournDrop(event,this)" id="sbTourn"><span class="sb-icon">🏆</span>Tournaments <span style="margin-left:auto;font-size:10px">▾</span></div>
+  <div id="sbTournDrop" style="display:none;background:var(--surface2);border-left:3px solid var(--accent)">
+    <div class="sb-sub" onclick="goTourney('1v1')">⚔️ 1 vs 1</div>
+    <div class="sb-sub" onclick="goTourney('swiss')">🔄 Swiss Tournament</div>
+    <div class="sb-sub" onclick="goTourney('knockout')">🥊 Knockout (Elimination)</div>
+    <div class="sb-sub" onclick="goTourney('double')">🏅 Double Elimination</div>
+    <div class="sb-sub" onclick="goTourney('rapid')">⏱ Rapid Tournament</div>
+    <div class="sb-sub" onclick="goTourney('blitz')">⚡ Blitz Tournament</div>
+    <div class="sb-sub" onclick="goTourney('bullet')">🔫 Bullet Tournament</div>
+    <div class="sb-sub" onclick="goTourney('ultra')">💨 Ultra Bullet Tournament</div>
+    <div style="padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase">Seasonal</div>
+    <div class="sb-sub" onclick="goTourney('spring')">🌸 Spring Open</div>
+    <div class="sb-sub" onclick="goTourney('summer')">☀️ Summer Open</div>
+    <div class="sb-sub" onclick="goTourney('autumn')">🍂 Autumn Open</div>
+    <div class="sb-sub" onclick="goTourney('winter')">❄️ Winter Open</div>
+  </div>
   <div class="sb-link" onclick="goPage('promotions',this)"><span class="sb-icon">🎁</span>Promotions</div>
   <div class="sb-section">Finance</div>
   <div class="sb-link" onclick="goPage('deposit',this)"><span class="sb-icon">💰</span>Deposit</div>
@@ -462,6 +536,21 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
   <div class="sb-link" onclick="goPage('profile',this)"><span class="sb-icon">👤</span>Profile</div>
   <div class="sb-link" onclick="goPage('theme',this)"><span class="sb-icon">🎨</span>Board Theme</div>
   <div class="sb-link" onclick="doLogout()"><span class="sb-icon">🚪</span>Logout</div>
+  <div class="sb-section">More</div>
+  <!-- LANGUAGE SELECTOR IN SIDEBAR -->
+  <div class="sb-lang-wrap">
+    <div class="sb-section" style="padding-top:0;padding-bottom:6px">🌐 Language</div>
+    <div class="sb-lang-list" id="sbLangGrid"></div>
+  </div>
+  <!-- LIVE SUPPORT IN SIDEBAR -->
+  <div class="sb-section" style="margin-top:4px">Support</div>
+  <div class="sb-support-btn" onclick="openSupport()">
+    <span class="sb-sup-dot"></span>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--text)">💬 Live Support</div>
+      <div style="font-size:10px;color:var(--green);font-weight:600">● Online Now</div>
+    </div>
+  </div>
 </div>
 
 <!-- MAIN -->
@@ -473,7 +562,7 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <div>
       <p style="font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">♛ ChessWin7 — Skill Based Arena</p>
       <h1>Play Chess.<br><span>Earn Real</span><br>Rewards.</h1>
-      <p>Challenge real players worldwide, climb the leaderboard, and win USDT with every victory.</p>
+      <p>Challenge real players worldwide, climb the leaderboard, and win USDT with every victory. 1 COIN = 1 USDT.</p>
       <div class="hero-btns">
         <button class="btn" style="font-size:14px;padding:13px 28px" onclick="openAuth('signup')">▶ Play Now</button>
         <button class="btn btn-o" style="font-size:14px;padding:13px 28px" onclick="scrollToId('leaderboard')">View Rankings</button>
@@ -566,6 +655,37 @@ footer .logo{justify-content:center;margin-bottom:12px;font-size:16px}
     <p class="section-tag">Help</p>
     <h2>Frequently Asked Questions</h2>
     <div id="faqList"></div>
+  </div>
+
+  <!-- LANGUAGE + SUPPORT SECTION (Before Login & After Login) -->
+  <div class="section" id="langSupportSection" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+
+      <!-- LANGUAGE -->
+      <div>
+        <p class="section-tag">Choose Language</p>
+        <h2 style="font-size:22px;margin-bottom:20px">🌐 Select Your Language</h2>
+        <div class="home-lang-grid" id="homeLangGrid"></div>
+      </div>
+
+      <!-- LIVE SUPPORT -->
+      <div>
+        <p class="section-tag">Help &amp; Support</p>
+        <h2 style="font-size:22px;margin-bottom:20px">💬 Live Support</h2>
+        <div class="home-support-box" onclick="openSupport()">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+            <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#1a9aef,#0d6ebd);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">💬</div>
+            <div>
+              <div style="font-size:16px;font-weight:800">Chat With Us</div>
+              <div style="font-size:12px;color:var(--green);font-weight:700;display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 1.5s infinite"></span>Online Now · Replies in minutes</div>
+            </div>
+          </div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px">Have a question about deposits, withdrawals, or your account? Our support team is available 24/7.</p>
+          <button class="btn" style="width:100%;background:var(--accent2);color:#fff">💬 Start Live Chat</button>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <footer>
@@ -1045,7 +1165,8 @@ function showLegal(key){var d=LEGAL[key];if(!d)return;document.getElementById('l
 function buildThemePicker(){
   var grid=document.getElementById('themeGrid');if(!grid)return;
   grid.innerHTML=THEMES.map(function(th,i){
-    var squares='';for(var r=0;r<2;r++)for(var c=0;c<4;c++)squares+='<div class="theme-sq" style="background:'+(r+c)%2===0?th.dark:th.light+'"></div>';
+    var squares='';
+    for(var r=0;r<2;r++){for(var c=0;c<4;c++){var bg=((r+c)%2===0)?th.dark:th.light;squares+='<div class="theme-sq" style="background:'+bg+'"></div>';}}
     return'<div class="theme-card'+(i===activeTheme?' active':'')+'" onclick="applyTheme('+i+')" id="tc-'+i+'"><div class="theme-preview">'+squares+'</div><div class="theme-name">'+th.name+'</div></div>';
   }).join('');
 }
@@ -1151,7 +1272,12 @@ auth.onAuthStateChanged(function(user){
       if(document.getElementById('sb-tier'))document.getElementById('sb-tier').textContent=t.i+' '+t.n;
       if(sidebar)sidebar.classList.add('show');
       if(gNav)gNav.style.display='none';
-      if(hRight)hRight.innerHTML='<div class="profile-btn" onclick="toggleDrop()" id="pBtn">👤<div class="profile-drop" id="pDrop"><div class="drop-item" onclick="goPage(\'profile\')">👤 Profile</div><div class="drop-item" onclick="goPage(\'stats\')">📊 Stats</div><div class="drop-item" onclick="goPage(\'promotions\')">🎁 Promotions</div><div class="drop-item" onclick="doLogout()">🚪 Logout</div></div></div>';
+      if(hRight)hRight.innerHTML=
+        '<div style="display:flex;align-items:center;gap:8px">'
+        +'<button class="btn btn-sm" style="background:#00e701;color:#000;font-weight:800" onclick="goPage(\'deposit\')">💰 Deposit</button>'
+        +'<button class="btn btn-sm btn-o" style="font-weight:800" onclick="goPage(\'withdrawal\')">💸 Withdraw</button>'
+        +'<div class="profile-btn" onclick="toggleDrop()" id="pBtn">👤<div class="profile-drop" id="pDrop"><div class="drop-item" onclick="goPage(\'profile\')">👤 Profile</div><div class="drop-item" onclick="goPage(\'stats\')">📊 Stats</div><div class="drop-item" onclick="goPage(\'promotions\')">🎁 Promotions</div><div class="drop-item" onclick="doLogout()">🚪 Logout</div></div></div>'
+        +'</div>';
       updateProfilePage(data);updateStatsPage(data);checkDailyBtn(data);loadLB();
     });
   }else{
@@ -1267,7 +1393,7 @@ function loadWithdrawalHistory(){
 }
 
 function goPage(id,el){
-  if((id==='play'||id==='tournament'||id==='deposit'||id==='withdrawal')&&!window.currentUser){
+  if((id==='play'||id==='deposit'||id==='withdrawal')&&!window.currentUser){
     openAuth('login');toast('Please login first','err');return;
   }
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
@@ -1292,6 +1418,148 @@ function toast(msg,type){
   clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},3500);
 }
 
+// ── TOURNAMENT SIDEBAR DROPDOWN ──
+function toggleTournDrop(e,el){
+  e.stopPropagation();
+  var drop=document.getElementById('sbTournDrop');
+  if(!drop)return;
+  var isOpen=drop.style.display==='block';
+  drop.style.display=isOpen?'none':'block';
+  el.classList.toggle('active',!isOpen);
+}
+function goTourney(type){
+  if(!window.currentUser){openAuth('login');toast('Please login first','err');return;}
+  goPage('tournament');
+  var titles={
+    '1v1':'⚔️ 1 vs 1','swiss':'🔄 Swiss Tournament','knockout':'🥊 Knockout (Elimination)',
+    'double':'🏅 Double Elimination','rapid':'⏱ Rapid Tournament','blitz':'⚡ Blitz Tournament',
+    'bullet':'🔫 Bullet Tournament','ultra':'💨 Ultra Bullet Tournament',
+    'spring':'🌸 Spring Open','summer':'☀️ Summer Open','autumn':'🍂 Autumn Open','winter':'❄️ Winter Open'
+  };
+  toast('Opening: '+(titles[type]||type),'info');
+}
+
+// ── LANGUAGE SYSTEM ──
+var LANGS=[
+  {code:'en',label:'EN',name:'English',flag:'🇬🇧'},
+  {code:'es',label:'ES',name:'Español',flag:'🇪🇸'},
+  {code:'ru',label:'RU',name:'Русский',flag:'🇷🇺'},
+  {code:'ja',label:'JA',name:'日本語',flag:'🇯🇵'},
+  {code:'zh',label:'ZH',name:'中文',flag:'🇨🇳'},
+  {code:'ko',label:'KO',name:'한국어',flag:'🇰🇷'},
+  {code:'ur',label:'UR',name:'اردو',flag:'🇵🇰'},
+  {code:'id',label:'ID',name:'Bahasa Indonesia',flag:'🇮🇩'},
+  {code:'ha',label:'HA',name:'Hausa',flag:'🇳🇬'},
+  {code:'de',label:'DE',name:'Deutsch',flag:'🇩🇪'},
+];
+var activeLang='en';
+var TRANSLATIONS={
+  es:{home:'Inicio',play:'Jugar',arena:'Arena',promotions:'Promociones',deposit:'Depósito',withdraw:'Retirar',support:'Soporte',login:'Iniciar Sesión',signup:'Registrarse'},
+  ru:{home:'Главная',play:'Играть',arena:'Арена',promotions:'Акции',deposit:'Депозит',withdraw:'Вывод',support:'Поддержка',login:'Войти',signup:'Регистрация'},
+  ja:{home:'ホーム',play:'プレイ',arena:'アリーナ',promotions:'プロモ',deposit:'入金',withdraw:'出金',support:'サポート',login:'ログイン',signup:'登録'},
+  zh:{home:'首页',play:'游戏',arena:'竞技场',promotions:'促销',deposit:'存款',withdraw:'提款',support:'支持',login:'登录',signup:'注册'},
+  ko:{home:'홈',play:'플레이',arena:'아레나',promotions:'프로모션',deposit:'입금',withdraw:'출금',support:'지원',login:'로그인',signup:'가입'},
+  ur:{home:'ہوم',play:'کھیلیں',arena:'ایرنا',promotions:'پروموشن',deposit:'جمع',withdraw:'نکالیں',support:'سپورٹ',login:'لاگ ان',signup:'سائن اپ'},
+  id:{home:'Beranda',play:'Mainkan',arena:'Arena',promotions:'Promo',deposit:'Setor',withdraw:'Tarik',support:'Dukungan',login:'Masuk',signup:'Daftar'},
+  ha:{home:'Gida',play:'Wasa',arena:'Arena',promotions:'Tallafi',deposit:'Ajiya',withdraw:'Cire',support:'Taimako',login:'Shiga',signup:'Yi rajista'},
+  de:{home:'Startseite',play:'Spielen',arena:'Arena',promotions:'Aktionen',deposit:'Einzahlung',withdraw:'Auszahlung',support:'Support',login:'Anmelden',signup:'Registrieren'},
+};
+function buildLangDrop(){
+  var drop=document.getElementById('langDrop');if(!drop)return;
+  drop.innerHTML=LANGS.map(function(l){
+    return'<div class="lang-item'+(l.code===activeLang?' active':'')+'" onclick="setLang(\''+l.code+'\')">'+l.flag+' '+l.name+'</div>';
+  }).join('');
+}
+function toggleLang(e){
+  e.stopPropagation();
+  var drop=document.getElementById('langDrop');
+  if(drop)drop.classList.toggle('open');
+}
+
+// ── SIDEBAR LANGUAGE LIST (full names) ──
+function buildSbLangGrid(){
+  var grid=document.getElementById('sbLangGrid');if(!grid)return;
+  grid.innerHTML=LANGS.map(function(l){
+    return'<div class="sb-lang-item'+(l.code===activeLang?' active':'')+'" onclick="setLang(\''+l.code+'\')"><span class="flag">'+l.flag+'</span><span>'+l.name+'</span></div>';
+  }).join('');
+}
+// ── HOME PAGE LANGUAGE GRID (full names) ──
+function buildHomeLangGrid(){
+  var grid=document.getElementById('homeLangGrid');if(!grid)return;
+  grid.innerHTML=LANGS.map(function(l){
+    return'<div class="home-lang-btn'+(l.code===activeLang?' active':'')+'" onclick="setLang(\''+l.code+'\')"><span class="flag">'+l.flag+'</span><span class="lname">'+l.name+'</span></div>';
+  }).join('');
+}
+function setLang(code){
+  activeLang=code;
+  var lang=LANGS.find(function(l){return l.code===code;})||LANGS[0];
+  var lbl=document.getElementById('langLabel');
+  if(lbl)lbl.textContent=lang.label;
+  var glbl=document.getElementById('guestLangLabel');
+  if(glbl)glbl.textContent=lang.label;
+  var drop=document.getElementById('langDrop');
+  if(drop)drop.classList.remove('open');
+  buildLangDrop();
+  var t=TRANSLATIONS[code]||{};
+  // update guest nav if visible
+  var gNav=document.getElementById('guestNav');
+  if(gNav&&gNav.style.display!=='none'){
+    var btns=gNav.querySelectorAll('a');
+    if(btns[0])btns[0].textContent=t.home||'Home';
+    if(btns[1])btns[1].textContent=t.play||'Play';
+    if(btns[2])btns[2].textContent=t.arena||'Arena';
+    if(btns[3])btns[3].textContent=(t.promotions?'🎁 '+t.promotions:'🎁 Promotions');
+  }
+  buildSbLangGrid();
+  buildHomeLangGrid();
+  toast(lang.flag+' '+lang.name,'info');
+}
+function toggleGuestLang(e){
+  e.stopPropagation();
+  var drop=document.getElementById('guestLangDrop');
+  if(!drop)return;
+  // also build it
+  drop.innerHTML=LANGS.map(function(l){return'<div class="lang-item'+(l.code===activeLang?' active':'')+'" onclick="setLang(\''+l.code+'\')">'+l.flag+' '+l.name+'</div>';}).join('');
+  drop.classList.toggle('open');
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.lang-wrap')){var d=document.getElementById('langDrop');if(d)d.classList.remove('open');var g=document.getElementById('guestLangDrop');if(g)g.classList.remove('open');}
+});
+
+// ── LIVE SUPPORT ──
+var supportReplies=[
+  'Thanks for reaching out! Our team will assist you shortly. 🙏',
+  'Could you please provide more details about your issue?',
+  'I understand. Let me check that for you.',
+  'For deposit issues, please share your TxID and we will verify within 24h.',
+  'For withdrawal queries, processing takes up to 48 hours.',
+  'Is there anything else I can help you with?',
+  'Our team is available 24/7. Please be patient! ✅',
+];
+var supportReplyIdx=0;
+function openSupport(){
+  document.getElementById('supportModal').classList.add('open');
+}
+function sendSupport(){
+  var input=document.getElementById('supportInput');
+  var msgs=document.getElementById('supportMsgs');
+  if(!input||!msgs||!input.value.trim())return;
+  var userMsg=document.createElement('div');
+  userMsg.className='sup-msg user';
+  userMsg.textContent=input.value.trim();
+  msgs.appendChild(userMsg);
+  input.value='';
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(function(){
+    var agentMsg=document.createElement('div');
+    agentMsg.className='sup-msg agent';
+    agentMsg.textContent=supportReplies[supportReplyIdx%supportReplies.length];
+    supportReplyIdx++;
+    msgs.appendChild(agentMsg);
+    msgs.scrollTop=msgs.scrollHeight;
+  },1000);
+}
+
 var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
 
@@ -1301,8 +1569,33 @@ buildMiniBoards();
 buildFAQ();
 buildThemePicker();
 buildLB(FAKE_LB);
+buildSbLangGrid();
+buildHomeLangGrid();
 buildTicker(FAKE_LB);
 setTimeout(loadLB,1500);
 </script>
+
+<!-- SUPPORT MODAL -->
+<div class="modal" id="supportModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div class="support-header">
+      <span class="support-dot"></span>
+      <div>
+        <div style="font-weight:800;font-size:15px">Live Support</div>
+        <div style="font-size:11px;opacity:.8">Online • Typically replies in minutes</div>
+      </div>
+      <button onclick="document.getElementById('supportModal').classList.remove('open')" style="margin-left:auto;background:rgba(255,255,255,.2);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">✕</button>
+    </div>
+    <div class="support-body">
+      <div class="support-msgs" id="supportMsgs">
+        <div class="sup-msg agent">👋 Hello! Welcome to ChessWin7 Support. How can I help you today?</div>
+      </div>
+      <div class="support-input">
+        <input id="supportInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendSupport()">
+        <button class="btn btn-sm" onclick="sendSupport()">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
